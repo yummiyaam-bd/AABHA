@@ -3,90 +3,307 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d0b11">
 <title>AABHA | AI Assistant</title>
 <link rel="stylesheet" href="admin.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="admin.js"></script>
 <style>
-.aichat{display:flex;flex-direction:column;height:calc(100vh - 150px);min-height:420px}
-.aimsgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.aim{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:14px;white-space:pre-wrap;word-break:break-word}
-.aim.u{align-self:flex-end;background:linear-gradient(135deg,#e8b4a0,#b8715a);color:#fff;border-bottom-right-radius:4px}
-.aim.b{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:4px}
-.aim.err{color:#ff9aa8}
-.aicp{display:block;margin-top:8px;background:none;border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:20px;padding:3px 12px;font-size:11px;cursor:pointer}
-.aichips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
-.aichips button{flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:20px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
-.aibar{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.1);align-items:flex-end}
-.aibar textarea{flex:1;resize:none;max-height:110px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;color:inherit;padding:11px 14px;font:inherit;font-size:14px;outline:none}
-.aibar button{flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:18px;background:linear-gradient(135deg,#e8b4a0,#b8715a)}
-.aibar button.mic{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
-.aibar button.mic.on{background:#d9778a;animation:aip 1s infinite}
-.aibar button:disabled{opacity:.5}
-@keyframes aip{50%{opacity:.5}}
-.dots{display:inline-flex;gap:5px;align-items:center;height:20px;padding:0 4px}
-.dots i{width:8px;height:8px;border-radius:50%;background:#e8b4a0;display:block;animation:dj 1.1s infinite ease-in-out}
-.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
-@keyframes dj{0%,70%,100%{transform:translateY(0);opacity:.45}35%{transform:translateY(-7px);opacity:1}}
-/* action confirm card */
-.aact{margin-top:10px;padding:12px;border-radius:14px;background:rgba(232,180,160,.1);border:1px solid rgba(232,180,160,.35)}
-.aact .t{font-size:13px;line-height:1.6;margin-bottom:10px}
-.aact .w{font-size:12.5px;line-height:1.5;color:#ff9aa8;margin-bottom:10px}
+/* ---------- সবকিছু admin-এর theme variable থেকে আসে (Settings-এ বদলালে এই পেজও বদলায়) ---------- */
+.aichat{
+  height:calc(100dvh - 150px);min-height:520px;display:flex;flex-direction:column;position:relative;
+  color:var(--ink);font-family:var(--sans);
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.topbar .ttl{font:800 15px var(--sans);color:var(--ink);letter-spacing:-.01em}
+.topbar .sub{font-size:12px;color:var(--mut);margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass,rgba(255,255,255,.7));
+  color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;transition:.2s;
+}
+.iconbtn:hover{color:var(--ac);border-color:rgba(var(--acrgb),.45)}
+.iconbtn .i{width:17px;height:17px}
+.iconbtn .n{
+  position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  background:var(--bad);color:#fff;font:700 10px/18px var(--sans);text-align:center;display:none;
+}
+.notes{
+  position:absolute;top:66px;right:20px;width:min(340px,90%);max-height:60%;overflow-y:auto;
+  background:var(--card);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid var(--rim);border-radius:18px;box-shadow:var(--shadow);z-index:30;display:none;
+}
+.notes.open{display:block}
+.notes .nh{padding:12px 16px;font:700 12px var(--sans);color:var(--mut);border-bottom:1px solid var(--line)}
+.notes .ni{padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;cursor:pointer;color:var(--ink)}
+.notes .ni:hover{background:rgba(var(--acrgb),.06)}
+.notes .ni small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.notes .ni.unread{font-weight:700}
+.notes .empty{padding:16px;font-size:13px;color:var(--mut)}
+
+.scroll{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.col{max-width:780px;margin:0 auto;padding:18px 20px 22px;display:flex;flex-direction:column;gap:20px}
+
+/* empty state */
+.hero{text-align:center;padding:30px 6px 6px}
+.hero .mark{
+  width:54px;height:54px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:800 22px var(--sans);
+  box-shadow:0 10px 26px rgba(var(--acrgb),.35);
+}
+.hero h2{font:800 22px var(--sans);margin:0 0 6px;letter-spacing:-.02em;color:var(--ink)}
+.hero p{margin:0;color:var(--mut);font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.card{
+  text-align:left;background:var(--glass,rgba(255,255,255,.7));border:1px solid var(--line);border-radius:16px;padding:14px;
+  cursor:pointer;font:500 13.5px/1.45 var(--sans);color:var(--ink);transition:all .18s;
+}
+.card:hover{border-color:rgba(var(--acrgb),.5);box-shadow:var(--shadow);transform:translateY(-1px)}
+.card .k{display:block;font:700 11px var(--sans);color:var(--ac);margin-bottom:5px;letter-spacing:.02em}
+
+/* messages */
+.msg{display:flex;gap:12px;align-items:flex-start;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.u{justify-content:flex-end}
+.msg.u .body{
+  background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:10px 16px;
+  border-radius:20px 20px 6px 20px;max-width:82%;font-size:14.5px;line-height:1.6;
+  white-space:pre-wrap;word-break:break-word;box-shadow:0 6px 18px rgba(var(--acrgb),.22);
+}
+.avatar{
+  flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 13px var(--sans);
+  background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;margin-top:2px;
+}
+.msg.b .body{flex:1;min-width:0;font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word;padding-top:3px}
+.msg.b .body b{font-weight:800}
+.msg.err .body{color:var(--bad)}
+.msg.b table{display:block;overflow-x:auto;width:100%;margin:8px 0;border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;font-size:13px;background:var(--glass,rgba(255,255,255,.6))}
+.msg.b th{background:rgba(var(--acrgb),.10);text-align:left;font-weight:700;color:var(--ink)}
+.msg.b th,.msg.b td{padding:8px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
+.msg.b tr:last-child td{border-bottom:0}
+.actions-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ghost{
+  background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:5px 12px;
+  font:600 12px var(--sans);cursor:pointer;transition:.2s;
+}
+.ghost:hover{color:var(--ac);border-color:rgba(var(--acrgb),.45)}
+
+/* brief card */
+.brief{background:var(--glass,rgba(255,255,255,.7));border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);width:100%}
+.brief .bh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.brief .bh b{color:var(--ink);font:800 14px var(--sans)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:rgba(var(--ac2rgb),.07);border:1px solid rgba(var(--ac2rgb),.12);border-radius:14px;padding:10px 12px}
+.kpi span{display:block;font-size:11.5px;color:var(--mut)}
+.kpi b{display:block;font:800 17px var(--sans);margin-top:3px;color:var(--ink)}
+.kpi.warn{background:rgba(224,69,90,.08);border-color:rgba(224,69,90,.25)}
+.kpi.warn b{color:var(--bad)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}}
+
+/* action card */
+.aact{margin-top:12px;padding:14px;border-radius:18px;background:var(--glass,rgba(255,255,255,.75));border:1px solid rgba(var(--acrgb),.35);box-shadow:var(--shadow)}
+.aact .t{font-size:13.5px;line-height:1.6;margin-bottom:12px;color:var(--ink)}
+.aact .w{font-size:12.5px;line-height:1.5;color:var(--bad);margin-bottom:12px;background:rgba(224,69,90,.07);padding:8px 10px;border-radius:12px}
 .aact .r{display:flex;gap:8px}
-.aact button{flex:1;border:0;border-radius:30px;padding:10px 14px;font:700 12px inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#e8b4a0,#b8715a)}
-.aact button.no{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
-.aact button:disabled{opacity:.5}
-.aact .s{font-size:13px}
-.err{color:#ff9aa8}
+.aact button{flex:1;border:0;border-radius:12px;padding:10px 14px;font:700 13px var(--sans);cursor:pointer;color:#fff;background:var(--ink)}
+.aact button.ok{background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 16px rgba(var(--acrgb),.3)}
+.aact button.no{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.aact button:disabled{opacity:.5;cursor:default}
+.aact .s{font-size:13px;color:var(--mut)}
+.aact .s.err{color:var(--bad)}
+
+/* typing */
+.dots{display:inline-flex;gap:5px;align-items:center;height:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:block;animation:dj 1.1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dj{0%,70%,100%{transform:translateY(0);opacity:.4}35%{transform:translateY(-6px);opacity:1}}
+
+/* dock: chips + composer */
+.dock{padding:10px 18px 14px;border-top:1px solid var(--line);background:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 auto 10px;max-width:780px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--glass,rgba(255,255,255,.7));border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;font:600 12px var(--sans);cursor:pointer;transition:.2s;white-space:nowrap}
+.chip:hover{border-color:rgba(var(--acrgb),.5);color:var(--ac)}
+.composer{
+  max-width:780px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;
+  background:var(--glass,rgba(255,255,255,.8));border:1px solid var(--line);border-radius:24px;padding:8px 8px 8px 16px;
+  box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s;
+}
+.composer:focus-within{border-color:rgba(var(--acrgb),.55);box-shadow:0 0 0 4px rgba(var(--acrgb),.12)}
+.composer textarea{
+  flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--ink);
+  font:500 15px/1.5 var(--sans);padding:9px 0;max-height:140px;min-height:24px;
+}
+.composer textarea::placeholder{color:var(--mut)}
+.round{
+  flex:none;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+  background:transparent;color:var(--mut);font-size:17px;transition:.2s;
+}
+.round:hover{background:rgba(var(--acrgb),.08);color:var(--ac)}
+.round.mic.on{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.round.send{background:var(--ink);color:#fff}
+.round.send:hover{background:var(--ac);color:#fff}
+.round.send:disabled{background:var(--line);color:var(--mut);cursor:default}
+.hint{max-width:780px;margin:8px auto 0;text-align:center;font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
 <div id="page">
   <section class="panel aichat">
-    <div class="aimsgs" id="msgs">
-      <div class="aim b">আসসালামু আলাইকুম! আমি আপনার AABHA সহকারী। বিক্রি, স্টক, লাভ-ক্ষতি, রিস্টক, দাম সাজেশন বা মেসেজ লেখা, যা খুশি জিজ্ঞেস করুন। স্টক, দাম, পণ্যের স্ট্যাটাস বা অর্ডারের স্ট্যাটাস বদলাতে বললে আমি আগে আপনার কনফার্মেশন চাইব।</div>
+    <div class="topbar">
+      <div>
+        <div class="ttl">AI সহকারী</div>
+        <div class="sub" id="today"></div>
+      </div>
+      <div class="tools">
+        <button class="iconbtn" id="newChat" type="button" title="নতুন চ্যাট" aria-label="নতুন চ্যাট"><span class="i" data-ic="plus"></span></button>
+        <button class="iconbtn" id="exportBtn" type="button" title="চ্যাট ডাউনলোড" aria-label="চ্যাট ডাউনলোড"><span class="i" data-ic="doc"></span></button>
+        <button class="iconbtn" id="bell" type="button" title="নোটিফিকেশন" aria-label="নোটিফিকেশন"><span class="i" data-ic="bell"></span><span class="n" id="bellN">0</span></button>
+      </div>
     </div>
-    <div class="aichips" id="chips"></div>
-    <div class="aibar">
-      <button class="mic" id="mic" type="button" aria-label="Voice">🎤</button>
-      <textarea id="q" rows="1" placeholder="প্রশ্ন লিখুন..."></textarea>
-      <button id="send" type="button" aria-label="Send">➤</button>
+
+    <div class="notes" id="notes">
+      <div class="nh">নোটিফিকেশন</div>
+      <div id="noteList"></div>
+    </div>
+
+    <div class="scroll" id="scroll">
+      <div class="col" id="msgs">
+        <div class="hero" id="hero">
+          <div class="mark">✦</div>
+          <h2>আজ কী জানতে চান?</h2>
+          <p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p>
+          <div class="cards" id="cards"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="chips" id="chips"></div>
+      <div class="composer">
+        <textarea id="q" rows="1" placeholder="এখানে প্রশ্ন লিখুন..."></textarea>
+        <button class="round mic" id="mic" type="button" aria-label="ভয়েস"><span class="i" data-ic="chat"></span></button>
+        <button class="round send" id="send" type="button" aria-label="পাঠান" disabled><span class="i" data-ic="check"></span></button>
+      </div>
+      <div class="hint">স্টক, দাম বা অর্ডার বদলানোর আগে সবসময় আপনার কনফার্মেশন চাওয়া হবে।</div>
     </div>
   </section>
 </div>
 
 <script>
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc;
-const CHIPS=[
-'আজ কয়টা অর্ডার, কত টাকার বিক্রি?',
-'আজকের ডেইলি সামারি দাও',
-'গতকালের বিক্রি কত?',
-'কোন অর্ডারগুলো Pending?',
-'বেস্টসেলার বিশ্লেষণ করো (টপ ৫)',
-'রিস্টক সাজেশন দাও: কোন পণ্য কত পিস আনব?',
-'কোন পণ্যের দাম কত করা উচিত?',
-'এই মাসে নিট লাভ কত?',
-'দেরির জন্য ক্ষমা চাওয়া মেসেজ লিখে দাও',
-'একটা ডিসকাউন্ট আইডিয়া দাও'
-];
-const MEM=10;
-let history=[], ctx=null, ctxAt=0, busy=false;
-let stockRows=[], prodRows=[], orderRows=[];
 
+const SUGGESTS=[
+  {k:'সকালের সামারি',t:'আজকের ডেইলি সামারি দাও'},
+  {k:'আজকের বিক্রি',t:'আজ কয়টা অর্ডার, কত টাকার বিক্রি?'},
+  {k:'স্টক',t:'কম স্টকের পণ্য কোনগুলো?'},
+  {k:'লাভ',t:'এই মাসে নিট লাভ কত?'},
+  {k:'বিশ্লেষণ',t:'বেস্টসেলার বিশ্লেষণ করো (টপ ৫)'},
+  {k:'পরিকল্পনা',t:'রিস্টক সাজেশন দাও'},
+  {k:'গ্রাহক',t:'বারবার কেনা গ্রাহক কারা?'},
+  {k:'মার্কেটিং',t:'একটা ডিসকাউন্ট আইডিয়া দাও'}
+];
+const CHIP_LIST=['আজকের ডেইলি সামারি','কম স্টক','Pending অর্ডার','এই মাসে নিট লাভ','ডিসকাউন্ট আইডিয়া','দেরির জন্য ক্ষমা চাওয়া মেসেজ'];
+const CHIP_Q={'আজকের ডেইলি সামারি':'আজকের ডেইলি সামারি দাও','কম স্টক':'কম স্টকের পণ্য কোনগুলো?','Pending অর্ডার':'কোন অর্ডারগুলো Pending?','এই মাসে নিট লাভ':'এই মাসে নিট লাভ কত?','ডিসকাউন্ট আইডিয়া':'একটা ডিসকাউন্ট আইডিয়া দাও','দেরির জন্য ক্ষমা চাওয়া মেসেজ':'দেরির জন্য ক্ষমা চাওয়া মেসেজ লিখে দাও'};
+const MEM=12, HISTORY_LOAD=40;
+let history=[], ctx=null, ctxAt=0, busy=false, started=false, lastQ=null;
+let stockRows=[], prodRows=[], orderRows=[], brief=null, uid=null;
+
+/* ---------- helpers ---------- */
 const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const taka=n=>'৳'+Number(n||0).toLocaleString('en-US');
+const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
 const PII=/^(customer_name|phone|address|email|user_id|full_name|customer_phone|customer_address)$/i;
 const SKIP=/image|img|photo|picture|url|desc|html|gallery|thumb/i;
 const clean=r=>{const o={};for(const k in r){const v=r[k];if(PII.test(k)||SKIP.test(k)||v==null)continue;if(typeof v==='string'&&v.length>120)continue;if(typeof v==='object'&&JSON.stringify(v).length>200)continue;o[k]=v}return o};
 
+/* admin-এর আইকন sprite ব্যবহার */
+function paintIcons(root=document){
+  root.querySelectorAll('[data-ic]').forEach(el=>{if(!el.dataset.done){el.innerHTML=A.ic(el.dataset.ic);el.dataset.done=1}});
+}
+
+/* সহজ markdown: **bold** ও টেবিল */
+function md(t){
+  const lines=esc(t).split('\n');const out=[];let tbl=[];
+  const flush=()=>{
+    if(!tbl.length)return;
+    const rows=tbl.map(r=>r.split('|').map(c=>c.trim()).filter((c,i,a)=>!((i===0||i===a.length-1)&&c===''))).filter(r=>r.length&&!r.every(c=>/^:?-{2,}:?$/.test(c)));
+    if(rows.length)out.push('<table><tr>'+rows[0].map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>');
+    tbl=[];
+  };
+  for(const l of lines){if(/^\s*\|.*\|\s*$/.test(l)){tbl.push(l.trim());continue}flush();out.push(l)}
+  flush();
+  return out.join('\n').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+
+function scrollDown(){const s=$('scroll');s.scrollTop=s.scrollHeight}
+function hideHero(){if(!started){started=true;const h=$('hero');if(h)h.remove()}}
+
+function userMsg(text){
+  hideHero();
+  const d=document.createElement('div');d.className='msg u';
+  d.innerHTML='<div class="body">'+esc(text)+'</div>';
+  $('msgs').appendChild(d);scrollDown();
+}
+
+function botMsg(html,opts={}){
+  hideHero();
+  const d=document.createElement('div');d.className='msg b'+(opts.err?' err':'');
+  const av=document.createElement('div');av.className='avatar';av.textContent='✦';
+  const body=document.createElement('div');body.className='body';body.innerHTML=html;
+  d.appendChild(av);d.appendChild(body);
+  $('msgs').appendChild(d);scrollDown();
+  return {wrap:d,body};
+}
+
+function addActions(body,text,opts={}){
+  const row=document.createElement('div');row.className='actions-row';
+  const cp=document.createElement('button');cp.className='ghost';cp.type='button';cp.textContent='কপি';
+  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(text);A.toast('কপি হয়েছে')};
+  row.appendChild(cp);
+  if(opts.retry){
+    const rt=document.createElement('button');rt.className='ghost';rt.type='button';rt.textContent='আবার চেষ্টা';
+    rt.onclick=()=>{if(lastQ)ask(lastQ,{regen:true})};
+    row.appendChild(rt);
+  }
+  body.appendChild(row);
+}
+
+/* ---------- Supabase: চ্যাট history সেভ/লোড ---------- */
+async function saveMsg(role,body){
+  try{if(!uid)return;await sb.from('ai_chats').insert({user_id:uid,role,body})}catch(_){}
+}
+async function logAction(action_type,target,detail,status){
+  try{if(!uid)return;await sb.from('ai_action_log').insert({user_id:uid,action_type,target,detail,status})}catch(_){}
+}
+async function loadHistory(){
+  try{
+    const {data,error}=await sb.from('ai_chats').select('role,body,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(HISTORY_LOAD);
+    if(error||!data||!data.length)return;
+    const rows=data.reverse();
+    hideHero();
+    rows.forEach(r=>{
+      if(r.role==='user'){userMsg(r.body)}
+      else{const b=botMsg(md(r.body));addActions(b.body,r.body)}
+    });
+    history=rows.map(r=>({role:r.role,text:r.body}));
+  }catch(_){}
+}
+
+/* ---------- ডেটা ---------- */
 async function buildCtx(){
   if(ctx&&Date.now()-ctxAt<60000)return ctx;
   const since=new Date(Date.now()-60*864e5).toISOString();
-  const [o,p,s,e]=await Promise.all([
+  const [o,p,s,e,pl,tp,rc,lowV,bf]=await Promise.all([
     sb.from('orders').select('id,order_no,status,total,created_at,payment,discount_label,flags').gte('created_at',since).order('created_at',{ascending:false}).limit(600),
     sb.from('products').select('*'),
     sb.from('stock').select('product_id,size,color,qty,low_at'),
-    sb.from('expenses').select('*').limit(300)
+    sb.from('expenses').select('*').limit(300),
+    sb.from('monthly_pl').select('*').order('month',{ascending:false}).limit(6),
+    sb.from('top_products').select('*').limit(10),
+    sb.from('repeat_customers').select('orders_count,lifetime_value,last_order').limit(10),
+    sb.from('low_stock_alerts').select('*').limit(50),
+    sb.rpc('daily_brief',{p_day:dkey(Date.now())})
   ]);
   const orders=o.data||[], byId={};
   orders.forEach(x=>byId[x.id]=x);
@@ -96,35 +313,23 @@ async function buildCtx(){
   const items=itemRes.flatMap(r=>r.data||[]).map(clean);
 
   const now=Date.now(), daily={};
-  for(let i=0;i<45;i++){daily[dkey(now-i*864e5)]={orders:0,sales:0,delivered_sales:0}}
-  orders.forEach(x=>{
-    if(x.status==='cancelled')return;
-    const d=daily[dkey(x.created_at)];if(!d)return;
-    d.orders++;d.sales+=Number(x.total||0);
-    if(x.status==='delivered')d.delivered_sales+=Number(x.total||0);
-  });
+  for(let i=0;i<45;i++){daily[dkey(now-i*864e5)]={orders:0,sales:0}}
+  orders.forEach(x=>{if(x.status==='cancelled')return;const d=daily[dkey(x.created_at)];if(!d)return;d.orders++;d.sales+=Number(x.total||0)});
   const status={};orders.forEach(x=>status[x.status]=(status[x.status]||0)+1);
 
-  const sold={};
-  items.forEach(it=>{
-    const od=byId[it.order_id];if(!od||od.status==='cancelled')return;
-    const age=(now-new Date(od.created_at))/864e5;
-    const n=it.name||'?', k=sold[n]||(sold[n]={units_30d:0,units_7d:0,revenue_30d:0});
-    const q=Number(it.qty||0), pr=Number(it.price??it.unit_price??0);
-    if(age<=30){k.units_30d+=q;k.revenue_30d+=q*pr}
-    if(age<=7)k.units_7d+=q;
-  });
   const names={};(p.data||[]).forEach(x=>names[x.id]=x.name);
-  stockRows=s.data||[];
-  prodRows=p.data||[];
-  orderRows=orders;
+  stockRows=s.data||[];prodRows=p.data||[];orderRows=orders;brief=bf.data||null;
+
   ctx={
     today:dkey(now),
-    note:'daily = last 45 days (local date). status_counts = last 60 days.',
-    daily,status_counts:status,
+    note:'daily = last 45 days. status_counts = last 60 days. monthly_pl = profit & loss per month (revenue, cogs, expenses, net). top_products = all-time sold by units.',
+    daily_brief:brief,daily,status_counts:status,
     pending:orders.filter(x=>x.status==='pending').map(x=>({order_no:x.order_no,placed:x.created_at,total:x.total,flags:x.flags})),
     recent_orders:orders.slice(0,40).map(x=>({order_no:x.order_no,status:x.status,total:x.total,placed:x.created_at})),
-    sold_by_product:sold,
+    monthly_pl:pl.data||[],
+    top_products:tp.data||[],
+    repeat_customers:(rc.data||[]).map(x=>({orders:x.orders_count,lifetime_value:x.lifetime_value,last_order:x.last_order})),
+    low_stock:(lowV.data||[]).map(x=>({product:x.product_name,size:x.size,color:x.color,qty:x.qty,low_at:x.low_at})),
     products:prodRows.map(clean),
     stock:stockRows.map(x=>({product:names[x.product_id]||x.product_id,size:x.size,color:x.color,qty:x.qty,low_at:x.low_at})),
     expenses:(e.data||[]).map(clean)
@@ -133,22 +338,31 @@ async function buildCtx(){
   return ctx;
 }
 
-function fmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
-function add(cls,html,raw){
-  const d=document.createElement('div');d.className='aim '+cls;d.innerHTML=html;
-  if(raw){const b=document.createElement('button');b.className='aicp';b.textContent='Copy';
-    b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(raw);A.toast('Copy হয়েছে')};d.appendChild(b)}
-  $('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;return d;
+/* দ্রুত উত্তর: AI না ডেকে ডেটাবেস থেকে সরাসরি */
+function localAnswer(q){
+  if(brief&&/আজ.*(অর্ডার|বিক্রি)|আজকের বিক্রি|আজ কয়টা/.test(q)){
+    return '**আজকের হিসাব ('+brief.day+')**\n| বিষয় | মান |\n|---|---|\n| অর্ডার | '+brief.orders_that_day+'টি |\n| বিক্রি | '+taka(brief.sales_that_day)+' |\n| গত ৭ দিনের বিক্রি | '+taka(brief.sales_last_7_days)+' |\n| Open অর্ডার | '+brief.open_orders+'টি |';
+  }
+  if(/কম স্টক|low stock|স্টক কম/.test(q)){
+    const low=stockRows.filter(r=>Number(r.qty)<=Number(r.low_at??3));
+    if(!low.length)return 'এখন কোনো পণ্যের স্টক কম নেই। ✅';
+    return '**কম স্টকের তালিকা ('+low.length+'টি)**\n| পণ্য | সাইজ | রং | আছে | সীমা |\n|---|---|---|---|---|\n'+
+      low.map(r=>{const p=prodRows.find(x=>x.id===r.product_id);return '| '+(p?p.name:r.product_id)+' | '+(r.size||'-')+' | '+(r.color||'-')+' | '+r.qty+' | '+(r.low_at??3)+' |'}).join('\n');
+  }
+  if(/pending|পেন্ডিং/i.test(q)){
+    const pend=orderRows.filter(x=>x.status==='pending');
+    if(!pend.length)return 'এখন কোনো Pending অর্ডার নেই। ✅';
+    return '**Pending অর্ডার ('+pend.length+'টি)**\n'+pend.slice(0,20).map(x=>'- #'+x.order_no+' · '+taka(x.total)).join('\n');
+  }
+  return null;
 }
 
-/* ================= Action + Confirm ================= */
+/* ---------- Action + Confirm ---------- */
 const PRICE_COLS=['price','sale_price','selling_price'];
-const COST_COLS=['cost','cost_price','buy_price','buying_price','purchase_price'];
-const STATUS_COLS=['status','is_active','active'];
+const COST_COLS=['cost_price','cost','buy_price','buying_price','purchase_price'];
+const STATUS_COLS=['active','is_active','status'];
 const findCol=(row,list)=>list.find(c=>c in row);
-const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
 const prodRow=n=>prodRows.find(x=>same(x.name,n));
-const taka=n=>'৳'+Number(n).toLocaleString('en-US');
 const RANK={pending:0,confirmed:1,shipped:2,delivered:3};
 
 async function upd(table,patch,filters){
@@ -168,7 +382,6 @@ function splitAction(ans){
   return{text:(i>=0?ans.slice(0,i):ans).trim(),action:null};
 }
 
-// AI-র প্রস্তাব আসল ডেটার সাথে মিলিয়ে নেয়। সব ঠিক থাকলে {title,warn,apply,mem} ফেরত দেয়।
 function resolveAction(a){
   if(!a||!a.type)return{error:'অ্যাকশনটা বোঝা যায়নি'};
 
@@ -184,6 +397,7 @@ function resolveAction(a){
     const row=rows[0], label=esc(p.name)+' · '+esc(row.size)+(row.color?' · '+esc(row.color):'');
     return{
       title:'স্টক বদলাবো?<br><b>'+label+'</b><br>'+esc(row.qty)+' → <b>'+qty+'</b>',
+      target:p.name+' '+row.size,
       apply:async()=>{
         await upd('stock',{qty},[['product_id',row.product_id],['size',row.size],['color',row.color==null?null:row.color]]);
         row.qty=qty;return 'স্টক: '+label+' → '+qty;
@@ -196,15 +410,15 @@ function resolveAction(a){
     const p=prodRow(a.product);
     if(!p)return{error:'পণ্য খুঁজে পাইনি: '+(a.product||'?')};
     const pc=findCol(p,PRICE_COLS);
-    if(!pc)return{error:'দামের কলাম পাইনি (products টেবিলে price নামে কলাম লাগবে)'};
+    if(!pc)return{error:'দামের কলাম পাইনি'};
     const np=Number(a.price), old=Number(p[pc]);
     if(!(np>0)||np>10000000)return{error:'দামটা ঠিক না'};
     if(old>0&&Math.abs(np-old)/old>0.5)return{error:'দাম ৫০%-এর বেশি বদলানো AI দিয়ে করা যায় না। Products পেজ থেকে করুন।'};
     const cc=findCol(p,COST_COLS), cost=cc?Number(p[cc]):0;
     const warn=(cost>0&&np<=cost)?'⚠️ নতুন দাম কেনা দামের ('+taka(cost)+') সমান বা কম, লস হবে!':'';
     return{
-      title:'দাম বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+taka(old)+' → <b>'+taka(np)+'</b><br><small>কলাম: '+esc(pc)+'</small>',
-      warn,
+      title:'দাম বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+taka(old)+' → <b>'+taka(np)+'</b>',
+      warn,target:p.name,
       apply:async()=>{await upd('products',{[pc]:np},[['id',p.id]]);p[pc]=np;return 'দাম: '+esc(p.name)+' → '+taka(np)},
       mem:p.name+' এর দাম এখন '+taka(np)+'।'
     };
@@ -214,7 +428,7 @@ function resolveAction(a){
     const p=prodRow(a.product);
     if(!p)return{error:'পণ্য খুঁজে পাইনি: '+(a.product||'?')};
     const sc=findCol(p,STATUS_COLS);
-    if(!sc)return{error:'স্ট্যাটাসের কলাম পাইনি (status / is_active / active)'};
+    if(!sc)return{error:'স্ট্যাটাসের কলাম পাইনি'};
     const want=String(a.status||'').toLowerCase();
     if(want!=='active'&&want!=='inactive')return{error:'স্ট্যাটাস শুধু active বা inactive হতে পারে'};
     const act=want==='active', cur=p[sc];
@@ -223,8 +437,9 @@ function resolveAction(a){
     else if(typeof cur==='string'&&/^[A-Z]/.test(cur))val=act?'Active':'Inactive';
     else val=act?'active':'inactive';
     return{
-      title:'পণ্যের স্ট্যাটাস বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+esc(cur)+' → <b>'+esc(val)+'</b><br><small>কলাম: '+esc(sc)+'</small>',
+      title:'পণ্যের স্ট্যাটাস বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+esc(cur)+' → <b>'+esc(val)+'</b>',
       warn:act?'':'⚠️ Inactive করলে পণ্যটা ওয়েবসাইটে আর দেখা নাও যেতে পারে।',
+      target:p.name,
       apply:async()=>{await upd('products',{[sc]:val},[['id',p.id]]);p[sc]=val;return 'স্ট্যাটাস: '+esc(p.name)+' → '+esc(val)},
       mem:p.name+' এখন '+val+'।'
     };
@@ -234,14 +449,15 @@ function resolveAction(a){
     const od=orderRows.find(o=>same(o.order_no,a.order_no));
     if(!od)return{error:'অর্ডার পাইনি: '+(a.order_no||'?')+' (শুধু গত ৬০ দিনের অর্ডার)'};
     const to=String(a.status||'').toLowerCase(), from=String(od.status||'').toLowerCase();
-    if(to==='cancelled')return{error:'বাতিল করা AI দিয়ে হয় না। আগের মতো নিজে বাতিল করুন, যাতে স্টকের হিসাব ঠিক থাকে।'};
+    if(to==='cancelled')return{error:'বাতিল করা AI দিয়ে হয় না। নিজে বাতিল করুন, যাতে স্টকের হিসাব ঠিক থাকে।'};
     if(!(to in RANK)||to==='pending')return{error:'স্ট্যাটাস শুধু confirmed, shipped বা delivered হতে পারে'};
     if(from==='delivered'||from==='cancelled')return{error:'ডেলিভারড বা বাতিল অর্ডার আর বদলানো যায় না'};
     if(from===to)return{error:'অর্ডারটা আগে থেকেই '+to+' আছে'};
     if(from in RANK&&RANK[to]<=RANK[from])return{error:'অর্ডার পেছনের ধাপে নেওয়া যায় না'};
     return{
-      title:'অর্ডারের স্ট্যাটাস বদলাবো?<br><b>'+esc(od.order_no)+'</b> ('+taka(od.total||0)+')<br>'+esc(from)+' → <b>'+esc(to)+'</b>',
+      title:'অর্ডারের স্ট্যাটাস বদলাবো?<br><b>'+esc(od.order_no)+'</b> ('+taka(od.total)+')<br>'+esc(from)+' → <b>'+esc(to)+'</b>',
       warn:to==='delivered'?'⚠️ Delivered করলে আর ফেরানো যাবে না।':'',
+      target:'#'+od.order_no,
       apply:async()=>{await upd('orders',{status:to},[['id',od.id]]);od.status=to;return 'অর্ডার '+esc(od.order_no)+' → '+esc(to)},
       mem:'অর্ডার '+od.order_no+' এখন '+to+'।'
     };
@@ -250,93 +466,164 @@ function resolveAction(a){
   return{error:'এই অ্যাকশন এখনো সাপোর্ট করে না'};
 }
 
-function actionCard(parent,a){
+function actionCard(body,a){
   const r=resolveAction(a), card=document.createElement('div');card.className='aact';
-  if(r.error){card.innerHTML='<div class="s err">⚠️ '+esc(r.error)+'</div>';parent.appendChild(card);return}
+  if(r.error){card.innerHTML='<div class="s err">⚠️ '+esc(r.error)+'</div>';body.appendChild(card);return}
   card.innerHTML='<div class="t">'+r.title+'</div>'+(r.warn?'<div class="w">'+r.warn+'</div>':'')+
-    '<div class="r"><button class="ok" type="button">✔ Confirm</button><button class="no" type="button">✖ Cancel</button></div>';
+    '<div class="r"><button class="ok" type="button">Confirm</button><button class="no" type="button">Cancel</button></div>';
   const ok=card.querySelector('.ok'), no=card.querySelector('.no');
-  no.onclick=()=>{card.innerHTML='<div class="s">বাতিল করা হয়েছে।</div>'};
+  no.onclick=()=>{logAction(a.type,r.target,a,'cancelled');card.innerHTML='<div class="s">বাতিল করা হয়েছে।</div>'};
   ok.onclick=async()=>{
     ok.disabled=no.disabled=true;
     try{
       const msg=await r.apply();
       ctx=null;
       card.innerHTML='<div class="s">✅ হয়ে গেছে: '+msg+'</div>';
+      logAction(a.type,r.target,a,'done');
       history.push({role:'user',text:'(আমি কনফার্ম করেছি, আপডেট হয়েছে)'},{role:'model',text:r.mem});
       A.toast('আপডেট হয়েছে');
     }catch(err){
       card.innerHTML='<div class="s err">সমস্যা: '+esc(err.message||err)+'</div>';
+      logAction(a.type,r.target,{...a,error:String(err.message||err)},'failed');
     }
   };
-  parent.appendChild(card);
-  $('msgs').scrollTop=$('msgs').scrollHeight;
+  body.appendChild(card);scrollDown();
 }
 
-/* ================= Ask ================= */
-async function ask(text){
+/* ---------- Ask ---------- */
+function setBusy(v){busy=v;$('send').disabled=v||!$('q').value.trim()}
+function autoGrow(){const q=$('q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,140)+'px'}
+
+async function ask(text,opts={}){
   text=(text||'').trim();if(!text||busy)return;
-  busy=true;$('send').disabled=true;$('q').value='';$('q').style.height='auto';
-  add('u',esc(text));
-  const w=add('b','<span class="dots"><i></i><i></i><i></i></span>');
+  lastQ=text;
+  $('q').value='';autoGrow();setBusy(true);
+  if(!opts.regen)userMsg(text);
+
+  const local=localAnswer(text);
+  if(local){
+    const b=botMsg(md(local));addActions(b.body,local);
+    history.push({role:'user',text},{role:'model',text:local});
+    saveMsg('user',text);saveMsg('model',local);
+    setBusy(false);return;
+  }
+
+  const {wrap,body}=botMsg('<span class="dots"><i></i><i></i><i></i></span>');
   try{
     const [context,ses]=await Promise.all([buildCtx(),sb.auth.getSession()]);
     const tok=ses.data.session.access_token;
     const url=(sb.supabaseUrl||'https://xjwuozdfuflfoqiuucik.supabase.co')+'/functions/v1/smooth-processor';
-    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok,'apikey':sb.supabaseKey||'sb_publishable_vyOh8uTL-GUcuPD4PevQ5w_qIbNJ8fm'},body:JSON.stringify({question:text,history:history.slice(-MEM),context})});
+    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok,'apikey':sb.supabaseKey},body:JSON.stringify({question:text,history:history.slice(-MEM),context})});
     if(!res.ok){let m='';try{const tx=await res.text();try{const jj=JSON.parse(tx);m=jj.error||jj.message||tx}catch(_){m=tx}}catch(_){}throw new Error((m||'error')+' (code '+res.status+')')}
     const rd=res.body.getReader(),dec=new TextDecoder();let ans='';
-    while(true){const r=await rd.read();if(r.done)break;ans+=dec.decode(r.value,{stream:true});w.innerHTML=fmt(splitAction(ans).text);$('msgs').scrollTop=$('msgs').scrollHeight}
+    while(true){const r=await rd.read();if(r.done)break;ans+=dec.decode(r.value,{stream:true});body.innerHTML=md(splitAction(ans).text);scrollDown()}
     if(!ans.trim())throw new Error('খালি উত্তর এসেছে');
     const sp=splitAction(ans);
-    w.innerHTML=fmt(sp.text||'ঠিক আছে।');
-    const cb=document.createElement('button');cb.className='aicp';cb.textContent='Copy';
-    cb.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(sp.text);A.toast('Copy হয়েছে')};w.appendChild(cb);
-    if(sp.action)actionCard(w,sp.action);
-    history.push({role:'user',text:text},{role:'model',text:sp.text||ans});
+    body.innerHTML=md(sp.text||'ঠিক আছে।');
+    addActions(body,sp.text);
+    if(sp.action)actionCard(body,sp.action);
+    history.push({role:'user',text},{role:'model',text:sp.text||ans});
+    saveMsg('user',text);saveMsg('model',sp.text||ans);
   }catch(err){
-    w.remove();add('b err','সমস্যা হয়েছে: '+esc(err.message||err));
+    wrap.classList.add('err');
+    body.innerHTML='সমস্যা হয়েছে: '+esc(err.message||err)+'<br><small>নেটওয়ার্ক বা সার্ভার চেক করে আবার চেষ্টা করুন।</small>';
+    addActions(body,'',{retry:true});
   }
-  busy=false;$('send').disabled=false;
+  setBusy(false);
 }
 
-/* ================= সকালের সামারি + কম স্টক ================= */
+/* ---------- সকালের সামারি + নোটিফিকেশন ---------- */
 async function showBrief(){
   try{
-    const {data}=await sb.from('ai_briefs').select('day,body').order('day',{ascending:false}).limit(1);
-    if(data&&data[0])add('b','🌅 <b>সকালের সামারি ('+esc(data[0].day)+')</b>\n'+fmt(data[0].body),data[0].body);
-  }catch(_){}
-}
-async function showLow(){
-  try{
     await buildCtx();
-    const low=stockRows.filter(r=>Number(r.qty)<=Number(r.low_at??3));
-    if(!low.length)return;
-    const d=add('b','⚠️ <b>'+low.length+' টি সাইজের স্টক কম</b>');
-    const b=document.createElement('button');b.className='aicp';b.textContent='🤖 রিস্টক সাজেশন নাও';
-    b.onclick=()=>ask('কম স্টকের সাইজগুলোর জন্য রিস্টক সাজেশন দাও');d.appendChild(b);
+    if(!brief||started)return;
+    const b=brief;
+    const msg=document.createElement('div');msg.className='msg b';
+    msg.innerHTML='<div class="avatar">✦</div><div class="body" style="flex:1;min-width:0"></div>';
+    const card=document.createElement('div');card.className='brief';
+    card.innerHTML='<div class="bh"><b>সকালের সামারি</b><span>'+esc(b.day)+'</span></div>'+
+      '<div class="kpis">'+
+      '<div class="kpi"><span>আজকের অর্ডার</span><b>'+b.orders_that_day+'</b></div>'+
+      '<div class="kpi"><span>আজকের বিক্রি</span><b>'+taka(b.sales_that_day)+'</b></div>'+
+      '<div class="kpi"><span>গত ৭ দিন</span><b>'+taka(b.sales_last_7_days)+'</b></div>'+
+      '<div class="kpi"><span>Open অর্ডার</span><b>'+b.open_orders+'</b></div>'+
+      '<div class="kpi '+(b.low_stock_items?'warn':'')+'"><span>কম স্টক</span><b>'+b.low_stock_items+'</b></div>'+
+      '<div class="kpi"><span>ছাড়া কার্ট</span><b>'+b.abandoned_carts+'</b></div>'+
+      '</div>';
+    const row=document.createElement('div');row.className='actions-row';
+    const btn=document.createElement('button');btn.className='ghost';btn.type='button';btn.textContent='বিস্তারিত বিশ্লেষণ করো';
+    btn.onclick=()=>ask('আজকের ডেইলি সামারি বিস্তারিত দাও, কী করা উচিত তাও বলো');
+    row.appendChild(btn);card.appendChild(row);
+    msg.querySelector('.body').appendChild(card);
+    hideHero();
+    $('msgs').appendChild(msg);scrollDown();
   }catch(_){}
 }
 
+async function loadNotes(){
+  try{
+    const {data}=await sb.from('notifications').select('id,title_bn,body_bn,title_en,body_en,at,read').eq('audience','admin').order('at',{ascending:false}).limit(30);
+    const rows=data||[], unread=rows.filter(r=>!r.read);
+    const n=$('bellN');n.textContent=unread.length;n.style.display=unread.length?'block':'none';
+    const list=$('noteList');
+    list.innerHTML=rows.length?rows.map(r=>'<div class="ni'+(r.read?'':' unread')+'" data-id="'+r.id+'">'+esc(r.title_bn||r.title_en)+'<small>'+esc(r.body_bn||r.body_en||'')+' · '+new Date(r.at).toLocaleString('bn-BD')+'</small></div>').join(''):'<div class="empty">কোনো নোটিফিকেশন নেই।</div>';
+    list.querySelectorAll('.ni').forEach(el=>el.onclick=async()=>{
+      try{await sb.from('notifications').update({read:true}).eq('id',el.dataset.id)}catch(_){}
+      loadNotes();
+    });
+  }catch(_){}
+}
+
+/* ---------- ভয়েস ---------- */
 function setupMic(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition, m=$('mic');
   if(!SR){m.style.display='none';return}
   const r=new SR();r.lang='bn-BD';r.interimResults=false;
-  r.onresult=ev=>{const t=ev.results[0][0].transcript;$('q').value=t;ask(t)};
+  r.onresult=ev=>{ask(ev.results[0][0].transcript)};
   r.onend=()=>m.classList.remove('on');
   r.onerror=()=>m.classList.remove('on');
   m.onclick=()=>{if(m.classList.contains('on')){r.stop();return}m.classList.add('on');try{r.start()}catch(e){m.classList.remove('on')}};
 }
 
+/* ---------- নতুন চ্যাট, এক্সপোর্ট ---------- */
+function newChat(){
+  history=[];started=false;
+  $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>আজ কী জানতে চান?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
+  renderCards();
+  A.toast('নতুন চ্যাট শুরু হয়েছে');
+}
+function exportChat(){
+  const lines=history.map(h=>(h.role==='user'?'আপনি: ':'AI: ')+h.text);
+  if(!lines.length){A.toast('এক্সপোর্ট করার কিছু নেই');return}
+  const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aabha-ai-chat-'+dkey(Date.now())+'.txt';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function renderCards(){
+  $('cards').innerHTML=SUGGESTS.map(s=>'<button class="card" type="button" data-t="'+esc(s.t)+'"><span class="k">'+esc(s.k)+'</span>'+esc(s.t)+'</button>').join('');
+}
+
+/* ---------- boot ---------- */
 Admin.boot({key:'ai',title:'AI Assistant',perm:'reports',ready:async()=>{
-  $('chips').innerHTML=CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join('');
-  $('chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+  uid=(A.user&&A.user.id)||(await sb.auth.getUser()).data.user?.id||null;
+  $('today').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});
+  paintIcons();
+  renderCards();
+  $('chips').innerHTML=CHIP_LIST.map(c=>'<button class="chip" type="button" data-q="'+esc(CHIP_Q[c])+'">'+esc(c)+'</button>').join('');
+  $('chips').onclick=e=>{const b=e.target.closest('.chip');if(b)ask(b.dataset.q)};
+  $('cards').onclick=e=>{const b=e.target.closest('.card');if(b)ask(b.dataset.t)};
   $('send').onclick=()=>ask($('q').value);
   $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('q').value)}});
-  $('q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,110)+'px'});
+  $('q').addEventListener('input',()=>{autoGrow();setBusy(busy)});
+  $('newChat').onclick=newChat;
+  $('exportBtn').onclick=exportChat;
+  $('bell').onclick=()=>{$('notes').classList.toggle('open');if($('notes').classList.contains('open'))loadNotes()};
   setupMic();
-  showBrief().then(showLow);
-  A.onRefresh=()=>{ctx=null;A.toast('ডেটা রিফ্রেশ হবে')};
+  await loadHistory();
+  showBrief();
+  loadNotes();
+  setInterval(loadNotes,60000);
+  A.onRefresh=()=>{ctx=null;A.toast('ডেটা রিফ্রেশ হচ্ছে');showBrief();loadNotes()};
 }});
 </script>
 </body>
