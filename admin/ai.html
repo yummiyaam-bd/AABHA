@@ -157,6 +157,7 @@
       </div>
       <div class="tools">
         <button class="iconbtn" id="newChat" type="button" title="নতুন চ্যাট" aria-label="নতুন চ্যাট"><span class="i" data-ic="plus"></span></button>
+        <button class="iconbtn" id="clearBtn" type="button" title="চ্যাট ইতিহাস মুছুন" aria-label="চ্যাট ইতিহাস মুছুন"><span class="i" data-ic="trash"></span></button>
         <button class="iconbtn" id="exportBtn" type="button" title="চ্যাট ডাউনলোড" aria-label="চ্যাট ডাউনলোড"><span class="i" data-ic="doc"></span></button>
         <button class="iconbtn" id="bell" type="button" title="নোটিফিকেশন" aria-label="নোটিফিকেশন"><span class="i" data-ic="bell"></span><span class="n" id="bellN">0</span></button>
       </div>
@@ -575,14 +576,49 @@ async function loadNotes(){
 }
 
 /* ---------- ভয়েস ---------- */
+let recog=null, listening=false;
 function setupMic(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition, m=$('mic');
-  if(!SR){m.style.display='none';return}
-  const r=new SR();r.lang='bn-BD';r.interimResults=false;
-  r.onresult=ev=>{ask(ev.results[0][0].transcript)};
-  r.onend=()=>m.classList.remove('on');
-  r.onerror=()=>m.classList.remove('on');
-  m.onclick=()=>{if(m.classList.contains('on')){r.stop();return}m.classList.add('on');try{r.start()}catch(e){m.classList.remove('on')}};
+  if(!SR){
+    m.onclick=()=>A.toast('এই ব্রাউজারে ভয়েস সাপোর্ট নেই। Chrome ব্যবহার করুন।');
+    return;
+  }
+  const ERR={
+    'not-allowed':'মাইক্রোফোনের অনুমতি দিন (ব্রাউজার সেটিংস থেকে)',
+    'service-not-allowed':'ব্রাউজারে স্পিচ সার্ভিস বন্ধ আছে',
+    'no-speech':'কিছু শোনা যায়নি, আবার মাইক চাপুন',
+    'audio-capture':'মাইক্রোফোন পাওয়া যায়নি',
+    'network':'ইন্টারনেট সংযোগ চেক করুন (ভয়েসের জন্য নেট লাগে)'
+  };
+  const make=(lang)=>{
+    const r=new SR();
+    r.lang=lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+    r.onstart=()=>{listening=true;m.classList.add('on');$('q').placeholder='শুনছি... বলুন'};
+    r.onresult=ev=>{
+      let interim='',finalT='';
+      for(const res of ev.results){
+        if(res.isFinal)finalT+=res[0].transcript;else interim+=res[0].transcript;
+      }
+      if(finalT.trim()){
+        $('q').value='';autoGrow();setBusy(busy);
+        ask(finalT.trim());
+      }else if(interim){
+        $('q').value=interim;autoGrow();setBusy(busy);
+      }
+    };
+    r.onerror=e=>{
+      if(e.error==='aborted')return;
+      if(e.error==='language-not-supported'&&lang!=='en-US'){recog=make('en-US');try{recog.start()}catch(_){}return}
+      A.toast(ERR[e.error]||('ভয়েস ত্রুটি: '+e.error));
+    };
+    r.onend=()=>{listening=false;m.classList.remove('on');$('q').placeholder='এখানে প্রশ্ন লিখুন...'};
+    return r;
+  };
+  m.onclick=()=>{
+    if(listening){recog&&recog.stop();return}
+    recog=make('bn-BD');
+    try{recog.start()}catch(e){A.toast('ভয়েস চালু করা যাচ্ছে না, আবার চাপুন')}
+  };
 }
 
 /* ---------- নতুন চ্যাট, এক্সপোর্ট ---------- */
@@ -598,6 +634,19 @@ function exportChat(){
   const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aabha-ai-chat-'+dkey(Date.now())+'.txt';
   document.body.appendChild(a);a.click();a.remove();
+}
+async function clearHistory(){
+  if(!confirm('সব চ্যাট ইতিহাস মুছে ফেলবেন? এটা ফেরানো যাবে না।'))return;
+  try{
+    const {error}=await sb.from('ai_chats').delete().eq('user_id',uid);
+    if(error)throw error;
+    history=[];started=false;
+    $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>আজ কী জানতে চান?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
+    renderCards();
+    A.toast('চ্যাট ইতিহাস মুছে ফেলা হয়েছে');
+  }catch(err){
+    A.toast('মুছতে পারেনি: '+(err.message||err));
+  }
 }
 function renderCards(){
   $('cards').innerHTML=SUGGESTS.map(s=>'<button class="card" type="button" data-t="'+esc(s.t)+'"><span class="k">'+esc(s.k)+'</span>'+esc(s.t)+'</button>').join('');
@@ -617,6 +666,7 @@ Admin.boot({key:'ai',title:'AI Assistant',perm:'reports',ready:async()=>{
   $('q').addEventListener('input',()=>{autoGrow();setBusy(busy)});
   $('newChat').onclick=newChat;
   $('exportBtn').onclick=exportChat;
+  $('clearBtn').onclick=clearHistory;
   $('bell').onclick=()=>{$('notes').classList.toggle('open');if($('notes').classList.contains('open'))loadNotes()};
   setupMic();
   await loadHistory();
