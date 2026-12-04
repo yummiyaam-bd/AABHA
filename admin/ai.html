@@ -364,7 +364,7 @@ const COST_COLS=['cost_price','cost','buy_price','buying_price','purchase_price'
 const STATUS_COLS=['active','is_active','status'];
 const findCol=(row,list)=>list.find(c=>c in row);
 const prodRow=n=>prodRows.find(x=>same(x.name,n));
-const RANK={pending:0,confirmed:1,shipped:2,delivered:3};
+const RANK={pending:0,confirmed:1,processing:2,shipped:3,delivered:4};
 
 async function upd(table,patch,filters){
   let u=sb.from(table).update(patch);
@@ -451,7 +451,7 @@ function resolveAction(a){
     if(!od)return{error:'অর্ডার পাইনি: '+(a.order_no||'?')+' (শুধু গত ৬০ দিনের অর্ডার)'};
     const to=String(a.status||'').toLowerCase(), from=String(od.status||'').toLowerCase();
     if(to==='cancelled')return{error:'বাতিল করা AI দিয়ে হয় না। নিজে বাতিল করুন, যাতে স্টকের হিসাব ঠিক থাকে।'};
-    if(!(to in RANK)||to==='pending')return{error:'স্ট্যাটাস শুধু confirmed, shipped বা delivered হতে পারে'};
+    if(!(to in RANK)||to==='pending')return{error:'স্ট্যাটাস শুধু confirmed, processing, shipped বা delivered হতে পারে'};
     if(from==='delivered'||from==='cancelled')return{error:'ডেলিভারড বা বাতিল অর্ডার আর বদলানো যায় না'};
     if(from===to)return{error:'অর্ডারটা আগে থেকেই '+to+' আছে'};
     if(from in RANK&&RANK[to]<=RANK[from])return{error:'অর্ডার পেছনের ধাপে নেওয়া যায় না'};
@@ -459,7 +459,11 @@ function resolveAction(a){
       title:'অর্ডারের স্ট্যাটাস বদলাবো?<br><b>'+esc(od.order_no)+'</b> ('+taka(od.total)+')<br>'+esc(from)+' → <b>'+esc(to)+'</b>',
       warn:to==='delivered'?'⚠️ Delivered করলে আর ফেরানো যাবে না।':'',
       target:'#'+od.order_no,
-      apply:async()=>{await upd('orders',{status:to},[['id',od.id]]);od.status=to;return 'অর্ডার '+esc(od.order_no)+' → '+esc(to)},
+      apply:async()=>{
+        const {error}=await sb.rpc('set_order_status',{p_order:od.id,p_status:to,p_note:'AI সহকারী থেকে'});
+        if(error)throw error;
+        od.status=to;return 'অর্ডার '+esc(od.order_no)+' → '+esc(to)
+      },
       mem:'অর্ডার '+od.order_no+' এখন '+to+'।'
     };
   }
