@@ -301,7 +301,7 @@ async function buildCtx(){
     sb.from('stock').select('product_id,size,color,qty,low_at'),
     sb.from('expenses').select('*').limit(300),
     sb.from('monthly_pl').select('*').order('month',{ascending:false}).limit(6),
-    sb.from('top_products').select('*').limit(10),
+    sb.from('product_sales_summary').select('*').limit(10),
     sb.from('repeat_customers').select('orders_count,lifetime_value,last_order').limit(10),
     sb.from('low_stock_alerts').select('*').limit(50),
     sb.rpc('daily_brief',{p_day:dkey(Date.now())})
@@ -567,7 +567,7 @@ async function showBrief(){
 
 async function loadNotes(){
   try{
-    const {data}=await sb.from('notifications').select('id,title_bn,body_bn,title_en,body_en,at,read').eq('audience','admin').order('at',{ascending:false}).limit(30);
+    const {data}=await sb.from('notifications').select('id,title_bn,body_bn,title_en,body_en,at,read').eq('audience','staff').order('at',{ascending:false}).limit(30);
     const rows=data||[], unread=rows.filter(r=>!r.read);
     const n=$('bellN');n.textContent=unread.length;n.style.display=unread.length?'block':'none';
     const list=$('noteList');
