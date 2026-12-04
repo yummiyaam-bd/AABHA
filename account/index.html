@@ -42,6 +42,12 @@ input:focus{border-color:var(--ac)}
 .n{padding:10px 0;border-top:1px solid var(--gb)}
 .n.u{border-left:3px solid var(--ac);padding-left:10px}
 .sum{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.tierb{display:inline-block;padding:3px 12px;border-radius:20px;font:800 11px var(--sans);color:#fff;background:#b08968}
+.tierb.silver{background:#8d9aab}.tierb.gold{background:#d9a02f}.tierb.vip{background:#7b4df0}
+.pbar{height:10px;border-radius:8px;background:var(--gb);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px}
+.big{font:700 2.2rem var(--serif);color:var(--ac);line-height:1}
+.rc{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.14em;background:var(--gl);border:1px dashed var(--ac);padding:8px 14px;border-radius:12px;display:inline-block;color:var(--ac)}
+.hist{font-size:13px;border-top:1px dashed var(--gb);padding:6px 0;display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -69,6 +75,7 @@ input:focus{border-color:var(--ac)}
 <section id="app" hidden>
   <a class="btn g" href="../" data-i="back" style="margin-bottom:16px">Back to shop</a>
   <div class="glass card" id="loy"></div>
+  <div class="glass card" id="pts" hidden></div>
   <div class="glass card"><h2 data-i="msgs">Messages</h2><div id="nts"></div></div>
   <h2 data-i="orders">My Orders</h2>
   <div id="ords"></div>
@@ -114,6 +121,52 @@ function renderLoy(p){
    +(fc>0?`<p>${t('freeHave')}</p>`:`<p class="mut">${10-(n%10)} ${t('freeIn')}</p>`);
 }
 
+
+/* ---- Loyalty points / tier / referral ---- */
+const L2={
+ en:{h:'Loyalty points',pts:'points',worth:'worth',tier:'Tier',next:'to reach',left:'to go',top:'You are at the top tier 🎉',earn:'Earn {n} points for every ৳100 you buy (more at higher tiers). Points are added when your order is delivered.',redeem:'Redeem points',amt:'Points to redeem',min:'Minimum {n} points.',coupon:'Your coupon code',couponUse:'Use it as the promo code at checkout (valid 60 days, one use).',refH:'Refer a friend',refD:'Share your code. When your friend\'s first order is delivered, you get {a} points and they get {b} points.',copy:'Copy code',share:'Share on WhatsApp',copied:'Copied!',have:'Have a friend\'s code?',apply:'Apply',okRef:'Referral applied! You\'ll get bonus points after your first delivered order.',ALREADY:'You already used a referral code.',HAS_ORDER:'Referral codes only work before your first order.',BAD_CODE:'That code was not found.',SELF:'You cannot use your own code.',refs:'Friends referred',hist:'Recent points activity',tiers:{bronze:'Bronze',silver:'Silver',gold:'Gold',vip:'VIP'},e:{MIN_REDEEM:'Not enough points to redeem (minimum {n}).',NOT_ENOUGH_POINTS:'You don\'t have that many points.'}},
+ bn:{h:'লয়্যালটি পয়েন্ট',pts:'পয়েন্ট',worth:'মূল্য',tier:'টিয়ার',next:'পৌঁছাতে',left:'বাকি',top:'আপনি সর্বোচ্চ টিয়ারে আছেন 🎉',earn:'প্রতি ৳১০০ কেনাকাটায় {n} পয়েন্ট (উচ্চ টিয়ারে আরও বেশি)। অর্ডার ডেলিভারি হলে পয়েন্ট যোগ হয়।',redeem:'পয়েন্ট রিডিম করুন',amt:'কত পয়েন্ট রিডিম করবেন',min:'কমপক্ষে {n} পয়েন্ট লাগবে।',coupon:'আপনার কুপন কোড',couponUse:'চেকআউটে প্রোমো কোডে বসান (৬০ দিন বৈধ, একবার ব্যবহার)।',refH:'বন্ধুকে রেফার করুন',refD:'আপনার কোড শেয়ার করুন। বন্ধুর প্রথম অর্ডার ডেলিভারি হলে আপনি পাবেন {a} পয়েন্ট আর বন্ধু পাবে {b} পয়েন্ট।',copy:'কোড কপি',share:'WhatsApp এ শেয়ার',copied:'কপি হয়েছে!',have:'বন্ধুর কোড আছে?',apply:'ব্যবহার করুন',okRef:'রেফারেল যুক্ত হয়েছে! প্রথম অর্ডার ডেলিভারি হলে বোনাস পয়েন্ট পাবেন।',ALREADY:'আপনি আগেই রেফারেল কোড ব্যবহার করেছেন।',HAS_ORDER:'রেফারেল কোড শুধু প্রথম অর্ডারের আগে কাজ করে।',BAD_CODE:'কোডটি পাওয়া যায়নি।',SELF:'নিজের কোড নিজে ব্যবহার করা যায় না।',refs:'রেফার করা বন্ধু',hist:'সাম্প্রতিক পয়েন্ট',tiers:{bronze:'ব্রোঞ্জ',silver:'সিলভার',gold:'গোল্ড',vip:'VIP'},e:{MIN_REDEEM:'রিডিম করতে কমপক্ষে {n} পয়েন্ট লাগবে।',NOT_ENOUGH_POINTS:'আপনার এত পয়েন্ট নেই।'}}
+};
+const l2=(k,r)=>{let v=(L2[LANG]&&L2[LANG][k]);if(v==null)v=L2.en[k];if(typeof v==='string'&&r)Object.keys(r).forEach(x=>v=v.split('{'+x+'}').join(r[x]));return v};
+function renderPts(){
+  const box=$('#pts'),Lo=CACHE&&CACHE.loy;
+  if(!Lo){box.hidden=true;return}
+  box.hidden=false;
+  const th=Lo.tier,tn=l2('tiers')[th];
+  const prog=Lo.next_at?Math.min(100,Math.round(Lo.spent*100/Lo.next_at)):100;
+  const canRef=!Lo.referred&&(!CACHE.orders||CACHE.orders.length===0);
+  const msg=window._ptsMsg?`<p class="ok" style="margin:10px 0 0">${window._ptsMsg}</p>`:'';
+  box.innerHTML=`<div class="top"><h2 style="margin:0">${l2('h')}</h2><span class="tierb ${th}">${tn}</span></div>
+   <div style="margin:12px 0 4px"><span class="big">${Number(Lo.points).toLocaleString('en-US')}</span> <span class="mut">${l2('pts')} · ${l2('worth')} ${fm(Math.round(Lo.points*Lo.point_value))}</span></div>
+   ${Lo.next_tier?`<div class="pbar"><i style="width:${prog}%"></i></div><p class="mut" style="margin:0;font-size:13px">${fm(Math.max(0,Lo.next_at-Lo.spent))} ${l2('left')} → ${l2('tiers')[Lo.next_tier]}</p>`:`<p class="mut" style="margin:8px 0 0;font-size:13px">${l2('top')}</p>`}
+   <p class="mut" style="font-size:12.5px;margin:10px 0">${l2('earn',{n:Lo.earn_per_100})}</p>
+   <div class="row" style="align-items:center"><input id="rd-n" type="number" min="${Lo.min_redeem}" placeholder="${l2('amt')}" style="max-width:180px;margin:0"><button class="btn" id="rd-b" type="button" ${Lo.points<Lo.min_redeem?'disabled':''}>${l2('redeem')}</button></div>
+   <p class="mut" style="font-size:12px;margin:6px 0 0">${l2('min',{n:Lo.min_redeem})}</p>${msg}
+   <h2 style="font-size:1.2rem;margin:22px 0 6px">${l2('refH')}</h2>
+   <p class="mut" style="font-size:13px;margin:0 0 10px">${l2('refD',{a:Lo.ref_referrer,b:Lo.ref_friend})}</p>
+   <span class="rc">${esc(Lo.code)}</span>
+   <div class="row" style="margin:10px 0"><button class="btn g" id="rc-c" type="button">${l2('copy')}</button><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent((LANG==='bn'?'AABHA তে অর্ডারের আগে আমার কোডটা ব্যবহার করুন: ':'Use my code on AABHA before your first order: ')+Lo.code+' '+location.origin+'/account/')}">${l2('share')}</a></div>
+   <p class="mut" style="font-size:13px;margin:0">${l2('refs')}: <b class="ac">${Lo.ref_rewarded}</b> / ${Lo.ref_count}</p>
+   ${canRef?`<div style="margin-top:14px"><p class="mut" style="font-size:13px;margin:0 0 6px">${l2('have')}</p><div class="row" style="align-items:center"><input id="rf-c" placeholder="AB1234" style="max-width:180px;margin:0;text-transform:uppercase"><button class="btn g" id="rf-b" type="button">${l2('apply')}</button></div></div>`:''}
+   ${Lo.history&&Lo.history.length?`<h2 style="font-size:1.2rem;margin:22px 0 6px">${l2('hist')}</h2>`+Lo.history.map(h=>`<div class="hist"><span>${esc(h.note||h.kind)} · ${dt(h.created_at)}</span><b class="${h.points>0?'ok':'er'}">${h.points>0?'+':''}${h.points}</b></div>`).join(''):''}`;
+}
+$('#pts').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||!sb)return;const Lo=CACHE&&CACHE.loy;if(!Lo)return;
+  if(b.id==='rc-c'){try{await navigator.clipboard.writeText(Lo.code)}catch(x){}b.textContent=l2('copied');return}
+  if(b.id==='rd-b'){
+    const n=parseInt($('#rd-n').value,10)||0;if(!n)return;b.disabled=true;
+    const r=await sb.rpc('redeem_points',{p_points:n});b.disabled=false;
+    if(r.error){const k=Object.keys(L2.en.e).find(k=>r.error.message.includes(k));window._ptsMsg=null;alert(k?l2('e')[k].split('{n}').join(Lo.min_redeem):t('fail'));return}
+    window._ptsMsg=l2('coupon')+': <span class="rc" style="padding:2px 10px">'+esc(r.data.code)+'</span> ('+fm(r.data.value)+') — '+l2('couponUse');
+    loadAll();return}
+  if(b.id==='rf-b'){
+    const c=$('#rf-c').value.trim();if(!c)return;b.disabled=true;
+    const r=await sb.rpc('apply_referral',{p_code:c});b.disabled=false;
+    if(r.error||!r.data){alert(t('fail'));return}
+    if(!r.data.ok){alert(l2(r.data.err)||t('fail'));return}
+    window._ptsMsg=l2('okRef');loadAll()}
+});
+
 function orderCard(o,C){
   const items=C.items.filter(i=>i.order_id===o.id);
   const evs=C.events.filter(e=>e.order_id===o.id).sort((a,b)=>new Date(a.at)-new Date(b.at));
@@ -140,7 +193,7 @@ function orderCard(o,C){
 
 function paint(){
   const C=CACHE;if(!C)return;
-  renderLoy(C.p);
+  renderLoy(C.p);renderPts();
   const un=C.nts.filter(n=>!n.read).length;
   $('#nts').innerHTML=C.nts.length
     ?(un?`<button class="btn g" data-mr="1" style="margin-bottom:8px">${t('markRead')} (${un})</button>`:'')
@@ -165,7 +218,8 @@ async function loadAll(){
       const [a,b]=await Promise.all([sb.from('order_items').select('*').in('order_id',ids),sb.from('order_events').select('*').in('order_id',ids)]);
       items=a.data||[];events=b.data||[];
     }
-    CACHE={p:pr.data||null,orders:od.data||[],items:items,events:events,nts:nt.data||[]};
+    let lo=null;try{const lr=await sb.rpc('my_loyalty');if(!lr.error)lo=lr.data}catch(x){}
+    CACHE={p:pr.data||null,orders:od.data||[],items:items,events:events,nts:nt.data||[],loy:lo};
     $('#err').hidden=true;paint();
   }catch(e){$('#err').textContent=t('err');$('#err').hidden=false}
   busy=false;

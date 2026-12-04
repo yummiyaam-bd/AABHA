@@ -241,7 +241,7 @@ const FALL=[
 const FB=[{n:'Festive Couple',parts:['Mint Brocade Panjabi','Midnight Blue Saree'],saving:610},{n:'Winter Couple',parts:['Camel Check Blazer','Camel Wool Coat'],saving:510},{n:'Smart Edit',parts:['Suede Tan Blazer','Ribbed Knit Top'],saving:510}];
 const stat=x=>({...x,id:null,url:'',pos:POS[x.im]||'50% 22%'});
 const mk=r=>({id:r.id,n:r.name,im:r.image_key||'',url:r.image_url||'',pos:POS[r.image_key]||'50% 22%',cat:r.category,p:+r.price,o:r.old_price?+r.old_price:+r.price,d:r.description||'',tg:r.tag||'',sz:r.sizes&&r.sizes.length?r.sizes:S4});
-let D=FALL.map(stat),BUN=[],STK={},ORD=false,SESS=null,PROF=null,TOP=[],promo=false,mode='Delivery',flt='all',qry='',ST=[],BS=[],cart={},WL=new Set();
+let D=FALL.map(stat),BUN=[],STK={},ORD=false,SESS=null,PROF=null,TOP=[],promo=false,cpn=null,mode='Delivery',flt='all',qry='',ST=[],BS=[],cart={},WL=new Set();
 const mkBun=L=>L.map(b=>({n:b.n,saving:b.saving,parts:b.parts.map(n=>D.findIndex(x=>x.n==n)).filter(i=>i>=0)})).filter(b=>b.parts.length>1);
 BUN=mkBun(FB);
 async function loadStock(){if(!ORD)return;try{const{data}=await sb.from('stock').select('product_id,size,qty');STK={};(data||[]).forEach(s=>{const k=s.product_id+'|'+s.size;STK[k]=(STK[k]||0)+s.qty})}catch(e){}}
@@ -281,14 +281,14 @@ setInterval(()=>{if(document.hidden||$('#slw').classList.contains('off')||Date.n
 function calc(){const ks=Object.keys(cart).filter(k=>find(k));let n=0,sub=0,fp=0;const q={};ks.forEach(k=>{const x=find(k);n+=cart[k];sub+=cart[k]*x.p;q[ik(x)]=(q[ik(x)]||0)+cart[k];fp=Math.max(fp,x.p)});
  let bs=0;BUN.forEach(b=>{const m=Math.min(...b.parts.map(i=>q[ik(D[i])]||0));if(m>0)bs+=b.saving*m});
  const oc=PROF?PROF.orders_count:0;let pc=oc>=3?20:oc>=1?10:0,lb=oc>=3?'Loyalty card 20%':oc>=1?'Gift card 10%':'';if(promo&&pc<10){pc=10;lb='Promo AABHA10'}
- const fr=PROF&&PROF.free_item_credit>0&&n?fp:0,base=sub-bs-fr,disc=Math.min(sub,bs+Math.round(base*pc/100)+fr),fee=n&&mode=='Delivery'&&sub-disc<MIN?FEE:0;
- return{ks,n,sub,bs,pc,lb,fr,disc,fee,tot:sub-disc+fee}}
+ const fr=PROF&&PROF.free_item_credit>0&&n?fp:0,base=sub-bs-fr,disc0=Math.min(sub,bs+Math.round(base*pc/100)+fr),cd=cpn&&n?Math.min(cpn.d,Math.max(0,sub-disc0)):0,disc=disc0+cd,fee=n&&mode=='Delivery'&&sub-disc<MIN&&!(cpn&&cpn.ship)?FEE:0;
+ return{ks,n,sub,bs,pc,lb,fr,cd,disc,fee,tot:sub-disc+fee}}
 const SID=(()=>{try{let s=localStorage.getItem('aa_sid');if(!s){s=String(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('aa_sid',s)}return s}catch(e){return Date.now()+'-'+Math.random().toString(36).slice(2)}})();
 let ctm;function track(c){if(!ORD)return;clearTimeout(ctm);ctm=setTimeout(()=>{sb.rpc('track_cart',{p_session:SID,p_items:c.ks.map(k=>({name:find(k).n,size:k.split('|')[1],qty:cart[k]})),p_total:c.sub}).then(()=>{},()=>{})},2000)}
 function up(){const c=calc();
  $('#lines').innerHTML=c.ks.length?c.ks.map(k=>{const x=find(k),s=k.split('|')[1];return `<div class="ln"><span>${esc(x.n)}<small>${tr('Size')} ${esc(s)}</small></span><div><button data-m="${esc(k)}">&minus;</button><b>${cart[k]}</b><button data-p="${esc(k)}">+</button></div><em>${fm(cart[k]*x.p)}</em></div>`}).join(''):`<p class="mut">${tr('Your order is empty. Add something you love!')}</p>`;
  const pd=Math.round((c.sub-c.bs-c.fr)*c.pc/100);
- $('#sum').innerHTML=`<div><span>${tr('Subtotal')}</span><span>${fm(c.sub)}</span></div>`+(c.bs?`<div><span>${tr('Outfit deal')}</span><span>&minus;${fm(c.bs)}</span></div>`:'')+(pd?`<div><span>${esc(tr(c.lb))}</span><span>&minus;${fm(pd)}</span></div>`:'')+(c.fr?`<div><span>${tr('Free item')}</span><span>&minus;${fm(c.fr)}</span></div>`:'')+`<div><span>${tr('Delivery')}</span><span>${mode=='Delivery'?(c.fee?fm(c.fee):tr('Free')):'&mdash;'}</span></div>`;
+ $('#sum').innerHTML=`<div><span>${tr('Subtotal')}</span><span>${fm(c.sub)}</span></div>`+(c.bs?`<div><span>${tr('Outfit deal')}</span><span>&minus;${fm(c.bs)}</span></div>`:'')+(pd?`<div><span>${esc(tr(c.lb))}</span><span>&minus;${fm(pd)}</span></div>`:'')+(c.fr?`<div><span>${tr('Free item')}</span><span>&minus;${fm(c.fr)}</span></div>`:'')+(c.cd?`<div><span>${esc('Coupon '+cpn.code)}</span><span>&minus;${fm(c.cd)}</span></div>`:'')+`<div><span>${tr('Delivery')}</span><span>${mode=='Delivery'?(c.fee?fm(c.fee):tr('Free')):'&mdash;'}</span></div>`;
  $('#tot').textContent=fm(c.tot);const rem=Math.max(0,MIN-(c.sub-c.disc));$('#fb').style.width=Math.min(100,(c.sub-c.disc)/MIN*100)+'%';
  $('#fm').textContent=!c.ks.length?'':mode!='Delivery'?tr('No delivery fee for store pickup'):rem?(LANG=='bn'?`ফ্রি ডেলিভারির জন্য আরও ${fm(rem)} যোগ করুন`:`Add ${fm(rem)} more for free delivery`):tr('✦ You get free delivery!');
  $('#eta').textContent=c.n?`${tr('Estimated delivery')}: ${ETA[0]}–${ETA[1]} ${tr('days')}`:'';
@@ -310,20 +310,25 @@ async function loadTop(){TOP=[];if(ORD){try{const{data}=await sb.rpc('top_produc
 $('#q').oninput=e=>{qry=e.target.value.toLowerCase().trim();grid();renderSlider();sugg()};$('#q').onfocus=sugg;$('#q').onblur=()=>setTimeout(()=>{$('#sg2').hidden=true},180);
 $('#ov').onclick=$('#bx').onclick=$('#hb').onclick=openCart;$('#dx').onclick=$('#bk').onclick=()=>dr(false);
 $$('[name=mode]').forEach(r=>r.onchange=()=>{mode=r.value;const a=$('#ad');a.required=mode=='Delivery';a.placeholder=tr(mode=='Delivery'?'Delivery address':'Pickup time (optional)');up()});
-$('#pa').onclick=()=>{promo=$('#pc').value.trim().toUpperCase()==CODE;toast(tr(promo?'Promo applied: 10% off':'Invalid promo code'));up()};
+$('#pa').onclick=async()=>{const v=$('#pc').value.trim().toUpperCase();cpn=null;
+ if(v==CODE){promo=true;toast(tr('Promo applied: 10% off'));up();return}
+ promo=false;if(!v){toast(tr('Invalid promo code'));up();return}
+ try{const c0=calc(),r=await sb.rpc('validate_coupon',{p_code:v,p_subtotal:Math.max(0,c0.sub-c0.disc)});
+  if(r.data&&r.data.ok){cpn={code:v,d:+r.data.discount||0,ship:!!r.data.free_shipping};toast(tr('Coupon applied')==='Coupon applied'&&LANG=='bn'?'কুপন কাজ করেছে':'Coupon applied')}else toast(tr('Invalid promo code'))}catch(e){toast(tr('Invalid promo code'))}
+ up()};
 const errMsg=m=>/BAD_PHONE/.test(m)?tr('Enter a valid mobile number like 01XXXXXXXXX.'):/BAD_ADDRESS/.test(m)?tr('Please write your full address.'):/OUT_OF_STOCK/.test(m)?tr('Sorry, an item just sold out:')+' '+m.split('OUT_OF_STOCK:')[1]:/LOGIN_REQUIRED/.test(m)?tr('Please log in first.'):tr('Could not place the order. Please try again.');
 $('#co').onsubmit=async e=>{e.preventDefault();const c=calc(),dn=$('#dn');dn.style.display='block';try{dn.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}if(!c.n){dn.textContent=tr('Please add items first.');return}
  const f=new FormData(e.target),v=k=>f.get(k)||'';
  if(ORD){if(!SESS){dn.textContent=tr('Please log in first.');return}
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;dn.textContent=tr('Placing your order...');
   const items=c.ks.map(k=>({product_id:find(k).id,size:k.split('|')[1],color:'',qty:cart[k]}));
-  const{data,error}=await Promise.race([sb.rpc('place_order',{p_name:v('name'),p_phone:v('phone').replace(/\s/g,''),p_address:v('addr'),p_mode:mode,p_payment:v('pay'),p_note:v('note'),p_promo:promo?CODE:'',p_items:items}),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'TIMEOUT'}}),25000))]);btn.disabled=false;
+  const{data,error}=await Promise.race([sb.rpc('place_order',{p_name:v('name'),p_phone:v('phone').replace(/\s/g,''),p_address:v('addr'),p_mode:mode,p_payment:v('pay'),p_note:v('note'),p_promo:promo?CODE:(cpn?cpn.code:''),p_items:items}),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'TIMEOUT'}}),25000))]);btn.disabled=false;
   if(error){dn.textContent=errMsg(error.message||'');return}
   dn.innerHTML=`✦ ${tr('Thank you')}, ${esc(v('name'))}! ${tr('Order')} #${data.order_no} · ${fm(data.total)}${data.discount_label?' ('+esc(tr(data.discount_label))+')':''}<br>${tr('Estimated delivery')}: ${ETA[0]}–${ETA[1]} ${tr('days')}<br><a class="btn" style="margin-top:10px" href="account/">${tr('Track your order')}</a>`;
-  confetti();cart={};promo=false;e.target.reset();mode='Delivery';$('#ad').required=true;await loadStock();await setSess(SESS);grid();return}
+  confetti();cart={};promo=false;cpn=null;e.target.reset();mode='Delivery';$('#ad').required=true;await loadStock();await setSess(SESS);grid();return}
  const pdv=Math.round((c.sub-c.bs-c.fr)*c.pc/100),msg=`New order (${mode})\n`+c.ks.map(k=>`${cart[k]} x ${find(k).n} - Size ${k.split('|')[1]}`).join('\n')+`\nSubtotal: ${c.sub} TK`+(c.bs?`\nOutfit deal: -${c.bs} TK`:'')+(pdv?`\n${c.lb}: -${pdv} TK`:'')+`\nDelivery: ${c.fee} TK\nTOTAL: ${c.tot} TK\nPayment: ${v('pay')}\nNote: ${v('note')||'-'}\nName: ${v('name')}\nPhone: ${v('phone')}\n${mode=='Delivery'?'Address':'Pickup'}: ${v('addr')||'-'}`;
  dn.innerHTML=`✦ ${tr('Thank you')}, ${esc(v('name'))}!<br><a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a>`;
- confetti();cart={};promo=false;e.target.reset();mode='Delivery';$('#ad').required=true;up()};
+ confetti();cart={};promo=false;cpn=null;e.target.reset();mode='Delivery';$('#ad').required=true;up()};
 /* ---- login state ---- */
 async function setSess(s){SESS=s;PROF=null;if(s&&DB){try{const{data}=await sb.from('profiles').select('*').eq('id',s.user.id).single();PROF=data}catch(e){}}
  const f=$('#co');if(PROF&&f){if(!f.elements['name'].value)f.elements['name'].value=PROF.full_name||'';if(!f.elements['phone'].value)f.elements['phone'].value=PROF.phone||''}

@@ -9,62 +9,108 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="admin.js"></script>
 <style>
-.crm{--bd:#eadfd6;--a1:#e8b4a0;--a2:#b8715a;--mut:#8a7d74;--card:#fff}
+.crm{--bd:var(--line,rgba(22,40,40,.09));--mut:var(--mut,#6c777d);--cardx:rgba(255,255,255,.78);
+  --t-bronze:#b08968;--t-silver:#8d9aab;--t-gold:#d9a02f;--t-vip:#7b4df0}
 .crm *{box-sizing:border-box}
-.cx-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;min-width:0}
-.cx-card h4{margin:0 0 10px;font-size:14px}
-.cx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.cx-stats .cx-card small{display:block;font-size:11px;color:var(--mut);margin-bottom:4px}
-.cx-stats .cx-card b{font-size:1.45rem}
-.cx-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
-.cx-bars{display:flex;gap:4px;align-items:flex-end;height:90px}
-.cx-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px;color:var(--mut)}
-.cx-bars i{display:block;width:100%;background:linear-gradient(#e8b4a0,#b8715a);border-radius:4px 4px 0 0;min-height:3px}
-.cx-bars span{margin-top:3px}
-.cx-donut{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.cx-ring{width:96px;height:96px;border-radius:50%;position:relative;flex:none}
-.cx-ring::after{content:attr(data-n);position:absolute;inset:18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.cx-leg{font-size:12px;display:grid;gap:4px}
-.cx-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.cx-top{display:grid;gap:8px;font-size:13px}
-.cx-top div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--bd);padding-bottom:5px}
-.cx-top span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crm button,.crm input,.crm select,.crm textarea{font-family:inherit}
+.cx-card{background:var(--cardx);border:1px solid var(--rim,#fff);border-radius:22px;padding:16px;min-width:0;box-shadow:var(--shadow)}
+.cx-card h4{margin:0 0 12px;font-size:14px;font-weight:700}
+.cx-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.cx-h h4{margin:0}
+.sub{color:var(--mut);font-size:13px}
+.sub.s{font-size:11.5px}
+
+/* quick stats */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.qs .cx-card{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.qs .tp{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12.5px;font-weight:600}
+.qs .ic{width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;color:var(--ink);flex:none}
+.qs b{font-size:1.7rem;line-height:1;letter-spacing:-.02em}
+.dl{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--mut)}
+.dl i{font-style:normal;font-weight:800;font-size:10.5px;padding:2px 7px;border-radius:20px;background:#e3f4eb;color:#1f8a5b}
+.dl i.w{background:#fdf0d6;color:#a8700f}.dl i.r{background:#fde3e6;color:#c23447}.dl i.v{background:#ece6fd;color:#5b34c9}
+
+/* tabs, chips, buttons */
 .cx-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;align-items:center}
-.cb{flex:none;background:#fff;border:1px solid var(--bd);color:inherit;border-radius:20px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
-.cb.on,.cb.pr{background:linear-gradient(135deg,#e8b4a0,#b8715a);color:#fff;border-color:transparent}
-.cb:disabled{opacity:.5}
+.cx-row::-webkit-scrollbar{display:none}
+.cb{flex:none;background:#fff;border:1px solid var(--bd);color:inherit;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.cb:hover{transform:translateY(-1px)}
+.cb.on{background:var(--ink,#16191c);color:#fff;border-color:transparent}
+.cb.pr{background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;border-color:transparent}
+.cb.sm{padding:5px 11px;font-size:12px}
+.cb:disabled{opacity:.5;cursor:default;transform:none}
 .cb.red{color:#b83b4a}
-.cr-in{width:100%;background:#fff;border:1px solid var(--bd);border-radius:14px;color:inherit;padding:11px 14px;font:inherit;font-size:14px;outline:none;margin-bottom:10px}
-.cr-c{display:flex;gap:12px;align-items:center;padding:11px;border-radius:16px;background:#fff;border:1px solid var(--bd);margin-bottom:8px;cursor:pointer}
-.cr-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#e8b4a0,#b8715a);color:#fff}
-.cr-c .m{flex:1;min-width:0}.cr-c b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-c small{color:var(--mut);font-size:12px}
-.cr-p{font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;background:#6b7280;color:#fff;white-space:nowrap}
-.cr-p.vip{background:#d9a85f}.cr-p.new{background:#2f855a}.cr-p.inactive{background:#b8715a}.cr-p.lead{background:#94a3b8}
-.cr-un{background:#d9778a;color:#fff;border-radius:10px;font-size:10px;font-weight:800;padding:2px 7px}
+.cb .n{font-size:10px;font-weight:800;background:rgba(22,25,28,.08);padding:1px 7px;border-radius:10px}
+.cb.on .n{background:rgba(255,255,255,.22)}
+.cr-in{width:100%;background:#fff;border:1px solid rgba(22,40,40,.16);border-radius:14px;color:inherit;padding:10px 14px;font-size:14px;outline:none;margin-bottom:10px}
+.cr-in:focus{border-color:var(--ac2,#7b4df0)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fg label{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin:0 0 4px}
+.fg .cr-in{margin:0}
 .ws>section{display:none}
-.ws[data-tab=cus] #t-cus,.ws[data-tab=sup] #t-sup,.ws[data-tab=off] #t-off,.ws[data-tab=add] #t-add{display:block}
-@media(min-width:1100px){
- .ws{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
- .ws>#t-sup{display:block;grid-column:2;grid-row:1/span 3;position:sticky;top:10px}
- .ws[data-tab=sup] #t-cus{display:block}
- #tabs [data-t=sup]{display:none}
-}
+.ws[data-tab=cus] #t-cus,.ws[data-tab=seg] #t-seg,.ws[data-tab=loy] #t-loy,.ws[data-tab=ref] #t-ref,.ws[data-tab=sup] #t-sup,.ws[data-tab=off] #t-off,.ws[data-tab=add] #t-add{display:block}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+
+/* table */
+.tw{overflow-x:auto;border-radius:18px;border:1px solid var(--bd);background:#fff}
+table.ct{width:100%;border-collapse:collapse;font-size:13px}
+.ct th{font-size:11px;font-weight:700;color:var(--mut);text-align:left;padding:11px 12px;white-space:nowrap;background:#fafbfa;border-bottom:1px solid var(--bd)}
+.ct td{padding:11px 12px;border-bottom:1px solid var(--bd);white-space:nowrap;vertical-align:middle}
+.ct tr[data-c]{cursor:pointer}.ct tr[data-c]:hover td{background:#f6f4fd}
+.ct tr:last-child td{border-bottom:0}
+.ct .who{display:flex;gap:10px;align-items:center;min-width:170px}
+.ct .who b{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.ct .who small{color:var(--mut);font-size:11.5px}
+.ct .num{text-align:right}
+.cr-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;font-size:14px}
+.tr{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.tr.bronze{background:#f4e9df;color:#8a6140}.tr.silver{background:#e7ecf2;color:#5d6a7b}
+.tr.gold{background:#fbefcf;color:#9a6a05}.tr.vip{background:#ece6fd;color:#5b34c9}
+.cr-p{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#eceff1;color:#56636b}
+.cr-p.new{background:#e3f4eb;color:#1f8a5b}.cr-p.inactive{background:#fde3e6;color:#c23447}.cr-p.lead{background:#eef1f5;color:#6c7a8c}.cr-p.vip{background:#ece6fd;color:#5b34c9}.cr-p.risk{background:#fdf0d6;color:#a8700f}
+.pts{font-weight:800;color:var(--ac2,#7b4df0)}
+.cr-un{background:#d9778a;color:#fff;border-radius:10px;font-size:10px;font-weight:800;padding:2px 7px}
+.empty{padding:26px;text-align:center;color:var(--mut);font-size:13.5px}
+@media(max-width:820px){.hm{display:none}.ct .who{min-width:0}.ct .who b{max-width:130px}}
+
+/* mini charts */
+.bars{display:flex;gap:4px;align-items:flex-end;height:96px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:9px;color:var(--mut)}
+.bars i{display:block;width:100%;background:linear-gradient(var(--ac2,#7b4df0),var(--ac,#f08a24));border-radius:5px 5px 0 0;min-height:3px}
+.bars span{margin-top:3px}
+.hb{display:grid;gap:9px}
+.hb .r{display:grid;grid-template-columns:78px 1fr 44px;gap:8px;align-items:center;font-size:12.5px}
+.hb .t{height:9px;border-radius:6px;background:#eceff1;overflow:hidden}.hb .t i{display:block;height:100%;border-radius:6px}
+.lb{display:grid;gap:7px;font-size:13px}
+.lb .r{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px dashed var(--bd);padding-bottom:6px}
+.lb .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* progress */
+.pg{height:10px;border-radius:8px;background:#eceff1;overflow:hidden;margin:8px 0 4px}
+.pg i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ac,#f08a24),var(--ac2,#7b4df0))}
+
+/* drawer */
+.cx-bd{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:79;display:none}.cx-bd.on{display:block}
+.cr-dr{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);z-index:80;background:#f7f8f7;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;display:none;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+.cr-dr.on{display:block}
+.cr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.cr-g div{text-align:center;padding:10px 4px;border-radius:14px;background:#fff;border:1px solid var(--bd)}
+.cr-g b{display:block;font-size:1.05rem}.cr-g small{font-size:10px;color:var(--mut)}
+.cr-h{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px;font-weight:700}
+.cr-o{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-top:1px dashed var(--bd)}
+.box{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:8px}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.08em;background:#f1eefd;color:#5b34c9;padding:3px 9px;border-radius:8px}
+.plus{color:#1f8a5b;font-weight:800}.minus{color:#c23447;font-weight:800}
+
+/* support */
 #sup-msgs{max-height:48vh;overflow-y:auto;padding:4px 2px}
 #sup-list{max-height:62vh;overflow-y:auto}
+.cr-c{display:flex;gap:12px;align-items:center;padding:11px;border-radius:16px;background:#fff;border:1px solid var(--bd);margin-bottom:8px;cursor:pointer}
+.cr-c .m{flex:1;min-width:0}.cr-c b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cr-c small{color:var(--mut);font-size:12px}
 .cr-msg{max-width:85%;padding:9px 13px;border-radius:14px;margin:6px 0;font-size:14px;white-space:pre-wrap;word-break:break-word}
-.cr-msg.c{background:#f1e8e0;margin-right:auto}.cr-msg.s{background:linear-gradient(135deg,#e8b4a0,#b8715a);color:#fff;margin-left:auto}
+.cr-msg.c{background:#eef1ef;margin-right:auto}.cr-msg.s{background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;margin-left:auto}
 .cr-msg small{display:block;font-size:10px;opacity:.7;margin-top:2px}
 .cr-note{padding:12px;border-radius:14px;background:#fdecef;border:1px solid #e9a9b3;font-size:13px;margin-bottom:12px}
-.sub{color:var(--mut);font-size:13px}
-.cx-bd{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:79;display:none}
-.cx-bd.on{display:block}
-.cr-dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);z-index:80;background:#fbf7f2;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;display:none;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
-.cr-dr.on{display:block}
-.cr-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.cr-g div{text-align:center;padding:10px 4px;border-radius:14px;background:#fff;border:1px solid var(--bd)}
-.cr-g b{display:block;font-size:1.1rem}.cr-g small{font-size:10px;color:var(--mut)}
-.cr-h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
-.cr-o{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px dashed var(--bd)}
 .tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 [hidden]{display:none!important}
 </style>
@@ -72,40 +118,95 @@
 <body>
 <div id="page" class="crm">
 
-  <div class="cx-stats" id="stats"></div>
-
-  <div class="cx-charts">
-    <div class="cx-card"><h4>নতুন গ্রাহক (গত ১৪ দিন)</h4><div class="cx-bars" id="ch-new"></div></div>
-    <div class="cx-card"><h4>গ্রাহকের ধরন</h4><div class="cx-donut"><div class="cx-ring" id="ch-ring"></div><div class="cx-leg" id="ch-leg"></div></div></div>
-    <div class="cx-card"><h4>কে কতবার অর্ডার করেছে</h4><div class="cx-bars" id="ch-freq"></div></div>
-    <div class="cx-card"><h4>সেরা ৫ গ্রাহক (মোট কেনা)</h4><div class="cx-top" id="ch-top"></div></div>
-  </div>
+  <div class="qs" id="stats"></div>
 
   <div class="cx-row" id="tabs">
-    <button class="cb on" data-t="cus">গ্রাহক</button>
-    <button class="cb" data-t="sup">সাপোর্ট চ্যাট <span class="cr-un" id="unc" hidden></span></button>
-    <button class="cb" data-t="off">অফার পাঠান</button>
-    <button class="cb" data-t="add">+ নতুন গ্রাহক</button>
+    <button class="cb on" data-t="cus">👥 গ্রাহক</button>
+    <button class="cb" data-t="seg">🎯 সেগমেন্ট</button>
+    <button class="cb" data-t="loy">⭐ লয়্যালটি</button>
+    <button class="cb" data-t="ref">🤝 রেফারেল</button>
+    <button class="cb" data-t="sup">💬 সাপোর্ট <span class="cr-un" id="unc" hidden></span></button>
+    <button class="cb" data-t="off">🎁 অফার</button>
+    <button class="cb" data-t="add">+ নতুন</button>
   </div>
 
   <div class="ws" id="ws" data-tab="cus">
 
+    <!-- ===== গ্রাহক ===== -->
     <section id="t-cus">
-      <input class="cr-in" id="q" placeholder="নাম বা ফোন খুঁজুন...">
+      <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div class="cx-card"><h4>নতুন গ্রাহক (গত ১৪ দিন)</h4><div class="bars" id="ch-new"></div></div>
+        <div class="cx-card"><h4>VIP টিয়ার বিভাজন</h4><div class="hb" id="ch-tier"></div></div>
+        <div class="cx-card"><h4>সেরা ৫ গ্রাহক (LTV)</h4><div class="lb" id="ch-top"></div></div>
+      </div>
+      <input class="cr-in" id="q" placeholder="🔍 নাম, ফোন বা রেফারেল কোড খুঁজুন...">
       <div class="cx-row" id="segs">
-        <button class="cb on" data-s="all">সব</button><button class="cb" data-s="new">নতুন</button><button class="cb" data-s="regular">নিয়মিত</button><button class="cb" data-s="vip">VIP</button><button class="cb" data-s="inactive">নিষ্ক্রিয়</button><button class="cb" data-s="lead">অর্ডার নেই</button>
+        <button class="cb on" data-s="all">সব</button><button class="cb" data-s="new">নতুন</button><button class="cb" data-s="regular">নিয়মিত</button><button class="cb" data-s="vip">VIP</button><button class="cb" data-s="risk">ঝুঁকিতে</button><button class="cb" data-s="inactive">নিষ্ক্রিয়</button><button class="cb" data-s="lead">অর্ডার নেই</button>
       </div>
       <div class="cx-row">
-        <select class="cr-in" id="sort" style="margin:0;max-width:220px">
-          <option value="recent">সাম্প্রতিক অর্ডার</option>
-          <option value="orders">বেশি অর্ডার</option>
-          <option value="spent">বেশি কেনাকাটা</option>
+        <select class="cr-in" id="tierf" style="margin:0;max-width:160px">
+          <option value="">সব টিয়ার</option><option value="vip">VIP</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option>
+        </select>
+        <select class="cr-in" id="sort" style="margin:0;max-width:200px">
+          <option value="recent">সাম্প্রতিক অর্ডার</option><option value="orders">বেশি অর্ডার</option><option value="spent">বেশি কেনাকাটা</option><option value="ltv">বেশি প্রেডিক্টেড LTV</option><option value="pts">বেশি পয়েন্ট</option>
         </select>
         <button class="cb" id="csv">⬇ CSV</button>
       </div>
       <div id="list"><div class="empty">লোড হচ্ছে...</div></div>
     </section>
 
+    <!-- ===== সেগমেন্ট ===== -->
+    <section id="t-seg">
+      <div class="cx-card" style="margin-bottom:12px">
+        <h4>🎯 স্মার্ট সেগমেন্ট (অটো)</h4>
+        <div class="cx-row" id="autoseg" style="flex-wrap:wrap;overflow:visible"></div>
+      </div>
+      <div class="cx-card" style="margin-bottom:12px">
+        <h4>নিজের সেগমেন্ট বানান</h4>
+        <div class="fg">
+          <div><label>সেগমেন্টের নাম</label><input class="cr-in" id="sg-name" placeholder="যেমন: ঈদ VIP"></div>
+          <div><label>টিয়ার</label><select class="cr-in" id="sg-tier"><option value="">যেকোনো</option><option value="vip">VIP</option><option value="gold">Gold+</option><option value="silver">Silver+</option><option value="bronze">শুধু Bronze</option></select></div>
+          <div><label>কমপক্ষে অর্ডার</label><input class="cr-in" id="sg-mino" type="number" min="0" placeholder="0"></div>
+          <div><label>কমপক্ষে কেনা (৳)</label><input class="cr-in" id="sg-mins" type="number" min="0" placeholder="0"></div>
+          <div><label>সর্বোচ্চ কেনা (৳)</label><input class="cr-in" id="sg-maxs" type="number" min="0" placeholder="∞"></div>
+          <div><label>কতদিন অর্ডার নেই (≥)</label><input class="cr-in" id="sg-idmin" type="number" min="0" placeholder="0"></div>
+          <div><label>শেষ অর্ডার (≤ দিন আগে)</label><input class="cr-in" id="sg-idmax" type="number" min="0" placeholder="∞"></div>
+          <div><label>অর্ডার আছে?</label><select class="cr-in" id="sg-buy"><option value="">যেকোনো</option><option value="yes">হ্যাঁ</option><option value="no">না (শুধু লিড)</option></select></div>
+        </div>
+        <p class="sub" id="sg-prev" style="margin:10px 0"></p>
+        <div class="cx-row" style="margin:0">
+          <button class="cb pr" id="sg-save">💾 সেভ</button>
+          <button class="cb" id="sg-offer">🎁 অফার পাঠান</button>
+          <button class="cb" id="sg-csv">⬇ CSV</button>
+        </div>
+      </div>
+      <div class="cx-card"><h4>সেভ করা সেগমেন্ট</h4><div id="sg-list"></div></div>
+    </section>
+
+    <!-- ===== লয়্যালটি ===== -->
+    <section id="t-loy">
+      <div class="qs" id="loy-stats"></div>
+      <div class="g2">
+        <div class="cx-card"><h4>⚙️ লয়্যালটি নিয়ম</h4><div id="loy-cfg"></div></div>
+        <div class="cx-card"><h4>🏆 সবচেয়ে বেশি পয়েন্ট</h4><div class="lb" id="loy-top"></div></div>
+      </div>
+      <div class="cx-card"><h4>সাম্প্রতিক পয়েন্ট লেনদেন</h4><div id="loy-recent"></div></div>
+    </section>
+
+    <!-- ===== রেফারেল ===== -->
+    <section id="t-ref">
+      <div class="qs" id="ref-stats"></div>
+      <div class="cx-card" style="margin-bottom:12px">
+        <h4>কীভাবে কাজ করে</h4>
+        <p class="sub" style="margin:0" id="ref-how"></p>
+      </div>
+      <div class="g2">
+        <div class="cx-card"><h4>🥇 সেরা রেফারার</h4><div class="lb" id="ref-top"></div></div>
+        <div class="cx-card"><h4>সব রেফারেল</h4><div id="ref-list" style="max-height:420px;overflow-y:auto"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== সাপোর্ট ===== -->
     <section id="t-sup">
       <div class="cx-card">
         <h4>💬 কাস্টমার সাপোর্ট চ্যাট</h4>
@@ -121,31 +222,29 @@
       </div>
     </section>
 
+    <!-- ===== অফার ===== -->
     <section id="t-off">
       <div class="cx-card">
-        <h4>🎁 পুরোনো গ্রাহককে অফার পাঠান</h4>
+        <h4>🎁 গ্রাহককে অফার পাঠান</h4>
         <p class="sub" style="margin:0 0 12px">গ্রাহকের অ্যাকাউন্টের "মেসেজ" অংশে অফারটা দেখা যাবে।</p>
-        <select class="cr-in" id="o-aud">
-          <option value="inactive">নিষ্ক্রিয় গ্রাহক (৩০ দিনের বেশি অর্ডার নেই)</option>
-          <option value="all">সব গ্রাহক</option>
-          <option value="vip">VIP গ্রাহক</option>
-          <option value="regular">নিয়মিত গ্রাহক</option>
-          <option value="new">নতুন গ্রাহক</option>
-          <option value="lead">যারা এখনো অর্ডার করেননি</option>
-          <option value="one" hidden>একজন গ্রাহক</option>
-        </select>
+        <select class="cr-in" id="o-aud"></select>
         <p class="sub" id="o-cnt" style="margin:-4px 0 10px"></p>
         <div class="tpl" id="tpl">
-          <button class="cb" data-tp="0">আবার ফিরে আসুন</button>
-          <button class="cb" data-tp="1">VIP ছাড়</button>
-          <button class="cb" data-tp="2">প্রথম অর্ডারে ছাড়</button>
+          <button class="cb sm" data-tp="0">আবার ফিরে আসুন</button>
+          <button class="cb sm" data-tp="1">VIP ছাড়</button>
+          <button class="cb sm" data-tp="2">প্রথম অর্ডারে ছাড়</button>
+          <button class="cb sm" data-tp="3">বোনাস পয়েন্ট</button>
         </div>
         <input class="cr-in" id="o-t" placeholder="শিরোনাম (যেমন: আপনার জন্য ১৫% ছাড়!)">
         <textarea class="cr-in" id="o-b" rows="4" placeholder="মেসেজ (যেমন: কোড WELCOME15 দিয়ে এই সপ্তাহে ১৫% ছাড় পাবেন)"></textarea>
+        <div class="fg" style="margin-bottom:10px">
+          <div><label>🎁 সাথে বোনাস পয়েন্ট দিন (ঐচ্ছিক)</label><input class="cr-in" id="o-pts" type="number" min="0" placeholder="0"></div>
+        </div>
         <button class="cb pr" id="o-send">অফার পাঠান</button>
       </div>
     </section>
 
+    <!-- ===== নতুন গ্রাহক ===== -->
     <section id="t-add">
       <div class="cx-card">
         <h4>নতুন গ্রাহক যোগ করুন</h4>
@@ -167,19 +266,29 @@
 <script>
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc, DAY=864e5;
 const SEGN={vip:'VIP',new:'নতুন',regular:'নিয়মিত',inactive:'নিষ্ক্রিয়',lead:'অর্ডার নেই'};
-const SEGC={vip:'#d9a85f',new:'#2f855a',regular:'#6b7280',inactive:'#b8715a',lead:'#94a3b8'};
+const TIERN={bronze:'Bronze',silver:'Silver',gold:'Gold',vip:'VIP'};
+const TIERC={bronze:'#b08968',silver:'#8d9aab',gold:'#d9a02f',vip:'#7b4df0'};
+const TIERI={bronze:'🥉',silver:'🥈',gold:'🥇',vip:'👑'};
 const TPL=[
  ['আপনাকে মিস করছি! 💛','অনেকদিন হয়ে গেল। কোড COMEBACK10 দিয়ে আপনার পরের অর্ডারে ১০% ছাড় পাবেন।'],
  ['VIP গ্রাহকদের জন্য বিশেষ ছাড়','আপনি আমাদের সেরা গ্রাহকদের একজন। কোড VIP15 দিয়ে ১৫% ছাড় পাবেন।'],
- ['প্রথম অর্ডারে ছাড়','কোড WELCOME15 দিয়ে আপনার প্রথম অর্ডারে ১৫% ছাড় পাবেন।']
+ ['প্রথম অর্ডারে ছাড়','কোড WELCOME15 দিয়ে আপনার প্রথম অর্ডারে ১৫% ছাড় পাবেন।'],
+ ['আপনার জন্য বোনাস পয়েন্ট 🎁','ধন্যবাদ আমাদের সাথে থাকার জন্য! আপনার অ্যাকাউন্টে বোনাস লয়্যালটি পয়েন্ট যোগ হয়েছে।']
 ];
-let CUS=[], OBY={}, NOTE={}, SUP=[], seg='all', q='', sort='recent', tab='cus', TH=null, OTARGET=null, SUPERR=false;
+let CFG={earn_per_100:5,point_value:1,min_redeem:100,silver_at:5000,gold_at:12000,vip_at:20000,mult_silver:1.25,mult_gold:1.5,mult_vip:2,ref_referrer:100,ref_friend:50};
+let CUS=[], OBY={}, NOTE={}, SUP=[], LED=[], MEM={}, REF=[], SEGS=[], PTS={};
+let seg='all', tierF='', q='', sort='recent', tab='cus', TH=null, OTARGET=null, SUPERR=false, LOYERR=false, SG=null;
 
 const wa=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='88'+p;return p};
 const topN=(o,n)=>Object.entries(o||{}).sort((a,b)=>b[1]-a[1]).slice(0,n);
 const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
 const dshort=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'-';
 const ini=n=>esc((n||'?').trim().charAt(0).toUpperCase());
+const num=n=>Number(n||0).toLocaleString('en-US');
+const tierOf=sp=>sp>=CFG.vip_at?'vip':sp>=CFG.gold_at?'gold':sp>=CFG.silver_at?'silver':'bronze';
+const tierPill=t=>`<span class="tr ${t}">${TIERI[t]} ${TIERN[t]}</span>`;
+const nameOf=uid=>{const c=CUS.find(x=>x.uid===uid);return c?c.name:'গ্রাহক'};
+const pct=(a,b)=>b?Math.round(a*100/b):0;
 
 /* ---------- data ---------- */
 async function load(){
@@ -187,11 +296,24 @@ async function load(){
   if(o.error){$('list').innerHTML='<div class="empty" style="color:#b83b4a">ডেটা লোড হয়নি: '+esc(o.error.message)+'</div>';return}
   const ords=o.data||[];OBY={};ords.forEach(x=>OBY[x.id]=x);
   const ids=ords.map(x=>x.id),ch=[];for(let i=0;i<ids.length;i+=100)ch.push(ids.slice(i,i+100));
-  const ir=await Promise.all(ch.map(c=>sb.from('order_items').select('order_id,name,size,qty').in('order_id',c)));
+  const [ir,nr,cr,pr,cf,lg,mm,rf,sg]=await Promise.all([
+    Promise.all(ch.map(c=>sb.from('order_items').select('order_id,name,size,qty').in('order_id',c))),
+    sb.from('crm_notes').select('*'),
+    sb.from('crm_contacts').select('*').order('created_at',{ascending:false}),
+    sb.from('profiles').select('*').limit(2000),
+    sb.from('loyalty_settings').select('*').eq('id',1).maybeSingle(),
+    sb.from('loyalty_ledger').select('*').order('id',{ascending:false}).limit(5000),
+    sb.from('loyalty_members').select('*').limit(5000),
+    sb.from('referrals').select('*').order('created_at',{ascending:false}).limit(2000),
+    sb.from('crm_segments').select('*').order('id',{ascending:false})
+  ]);
   const items=ir.flatMap(r=>r.data||[]);
-  const nr=await sb.from('crm_notes').select('*');NOTE={};(nr.data||[]).forEach(n=>NOTE[n.user_id]=n.note);
-  const cr=await sb.from('crm_contacts').select('*').order('created_at',{ascending:false});
-  const pr=await sb.from('profiles').select('*').limit(2000);
+  NOTE={};(nr.data||[]).forEach(n=>NOTE[n.user_id]=n.note);
+  LOYERR=!!(lg.error||cf.error);
+  if(cf.data)CFG=Object.assign(CFG,cf.data);
+  LED=lg.data||[];PTS={};LED.forEach(l=>PTS[l.user_id]=(PTS[l.user_id]||0)+l.points);
+  MEM={};(mm.data||[]).forEach(m=>MEM[m.user_id]=m);
+  REF=rf.data||[];SEGS=sg.data||[];
 
   const M={},now=Date.now();
   ords.forEach(x=>{
@@ -205,63 +327,69 @@ async function load(){
     const qt=+it.qty||1;c.items[it.name]=(c.items[it.name]||0)+qt;if(it.size)c.sizes[it.size]=(c.sizes[it.size]||0)+qt;
   });
   const phones={};Object.values(M).forEach(c=>{if(c.phone)phones[wa(c.phone)]=1});
-  /* যারা অ্যাকাউন্ট খুলেছে কিন্তু এখনো অর্ডার করেনি */
   if(!pr.error)(pr.data||[]).forEach(p=>{
     const id=p.id||p.user_id;if(!id||M[id])return;
     M[id]={key:id,uid:id,name:p.full_name||p.name||p.display_name||p.email||'গ্রাহক',phone:p.phone||'',addr:p.address||'',orders:[],n:0,spent:0,last:p.created_at,first:p.created_at,items:{},sizes:{},joined:p.created_at,manual:false};
     if(p.phone)phones[wa(p.phone)]=1;
   });
-  /* হাতে যোগ করা গ্রাহক */
   if(!cr.error)(cr.data||[]).forEach(p=>{
     if(p.phone&&phones[wa(p.phone)])return;
     M['c:'+p.id]={key:'c:'+p.id,cid:p.id,uid:null,name:p.name,phone:p.phone||'',addr:p.address||'',cnote:p.note||'',orders:[],n:0,spent:0,last:p.created_at,first:p.created_at,items:{},sizes:{},joined:p.created_at,manual:true};
   });
   CUS=Object.values(M).map(c=>{
-    const age=(now-new Date(c.first))/DAY,idle=(now-new Date(c.last))/DAY;
-    c.seg=c.n===0?'lead':(c.n>=5||c.spent>=20000)?'vip':age<=14?'new':idle>30?'inactive':'regular';return c;
+    const age=(now-new Date(c.first))/DAY;c.idle=(now-new Date(c.last))/DAY;
+    c.aov=c.n?c.spent/c.n:0;
+    const months=Math.max(3,(new Date(c.last)-new Date(c.first))/DAY/30);
+    c.freq=c.n>=2?c.n/months:0;                      /* মাসে কয়টা অর্ডার */
+    c.ltvP=c.n>=2?Math.max(c.spent,Math.round(c.aov*Math.min(c.freq,4)*12)):c.spent; /* ১২ মাসের প্রেডিক্টেড LTV */
+    c.tier=tierOf(c.spent);
+    c.pts=c.uid?(PTS[c.uid]||0):0;
+    c.code=c.uid&&MEM[c.uid]?MEM[c.uid].referral_code:'';
+    c.seg=c.n===0?'lead':(c.n>=5||c.spent>=CFG.vip_at)?'vip':age<=14?'new':c.idle>30?'inactive':'regular';
+    c.risk=c.n>=2&&c.idle>30&&c.idle<=120;
+    return c;
   });
-  paint();
+  paint();paintSeg();paintLoy();paintRef();fillAud();
 }
 
 /* ---------- dashboard + list ---------- */
+function qsCard(ic,label,val,dl){return `<div class="cx-card"><div class="tp"><span class="ic">${ic}</span>${label}</div><b>${val}</b><div class="dl">${dl||''}</div></div>`}
 function paint(){
   const now=Date.now(),buyers=CUS.filter(c=>c.n>0);
-  const wk=CUS.filter(c=>(now-new Date(c.first))/DAY<=7).length,rep=buyers.filter(c=>c.n>=2).length;
-  const rev=buyers.reduce((s,c)=>s+c.spent,0),un=SUP.filter(m=>m.sender==='customer'&&!m.read).length;
+  const mo=CUS.filter(c=>(now-new Date(c.first))/DAY<=30).length;
+  const rep=buyers.filter(c=>c.n>=2).length;
+  const avgLtv=buyers.length?Math.round(buyers.reduce((s,c)=>s+c.spent,0)/buyers.length):0;
+  const vips=CUS.filter(c=>c.tier==='vip').length, risk=CUS.filter(c=>c.risk).length;
+  const un=SUP.filter(m=>m.sender==='customer'&&!m.read).length;
+  const out=Object.values(PTS).reduce((s,v)=>s+v,0);
   $('stats').innerHTML=
-   `<div class="cx-card"><small>মোট গ্রাহক</small><b>${CUS.length}</b></div>`+
-   `<div class="cx-card"><small>এই সপ্তাহে নতুন</small><b>${wk}</b></div>`+
-   `<div class="cx-card"><small>আবার কিনেছেন</small><b>${buyers.length?Math.round(rep*100/buyers.length):0}%</b></div>`+
-   `<div class="cx-card"><small>নিষ্ক্রিয় (৩০+ দিন)</small><b>${CUS.filter(c=>c.seg==='inactive').length}</b></div>`+
-   `<div class="cx-card"><small>মোট বিক্রি</small><b>${A.money(rev)}</b></div>`+
-   `<div class="cx-card"><small>নতুন সাপোর্ট মেসেজ</small><b id="st-un">${un}</b></div>`;
+   qsCard('👥','মোট গ্রাহক',num(CUS.length),`<i>+${mo}</i> এই মাসে`)+
+   qsCard('📈','গড় LTV',A.money(avgLtv),`${buyers.length} জন ক্রেতার গড়`)+
+   qsCard('🔁','রিপিট রেট',pct(rep,buyers.length)+'%',`<i>${rep}</i> জন আবার কিনেছেন`)+
+   qsCard('👑','VIP গ্রাহক',vips,`<i class="v">${pct(vips,CUS.length)}%</i> মোটের`)+
+   qsCard('⚠️','ঝুঁকিতে',risk,`<i class="w">অ্যাকশন দরকার</i>`)+
+   qsCard('⭐','বকেয়া পয়েন্ট',num(out),`≈ ${A.money(Math.round(out*CFG.point_value))} দায়`);
 
-  /* গত ১৪ দিনে নতুন গ্রাহক */
   const days=[],lab=[],cnt={};CUS.forEach(c=>{const k=dkey(c.first);cnt[k]=(cnt[k]||0)+1});
   for(let i=13;i>=0;i--){const d=now-i*DAY;days.push(cnt[dkey(d)]||0);lab.push(new Date(d).getDate())}
   const mx=Math.max(1,...days);
   $('ch-new').innerHTML=days.map((v,i)=>`<div title="${v}"><i style="height:${Math.max(4,v/mx*80)}%"></i><span>${lab[i]}</span></div>`).join('');
 
-  /* গ্রাহকের ধরন */
-  const sc={};CUS.forEach(c=>sc[c.seg]=(sc[c.seg]||0)+1);
-  let acc=0;const parts=Object.keys(SEGN).filter(k=>sc[k]).map(k=>{const s=acc,e=acc+sc[k]/CUS.length*100;acc=e;return SEGC[k]+' '+s+'% '+e+'%'});
-  const ring=$('ch-ring');ring.style.background=CUS.length?'conic-gradient('+parts.join(',')+')':'#eee';ring.dataset.n=CUS.length;
-  $('ch-leg').innerHTML=Object.keys(SEGN).map(k=>`<div><i style="background:${SEGC[k]}"></i>${SEGN[k]}: <b>${sc[k]||0}</b></div>`).join('');
+  const tc={};CUS.forEach(c=>tc[c.tier]=(tc[c.tier]||0)+1);
+  $('ch-tier').innerHTML=['vip','gold','silver','bronze'].map(k=>`<div class="r"><span>${TIERI[k]} ${TIERN[k]}</span><div class="t"><i style="width:${pct(tc[k]||0,CUS.length)}%;background:${TIERC[k]}"></i></div><b>${tc[k]||0}</b></div>`).join('');
 
-  /* কে কতবার অর্ডার করেছে */
-  const fb=[['১বার',0],['২বার',0],['৩-৪',0],['৫+',0]];
-  buyers.forEach(c=>{fb[c.n>=5?3:c.n>=3?2:c.n-1][1]++});
-  const fm=Math.max(1,...fb.map(f=>f[1]));
-  $('ch-freq').innerHTML=fb.map(f=>`<div title="${f[1]}"><b style="font-size:11px;color:inherit">${f[1]}</b><i style="height:${Math.max(4,f[1]/fm*70)}%"></i><span>${f[0]}</span></div>`).join('');
-
-  /* সেরা ৫ */
   const tp=buyers.slice().sort((a,b)=>b.spent-a.spent).slice(0,5);
-  $('ch-top').innerHTML=tp.length?tp.map((c,i)=>`<div><span>${i+1}. ${esc(c.name)} <small class="sub">(${c.n})</small></span><b>${A.money(c.spent)}</b></div>`).join(''):'<span class="sub">এখনো তথ্য নেই</span>';
+  $('ch-top').innerHTML=tp.length?tp.map((c,i)=>`<div class="r"><span>${i+1}. ${esc(c.name)} <small class="sub">(${c.n})</small></span><b>${A.money(c.spent)}</b></div>`).join(''):'<span class="sub">এখনো তথ্য নেই</span>';
 
-  /* তালিকা */
-  const L=CUS.filter(c=>(seg==='all'||c.seg===seg)&&(!q||(c.name+' '+c.phone).toLowerCase().includes(q)));
-  L.sort(sort==='orders'?(a,b)=>b.n-a.n:sort==='spent'?(a,b)=>b.spent-a.spent:(a,b)=>new Date(b.last)-new Date(a.last));
-  $('list').innerHTML=L.length?L.slice(0,150).map(c=>`<div class="cr-c" data-c="${esc(c.key)}"><div class="cr-av">${ini(c.name)}</div><div class="m"><b>${esc(c.name)}</b><small>${esc(c.phone)||'ফোন নেই'} · ${c.n} অর্ডার · ${A.money(c.spent)} · ${dshort(c.last)}</small></div><span class="cr-p ${c.seg}">${SEGN[c.seg]}</span></div>`).join(''):'<div class="empty">কোনো গ্রাহক নেই।</div>';
+  const L=CUS.filter(c=>{
+    const sm=seg==='all'||(seg==='risk'?c.risk:c.seg===seg);
+    return sm&&(!tierF||c.tier===tierF)&&(!q||(c.name+' '+c.phone+' '+c.code).toLowerCase().includes(q));
+  });
+  const S={orders:(a,b)=>b.n-a.n,spent:(a,b)=>b.spent-a.spent,ltv:(a,b)=>b.ltvP-a.ltvP,pts:(a,b)=>b.pts-a.pts};
+  L.sort(S[sort]||((a,b)=>new Date(b.last)-new Date(a.last)));
+  $('list').innerHTML=L.length?`<div class="tw"><table class="ct"><thead><tr><th>গ্রাহক</th><th>টিয়ার</th><th class="hm">ধরন</th><th class="num">অর্ডার</th><th class="num">খরচ (LTV)</th><th class="num hm">১২ মাস LTV</th><th class="num hm">গড় অর্ডার</th><th class="num">পয়েন্ট</th><th class="hm">শেষ অর্ডার</th></tr></thead><tbody>`+
+   L.slice(0,200).map(c=>`<tr data-c="${esc(c.key)}"><td><div class="who"><div class="cr-av">${ini(c.name)}</div><div><b>${esc(c.name)}</b><small>${esc(c.phone)||'ফোন নেই'}</small></div></div></td><td>${tierPill(c.tier)}</td><td class="hm"><span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'ঝুঁকিতে':SEGN[c.seg]}</span></td><td class="num">${c.n}</td><td class="num"><b>${A.money(c.spent)}</b></td><td class="num hm">${c.n>=2?A.money(c.ltvP):'<span class="sub">—</span>'}</td><td class="num hm">${c.n?A.money(Math.round(c.aov)):'—'}</td><td class="num">${c.uid?`<span class="pts">${num(c.pts)}</span>`:'<span class="sub">—</span>'}</td><td class="hm">${c.n?dshort(c.last):'—'}</td></tr>`).join('')+
+   `</tbody></table></div><p class="sub s" style="margin:8px 4px">${L.length} জন গ্রাহক${L.length>200?' (প্রথম ২০০ জন দেখাচ্ছে)':''}</p>`:'<div class="empty">কোনো গ্রাহক নেই।</div>';
   offCount();
 }
 
@@ -269,31 +397,160 @@ function paint(){
 function openCus(key){
   const c=CUS.find(x=>x.key===key);if(!c)return;
   const fav=topN(c.items,3),sz=topN(c.sizes,1)[0];
+  const nxt=c.tier==='bronze'?['silver',CFG.silver_at]:c.tier==='silver'?['gold',CFG.gold_at]:c.tier==='gold'?['vip',CFG.vip_at]:null;
+  const prevAt=c.tier==='bronze'?0:c.tier==='silver'?CFG.silver_at:c.tier==='gold'?CFG.gold_at:CFG.vip_at;
+  const prog=nxt?Math.min(100,Math.round((c.spent-prevAt)*100/(nxt[1]-prevAt))):100;
+  const led=c.uid?LED.filter(l=>l.user_id===c.uid).slice(0,8):[];
+  const refBy=c.uid&&MEM[c.uid]&&MEM[c.uid].referred_by;
+  const myRefs=c.uid?REF.filter(r=>r.referrer_id===c.uid):[];
+  const canLoy=!!c.uid&&!LOYERR;
   $('dr').innerHTML=`<button class="cb" data-x="1">✕ বন্ধ করুন</button>
-  <div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="cr-av" style="width:56px;height:56px;font-size:1.4rem">${ini(c.name)}</div><div><h2 style="margin:0">${esc(c.name)}</h2><span class="cr-p ${c.seg}">${SEGN[c.seg]}</span></div></div>
+  <div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="cr-av" style="width:56px;height:56px;font-size:1.4rem">${ini(c.name)}</div><div><h2 style="margin:0 0 4px">${esc(c.name)}</h2>${tierPill(c.tier)}${c.seg==='vip'&&!c.risk?'':` <span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'ঝুঁকিতে':SEGN[c.seg]}</span>`}</div></div>
   <div class="cx-row">${c.phone?`<a class="cb pr" href="tel:${esc(c.phone)}">📞 কল</a><a class="cb" target="_blank" rel="noopener" href="https://wa.me/${wa(c.phone)}">WhatsApp</a>`:''}${c.uid?`<button class="cb" data-chat="${esc(c.uid)}">💬 চ্যাট</button><button class="cb" data-offer="${esc(c.uid)}">🎁 অফার</button>`:''}</div>
-  <div class="cr-g"><div><b>${c.n}</b><small>অর্ডার</small></div><div><b>${A.money(c.spent)}</b><small>মোট কেনা</small></div><div><b>${A.money(Math.round(c.spent/Math.max(1,c.n)))}</b><small>গড় অর্ডার</small></div></div>
+
+  <div class="cr-h">Customer Lifetime Value</div>
+  <div class="cr-g"><div><b>${A.money(c.spent)}</b><small>এ পর্যন্ত LTV</small></div><div><b>${c.n>=2?A.money(c.ltvP):'—'}</b><small>১২ মাস প্রেডিক্টেড</small></div><div><b>${c.n?A.money(Math.round(c.aov)):'—'}</b><small>গড় অর্ডার</small></div></div>
+  <div class="cr-g"><div><b>${c.n}</b><small>অর্ডার</small></div><div><b>${c.freq?c.freq.toFixed(1):'—'}</b><small>অর্ডার/মাস</small></div><div><b>${c.n?Math.round(c.idle)+' দিন':'—'}</b><small>শেষ অর্ডার আগে</small></div></div>
+
+  <div class="cr-h">VIP টিয়ার</div>
+  <div class="box">${tierPill(c.tier)} ${nxt?`<span class="sub" style="margin-left:6px">পরের লেভেল ${TIERI[nxt[0]]} ${TIERN[nxt[0]]} — আর ${A.money(Math.max(0,nxt[1]-c.spent))} বাকি</span>`:'<span class="sub" style="margin-left:6px">সর্বোচ্চ লেভেলে আছেন 🎉</span>'}
+    <div class="pg"><i style="width:${prog}%"></i></div></div>
+
+  ${canLoy?`<div class="cr-h">লয়্যালটি পয়েন্ট</div>
+  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:1.5rem" class="pts">${num(c.pts)}</b> <span class="sub">পয়েন্ট ≈ ${A.money(Math.round(c.pts*CFG.point_value))}</span></div></div>
+    <div class="cx-row" style="margin:10px 0 0;flex-wrap:wrap;overflow:visible">
+      <input class="cr-in" id="pt-n" type="number" placeholder="পয়েন্ট (+/−)" style="width:120px;margin:0">
+      <input class="cr-in" id="pt-note" placeholder="কারণ" style="flex:1;min-width:110px;margin:0">
+      <button class="cb pr" data-padj="${esc(c.uid)}">দিন/কাটুন</button>
+    </div>
+    <div class="cx-row" style="margin:8px 0 0;flex-wrap:wrap;overflow:visible">
+      <input class="cr-in" id="pt-r" type="number" placeholder="কুপনে রূপান্তর (min ${CFG.min_redeem})" style="width:200px;margin:0">
+      <button class="cb" data-pred="${esc(c.uid)}">🎟 কুপন বানান ও পাঠান</button>
+    </div></div>
+  ${led.length?led.map(l=>`<div class="cr-o"><span>${esc(l.note||l.kind)}<br><small class="sub">${dshort(l.created_at)}</small></span><span class="${l.points>0?'plus':'minus'}">${l.points>0?'+':''}${l.points}</span></div>`).join(''):'<p class="sub">এখনো পয়েন্ট লেনদেন নেই। অর্ডার ডেলিভারি হলে অটো পয়েন্ট যোগ হবে।</p>'}
+
+  <div class="cr-h">রেফারেল</div>
+  <div class="box">কোড: <span class="code">${esc(c.code)||'—'}</span><br>
+    <span class="sub">${myRefs.length} জনকে রেফার করেছেন (${myRefs.filter(r=>r.status==='rewarded').length} জন প্রথম অর্ডার করেছেন)</span>
+    ${refBy?`<br><span class="sub">রেফার করেছেন: <b>${esc(nameOf(refBy))}</b></span>`:''}</div>`:''}
+
   <div class="cr-h">যোগাযোগ</div><p style="margin:0">${esc(c.phone)||'ফোন নেই'}<br>${esc(c.addr)||'ঠিকানা নেই'}</p>
   <div class="cr-h">পছন্দ</div>
   <p style="margin:0">${fav.length?fav.map(f=>esc(f[0])+' ×'+f[1]).join('<br>'):'এখনো তথ্য নেই'}${sz?'<br>সাধারণত সাইজ: <b>'+esc(sz[0])+'</b>':''}</p>
   <div class="cr-h">নোট</div>
-  ${c.uid?`<textarea class="cr-in" id="nt" rows="3" placeholder="যেমন: ঈদের আগে পাঞ্জাবি কেনে, ফোন করলে ভালো সাড়া দেয়">${esc(NOTE[c.uid]||'')}</textarea><button class="cb pr" data-note="${esc(c.uid)}">নোট সেভ করুন</button>`:(c.manual?`<p style="margin:0">${esc(c.cnote)||'নোট নেই'}</p><div style="margin-top:10px"><button class="cb red" data-del="${esc(c.cid)}">এই গ্রাহক মুছুন</button></div>`:'<p class="sub">এই গ্রাহকের অ্যাকাউন্ট নেই, তাই নোট রাখা যায় না।</p>')}
+  ${c.uid?`<textarea class="cr-in" id="nt" rows="3" placeholder="যেমন: ঈদের আগে পাঞ্জাবি কেনে, ফোন করলে ভালো সাড়া দেয়">${esc(NOTE[c.uid]||'')}</textarea><button class="cb pr" data-note="${esc(c.uid)}">নোট সেভ করুন</button>`:(c.manual?`<p style="margin:0">${esc(c.cnote)||'নোট নেই'}</p><div style="margin-top:10px"><button class="cb red" data-del="${esc(c.cid)}">এই গ্রাহক মুছুন</button></div>`:'<p class="sub">এই গ্রাহকের অ্যাকাউন্ট নেই, তাই নোট/পয়েন্ট রাখা যায় না।</p>')}
   <div class="cr-h">অর্ডার ইতিহাস</div>
   ${c.orders.length?c.orders.slice(0,15).map(o=>`<div class="cr-o"><span>#${esc(o.order_no)} · ${dshort(o.created_at)}</span><span>${A.money(o.total)} · ${esc(o.status)}</span></div>`).join(''):'<p class="sub">এখনো কোনো অর্ডার নেই।</p>'}`;
   $('dr').classList.add('on');$('bd').classList.add('on');
 }
 function closeDr(){$('dr').classList.remove('on');$('bd').classList.remove('on')}
 
+/* ---------- segments ---------- */
+const AUTO=[
+ ['vip','👑 VIP',c=>c.tier==='vip'],
+ ['gold','🥇 Gold',c=>c.tier==='gold'],
+ ['silver','🥈 Silver',c=>c.tier==='silver'],
+ ['new','🌱 নতুন (১৪ দিন)',c=>c.seg==='new'],
+ ['risk','⚠️ ঝুঁকিতে (রিপিট ক্রেতা, ৩০+ দিন নেই)',c=>c.risk],
+ ['inactive','😴 নিষ্ক্রিয় (৩০+ দিন)',c=>c.seg==='inactive'],
+ ['lead','🧲 অর্ডার নেই',c=>c.seg==='lead'],
+ ['big','💎 বড় খরচ (৳১০,০০০+)',c=>c.spent>=10000],
+ ['rep','🔁 ৩+ অর্ডার',c=>c.n>=3]
+];
+function readRules(){
+  const v=i=>$(i).value.trim();
+  const r={};
+  if(v('sg-tier'))r.tier=v('sg-tier');
+  if(v('sg-mino'))r.minO=+v('sg-mino');
+  if(v('sg-mins'))r.minS=+v('sg-mins');
+  if(v('sg-maxs'))r.maxS=+v('sg-maxs');
+  if(v('sg-idmin'))r.idMin=+v('sg-idmin');
+  if(v('sg-idmax'))r.idMax=+v('sg-idmax');
+  if(v('sg-buy'))r.buy=v('sg-buy');
+  return r;
+}
+const RANK={bronze:0,silver:1,gold:2,vip:3};
+function match(c,r){
+  r=r||{};
+  if(r.tier){if(r.tier==='bronze'){if(c.tier!=='bronze')return false}else if(RANK[c.tier]<RANK[r.tier])return false}
+  if(r.minO!=null&&c.n<r.minO)return false;
+  if(r.minS!=null&&c.spent<r.minS)return false;
+  if(r.maxS!=null&&c.spent>r.maxS)return false;
+  if(r.idMin!=null&&!(c.n>0&&c.idle>=r.idMin))return false;
+  if(r.idMax!=null&&!(c.n>0&&c.idle<=r.idMax))return false;
+  if(r.buy==='yes'&&c.n===0)return false;
+  if(r.buy==='no'&&c.n>0)return false;
+  return true;
+}
+function rulesText(r){
+  const p=[];if(r.tier)p.push('টিয়ার '+TIERN[r.tier]+(r.tier==='bronze'?'':'+'));
+  if(r.minO!=null)p.push('অর্ডার ≥ '+r.minO);if(r.minS!=null)p.push('কেনা ≥ ৳'+num(r.minS));if(r.maxS!=null)p.push('কেনা ≤ ৳'+num(r.maxS));
+  if(r.idMin!=null)p.push(r.idMin+'+ দিন অর্ডার নেই');if(r.idMax!=null)p.push('শেষ অর্ডার ≤ '+r.idMax+' দিন');
+  if(r.buy)p.push(r.buy==='yes'?'অর্ডার আছে':'অর্ডার নেই');return p.join(' · ')||'সব গ্রাহক';
+}
+function paintSeg(){
+  $('autoseg').innerHTML=AUTO.map(a=>`<button class="cb" data-auto="${a[0]}">${a[1]} <span class="n">${CUS.filter(a[2]).length}</span></button>`).join('');
+  prevSeg();
+  $('sg-list').innerHTML=SEGS.length?SEGS.map(s=>`<div class="box" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="min-width:0"><b>${esc(s.name)}</b> <span class="n cb sm" style="padding:1px 8px">${CUS.filter(c=>match(c,s.rules)).length} জন</span><br><span class="sub s">${esc(rulesText(s.rules||{}))}</span></div><div class="cx-row" style="margin:0"><button class="cb sm" data-sgview="${s.id}">দেখুন</button><button class="cb sm" data-sgoffer="${s.id}">🎁 অফার</button><button class="cb sm red" data-sgdel="${s.id}">মুছুন</button></div></div>`).join(''):'<p class="sub">এখনো কোনো সেগমেন্ট সেভ করা হয়নি।</p>';
+}
+function prevSeg(){
+  const m=CUS.filter(c=>match(c,readRules()));
+  $('sg-prev').innerHTML='এই নিয়মে <b>'+m.length+' জন</b> গ্রাহক মিলছে'+(m.length?': '+m.slice(0,6).map(c=>esc(c.name)).join(', ')+(m.length>6?'...':''):'');
+}
+function segCsv(list,fn){
+  const rows=[['নাম','ফোন','ঠিকানা','টিয়ার','অর্ডার','মোট কেনা','পয়েন্ট']].concat(list.map(c=>[c.name,c.phone,c.addr,TIERN[c.tier],c.n,c.spent,c.pts]));
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;a.click();
+}
+
+/* ---------- loyalty ---------- */
+function paintLoy(){
+  if(LOYERR){$('loy-stats').innerHTML='';$('loy-cfg').innerHTML='<div class="cr-note">লয়্যালটি টেবিল লোড হয়নি। পেজ রিফ্রেশ করুন।</div>';return}
+  const earned=LED.filter(l=>l.points>0).reduce((s,l)=>s+l.points,0),spent=-LED.filter(l=>l.points<0).reduce((s,l)=>s+l.points,0),bal=earned-spent;
+  const holders=Object.values(PTS).filter(v=>v>0).length;
+  $('loy-stats').innerHTML=
+   qsCard('⭐','মোট দেওয়া পয়েন্ট',num(earned),'')+
+   qsCard('🎟','খরচ হয়েছে',num(spent),`<i>${pct(spent,earned)}%</i> রিডিম`)+
+   qsCard('🏦','বকেয়া পয়েন্ট',num(bal),`≈ ${A.money(Math.round(bal*CFG.point_value))} দায়`)+
+   qsCard('👤','পয়েন্ট আছে এমন গ্রাহক',holders,'');
+  const adm=A.perm&&A.perm.admin;
+  const f=(id,l,v,st)=>`<div><label>${l}</label><input class="cr-in" id="${id}" type="number" step="${st||1}" value="${v}" ${adm?'':'disabled'}></div>`;
+  $('loy-cfg').innerHTML=`<div class="fg">`+
+   f('cf-earn','৳১০০ কিনলে পয়েন্ট',CFG.earn_per_100,0.5)+f('cf-val','১ পয়েন্ট = ৳',CFG.point_value,0.1)+f('cf-min','সর্বনিম্ন রিডিম',CFG.min_redeem)+
+   f('cf-sil','Silver শুরু (৳)',CFG.silver_at)+f('cf-gol','Gold শুরু (৳)',CFG.gold_at)+f('cf-vip','VIP শুরু (৳)',CFG.vip_at)+
+   f('cf-ms','Silver গুণক',CFG.mult_silver,0.05)+f('cf-mg','Gold গুণক',CFG.mult_gold,0.05)+f('cf-mv','VIP গুণক',CFG.mult_vip,0.05)+
+   f('cf-rr','রেফারার বোনাস (পয়েন্ট)',CFG.ref_referrer)+f('cf-rf','বন্ধুর বোনাস (পয়েন্ট)',CFG.ref_friend)+
+   `</div><p class="sub s" style="margin:10px 0">অর্ডার <b>Delivered</b> হলে অটো পয়েন্ট যোগ হয়। উচ্চ টিয়ারে বেশি গুণক।</p>`+
+   (adm?'<button class="cb pr" id="cf-save">💾 নিয়ম সেভ করুন</button>':'<p class="sub s">নিয়ম বদলাতে শুধু Admin পারবেন।</p>');
+  const top=Object.entries(PTS).sort((a,b)=>b[1]-a[1]).slice(0,10).filter(x=>x[1]>0);
+  $('loy-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b class="pts">${num(x[1])}</b></div>`).join(''):'<span class="sub">এখনো কেউ পয়েন্ট পায়নি</span>';
+  $('loy-recent').innerHTML=LED.length?LED.slice(0,15).map(l=>`<div class="cr-o"><span><b>${esc(nameOf(l.user_id))}</b> · ${esc(l.note||l.kind)}<br><small class="sub">${A.fmtDate(l.created_at)}</small></span><span class="${l.points>0?'plus':'minus'}">${l.points>0?'+':''}${l.points}</span></div>`).join(''):'<p class="sub">এখনো কোনো লেনদেন নেই।</p>';
+}
+
+/* ---------- referral ---------- */
+function paintRef(){
+  const done=REF.filter(r=>r.status==='rewarded').length;
+  const given=LED.filter(l=>l.kind==='referral').reduce((s,l)=>s+l.points,0);
+  $('ref-stats').innerHTML=
+   qsCard('🤝','মোট রেফারেল',REF.length,'')+
+   qsCard('✅','সফল (প্রথম অর্ডার হয়েছে)',done,`<i>${pct(done,REF.length)}%</i> কনভার্সন`)+
+   qsCard('⏳','অপেক্ষায়',REF.length-done,'')+
+   qsCard('🎁','রেফারেল পয়েন্ট দেওয়া',num(given),`≈ ${A.money(Math.round(given*CFG.point_value))}`);
+  $('ref-how').innerHTML=`প্রতিটি গ্রাহকের নিজস্ব রেফারেল কোড আছে (অ্যাকাউন্ট পেজে দেখা যায়)। নতুন গ্রাহক প্রথম অর্ডারের আগে কোডটা বসালে, তার <b>প্রথম অর্ডার Delivered</b> হলে রেফারার পাবেন <b>${CFG.ref_referrer} পয়েন্ট</b> আর বন্ধু পাবেন <b>${CFG.ref_friend} পয়েন্ট</b>। নিজের কোড নিজে ব্যবহার করা যায় না।`;
+  const c={};REF.forEach(r=>{const o=c[r.referrer_id]||(c[r.referrer_id]=[0,0]);o[0]++;if(r.status==='rewarded')o[1]++});
+  const top=Object.entries(c).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,8);
+  $('ref-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b>${x[1][1]}/${x[1][0]}</b></div>`).join(''):'<span class="sub">এখনো কোনো রেফারেল নেই</span>';
+  $('ref-list').innerHTML=REF.length?REF.map(r=>`<div class="cr-o"><span>${esc(nameOf(r.referrer_id))} → <b>${esc(nameOf(r.referred_id))}</b><br><small class="sub">${dshort(r.created_at)}</small></span><span class="cr-p ${r.status==='rewarded'?'new':'risk'}">${r.status==='rewarded'?'পুরস্কৃত':'অপেক্ষায়'}</span></div>`).join(''):'<p class="sub">এখনো কোনো রেফারেল নেই।</p>';
+}
+
 /* ---------- support chat ---------- */
 async function loadSup(){
   const r=await sb.from('support_messages').select('*').order('created_at',{ascending:true}).limit(1500);
-  if(r.error){SUPERR=true;$('supnote').innerHTML='<div class="cr-note">সাপোর্ট চ্যাট এখনো চালু হয়নি। Supabase এর SQL Editor এ CRM এর SQL টা একবার Run করুন।</div>';$('sup-list').innerHTML='';return}
+  if(r.error){SUPERR=true;$('supnote').innerHTML='<div class="cr-note">সাপোর্ট চ্যাট এখনো চালু হয়নি।</div>';$('sup-list').innerHTML='';return}
   SUPERR=false;$('supnote').innerHTML='';SUP=r.data||[];
   const un=SUP.filter(m=>m.sender==='customer'&&!m.read).length;$('unc').hidden=!un;$('unc').textContent=un;
-  const su=$('st-un');if(su)su.textContent=un;
   if(TH)drawThread();else drawSupList();
 }
-const nameOf=uid=>{const c=CUS.find(x=>x.uid===uid);return c?c.name:'গ্রাহক'};
 function drawSupList(){
   const G={};SUP.forEach(m=>{(G[m.user_id]||(G[m.user_id]={uid:m.user_id,last:m,un:0})).last=m;if(m.sender==='customer'&&!m.read)G[m.user_id].un++});
   const L=Object.values(G).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
@@ -313,10 +570,27 @@ async function openThread(uid){
 function backList(){TH=null;$('sup-list').hidden=false;$('sup-th').hidden=true;drawSupList()}
 
 /* ---------- offers ---------- */
+function fillAud(){
+  const s=$('o-aud'),cur=s.value;
+  s.innerHTML=
+   '<option value="inactive">নিষ্ক্রিয় গ্রাহক (৩০ দিনের বেশি অর্ডার নেই)</option><option value="risk">ঝুঁকিতে থাকা গ্রাহক</option><option value="all">সব গ্রাহক</option>'+
+   '<optgroup label="টিয়ার"><option value="tier:vip">👑 VIP</option><option value="tier:gold">🥇 Gold</option><option value="tier:silver">🥈 Silver</option><option value="tier:bronze">🥉 Bronze</option></optgroup>'+
+   '<optgroup label="ধরন"><option value="vip">VIP (ধরন)</option><option value="regular">নিয়মিত</option><option value="new">নতুন</option><option value="lead">যারা এখনো অর্ডার করেননি</option></optgroup>'+
+   (SEGS.length?'<optgroup label="আমার সেগমেন্ট">'+SEGS.map(g=>`<option value="seg:${g.id}">🎯 ${esc(g.name)}</option>`).join('')+'</optgroup>':'')+
+   '<option value="one" hidden>একজন গ্রাহক</option>';
+  if(cur&&[...s.options].some(o=>o.value===cur))s.value=cur;
+}
 function targets(){
   const a=$('o-aud').value;
+  if(a==='one'&&OTARGET==='__tmp__'&&window._TMP)return CUS.filter(c=>window._TMP.includes(c.uid));
   if(a==='one'&&OTARGET)return CUS.filter(c=>c.uid===OTARGET);
-  return CUS.filter(c=>c.uid&&(a==='all'||c.seg===a));
+  let f;
+  if(a==='all')f=()=>true;
+  else if(a==='risk')f=c=>c.risk;
+  else if(a.startsWith('tier:'))f=c=>c.tier===a.slice(5);
+  else if(a.startsWith('seg:')){const g=SEGS.find(x=>String(x.id)===a.slice(4));f=c=>g&&match(c,g.rules)}
+  else f=c=>c.seg===a;
+  return CUS.filter(c=>c.uid&&f(c));
 }
 function offCount(){$('o-cnt').textContent=targets().filter(c=>c.uid).length+' জন গ্রাহকের অ্যাকাউন্ট আছে, তাদের কাছে যাবে।'}
 
@@ -326,11 +600,7 @@ function setTab(t){
   if(t==='sup')loadSup();
   if(t==='off')offCount();
 }
-function exportCsv(){
-  const rows=[['নাম','ফোন','ঠিকানা','অর্ডার','মোট কেনা','ধরন']].concat(CUS.map(c=>[c.name,c.phone,c.addr,c.n,c.spent,SEGN[c.seg]]));
-  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='customers.csv';a.click();
-}
+function toOffer(aud){const s=$('o-aud');if(![...s.options].some(o=>o.value===aud))return;s.value=aud;OTARGET=null;setTab('off');offCount()}
 
 /* ---------- boot ---------- */
 Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
@@ -339,19 +609,61 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
   $('segs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;seg=b.dataset.s;document.querySelectorAll('#segs .cb').forEach(x=>x.classList.toggle('on',x===b));paint()};
   $('q').oninput=e=>{q=e.target.value.toLowerCase().trim();paint()};
   $('sort').onchange=e=>{sort=e.target.value;paint()};
-  $('csv').onclick=exportCsv;
+  $('tierf').onchange=e=>{tierF=e.target.value;paint()};
+  $('csv').onclick=()=>segCsv(CUS,'customers.csv');
   $('list').onclick=e=>{const c=e.target.closest('[data-c]');if(c)openCus(c.dataset.c)};
   $('bd').onclick=closeDr;
+
+  /* সেগমেন্ট */
+  $('autoseg').onclick=e=>{const b=e.target.closest('[data-auto]');if(!b)return;
+    const a=AUTO.find(x=>x[0]===b.dataset.auto);seg='all';tierF='';
+    if(['vip','gold','silver'].includes(a[0])){tierF=a[0];$('tierf').value=a[0]}else{$('tierf').value='';if(['new','risk','inactive','lead'].includes(a[0]))seg=a[0]}
+    document.querySelectorAll('#segs .cb').forEach(x=>x.classList.toggle('on',x.dataset.s===seg));
+    setTab('cus');paint()};
+  ['sg-tier','sg-mino','sg-mins','sg-maxs','sg-idmin','sg-idmax','sg-buy'].forEach(i=>$(i).oninput=prevSeg);
+  $('sg-save').onclick=async()=>{
+    const n=$('sg-name').value.trim();if(!n){A.toast('সেগমেন্টের নাম লিখুন');return}
+    const r=await sb.from('crm_segments').insert({name:n,rules:readRules()});
+    if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}
+    $('sg-name').value='';A.toast('সেগমেন্ট সেভ হয়েছে');load()};
+  $('sg-csv').onclick=()=>segCsv(CUS.filter(c=>match(c,readRules())),'segment.csv');
+  $('sg-offer').onclick=()=>{
+    const m=CUS.filter(c=>c.uid&&match(c,readRules()));if(!m.length){A.toast('কেউ মিলছে না');return}
+    OTARGET=null;fillAud();const s=$('o-aud');s.querySelector('[value=one]').hidden=false;
+    /* অস্থায়ী তালিকা */
+    window._TMP=m.map(c=>c.uid);setTab('off');$('o-aud').value='one';OTARGET='__tmp__';$('o-cnt').textContent=m.length+' জনকে যাবে (কাস্টম নিয়ম)।'};
+  $('sg-list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.sgview){const g=SEGS.find(x=>String(x.id)===b.dataset.sgview);if(!g)return;
+      const r=g.rules||{};$('sg-tier').value=r.tier||'';$('sg-mino').value=r.minO??'';$('sg-mins').value=r.minS??'';$('sg-maxs').value=r.maxS??'';$('sg-idmin').value=r.idMin??'';$('sg-idmax').value=r.idMax??'';$('sg-buy').value=r.buy||'';$('sg-name').value=g.name;prevSeg();scrollTo({top:0,behavior:'smooth'})}
+    if(b.dataset.sgoffer)toOffer('seg:'+b.dataset.sgoffer);
+    if(b.dataset.sgdel){if(!confirm('এই সেগমেন্ট মুছবেন?'))return;const r=await sb.from('crm_segments').delete().eq('id',b.dataset.sgdel);if(r.error){A.toast('মোছা যায়নি');return}A.toast('মুছে ফেলা হয়েছে');load()}};
+
+  /* লয়্যালটি সেটিং */
+  $('loy-cfg').onclick=async e=>{if(e.target.id!=='cf-save')return;
+    const g=i=>+$(i).value;
+    const r=await sb.from('loyalty_settings').update({earn_per_100:g('cf-earn'),point_value:g('cf-val'),min_redeem:g('cf-min'),silver_at:g('cf-sil'),gold_at:g('cf-gol'),vip_at:g('cf-vip'),mult_silver:g('cf-ms'),mult_gold:g('cf-mg'),mult_vip:g('cf-mv'),ref_referrer:g('cf-rr'),ref_friend:g('cf-rf'),updated_at:new Date().toISOString()}).eq('id',1);
+    if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}A.toast('নিয়ম সেভ হয়েছে');load()};
+
+  /* ড্রয়ার অ্যাকশন */
   $('dr').onclick=async e=>{
     const t=e.target.closest('button');if(!t)return;
     if(t.dataset.x)closeDr();
     if(t.dataset.chat){closeDr();setTab('sup');await loadSup();openThread(t.dataset.chat)}
     if(t.dataset.offer){OTARGET=t.dataset.offer;closeDr();const s=$('o-aud');s.querySelector('[value=one]').hidden=false;s.value='one';setTab('off');$('o-cnt').textContent='শুধু '+nameOf(OTARGET)+' কে যাবে।'}
     if(t.dataset.note){const r=await sb.from('crm_notes').upsert({user_id:t.dataset.note,note:$('nt').value,updated_at:new Date().toISOString()});
-      if(r.error)A.toast('নোট সেভ হয়নি। SQL Run করেছেন?');else{NOTE[t.dataset.note]=$('nt').value;A.toast('নোট সেভ হয়েছে')}}
+      if(r.error)A.toast('নোট সেভ হয়নি');else{NOTE[t.dataset.note]=$('nt').value;A.toast('নোট সেভ হয়েছে')}}
+    if(t.dataset.padj){const n=parseInt($('pt-n').value,10);if(!n){A.toast('পয়েন্ট লিখুন (যেমন 50 বা -20)');return}
+      const r=await sb.rpc('crm_adjust_points',{p_user:t.dataset.padj,p_points:n,p_note:$('pt-note').value.trim()||'Manual adjust'});
+      if(r.error){A.toast('হয়নি: '+r.error.message);return}A.toast('নতুন ব্যালেন্স: '+r.data+' পয়েন্ট');const k=CUS.find(c=>c.uid===t.dataset.padj).key;await load();openCus(k)}
+    if(t.dataset.pred){const n=parseInt($('pt-r').value,10);if(!n){A.toast('কত পয়েন্ট রিডিম হবে লিখুন');return}
+      if(!confirm(n+' পয়েন্ট থেকে কুপন বানিয়ে গ্রাহককে মেসেজ পাঠাবেন?'))return;
+      const r=await sb.rpc('crm_redeem_for',{p_user:t.dataset.pred,p_points:n});
+      if(r.error){A.toast(/MIN_REDEEM/.test(r.error.message)?'সর্বনিম্ন '+CFG.min_redeem+' পয়েন্ট লাগবে':/NOT_ENOUGH/.test(r.error.message)?'পয়েন্ট যথেষ্ট নেই':'হয়নি: '+r.error.message);return}
+      A.toast('কুপন '+r.data.code+' (৳'+r.data.value+') পাঠানো হয়েছে');const k=CUS.find(c=>c.uid===t.dataset.pred).key;await load();openCus(k)}
     if(t.dataset.del){if(!confirm('এই গ্রাহক মুছে ফেলবেন?'))return;const r=await sb.from('crm_contacts').delete().eq('id',t.dataset.del);
       if(r.error){A.toast('মোছা যায়নি: '+r.error.message);return}closeDr();A.toast('মুছে ফেলা হয়েছে');load()}
   };
+
   $('sup-list').onclick=e=>{const c=e.target.closest('[data-th]');if(c)openThread(c.dataset.th)};
   $('sup-back').onclick=backList;
   $('sup-send').onclick=async()=>{
@@ -360,15 +672,18 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
     if(r.error){A.toast('পাঠানো যায়নি: '+r.error.message);return}$('sup-in').value='';loadSup();
   };
   $('tpl').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;const t=TPL[+b.dataset.tp];$('o-t').value=t[0];$('o-b').value=t[1]};
-  $('o-aud').onchange=()=>{if($('o-aud').value!=='one')OTARGET=null;offCount()};
+  $('o-aud').onchange=()=>{if($('o-aud').value!=='one'){OTARGET=null;window._TMP=null}offCount()};
+  const finalTargets=()=>OTARGET==='__tmp__'&&window._TMP?window._TMP:targets().filter(c=>c.uid).map(c=>c.uid);
   $('o-send').onclick=async()=>{
-    const t=$('o-t').value.trim(),b=$('o-b').value.trim(),u=targets().filter(c=>c.uid).map(c=>c.uid);
+    const t=$('o-t').value.trim(),b=$('o-b').value.trim(),u=finalTargets(),bp=parseInt($('o-pts').value,10)||0;
     if(!t||!b){A.toast('শিরোনাম আর মেসেজ লিখুন');return}
     if(!u.length){A.toast('কোনো গ্রাহক নেই');return}
-    if(!confirm(u.length+' জন গ্রাহকের কাছে অফার পাঠাবেন?'))return;
-    $('o-send').disabled=true;const r=await sb.rpc('crm_send_offer',{p_users:u,p_title:t,p_body:b});$('o-send').disabled=false;
-    if(r.error){A.toast('পাঠানো যায়নি। CRM এর SQL Run করেছেন?');return}
-    A.toast(r.data+' জনকে অফার পাঠানো হয়েছে');$('o-t').value='';$('o-b').value='';
+    if(!confirm(u.length+' জন গ্রাহকের কাছে অফার পাঠাবেন?'+(bp>0?'\nপ্রত্যেককে '+bp+' বোনাস পয়েন্টও যাবে।':'')))return;
+    $('o-send').disabled=true;const r=await sb.rpc('crm_send_offer',{p_users:u,p_title:t,p_body:b});
+    if(r.error){$('o-send').disabled=false;A.toast('পাঠানো যায়নি।');return}
+    if(bp>0){let ok=0;for(const id of u){const x=await sb.rpc('crm_adjust_points',{p_user:id,p_points:bp,p_note:'Offer bonus: '+t.slice(0,60)});if(!x.error)ok++}A.toast(r.data+' জনকে অফার + '+ok+' জনকে '+bp+' পয়েন্ট দেওয়া হয়েছে')}
+    else A.toast(r.data+' জনকে অফার পাঠানো হয়েছে');
+    $('o-send').disabled=false;$('o-t').value='';$('o-b').value='';$('o-pts').value='';load();
   };
   $('a-save').onclick=async()=>{
     const n=$('a-n').value.trim(),p=$('a-p').value.trim();
@@ -376,11 +691,11 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
     $('a-save').disabled=true;
     const r=await sb.from('crm_contacts').insert({name:n,phone:p,address:$('a-a').value.trim(),note:$('a-note').value.trim()});
     $('a-save').disabled=false;
-    if(r.error){A.toast('সেভ হয়নি। crm_contacts এর SQL Run করেছেন?');return}
+    if(r.error){A.toast('সেভ হয়নি।');return}
     ['a-n','a-p','a-a','a-note'].forEach(i=>$(i).value='');A.toast('গ্রাহক যোগ হয়েছে');setTab('cus');load();
   };
   await load();loadSup();
-  setInterval(()=>{if(!document.hidden&&(tab==='sup'||innerWidth>=1100))loadSup()},10000);
+  setInterval(()=>{if(!document.hidden&&tab==='sup')loadSup()},10000);
   setInterval(()=>{if(!document.hidden)loadSup()},60000);
 }});
 </script>
