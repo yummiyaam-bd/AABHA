@@ -1,4 +1,13 @@
 # Changelog
+## 2026-12-05
+- Auto SMS: order placed / confirmed / shipped / delivered / cancelled (+ optional abandoned-cart reminder) are queued by DB triggers
+  and sent by the `send-messages` edge function (cron every minute, only when something is pending). Providers: BulkSMSBD, Greenweb.
+  Master switch is OFF by default. Templates, events and keys are managed in Admin → Integrations.
+- Steadfast courier: `courier` edge function. "Book courier" button on each order (books parcel, saves tracking, marks Shipped, SMS to customer);
+  cron sync every 30 min updates courier status and (optionally) auto-marks Delivered, which also awards loyalty points.
+- DB: msg_settings, message_queue(order_id,event,attempts), orders(consignment_id,courier_status,courier_synced_at),
+  set_integration_secret / integration_status RPCs (keys live in app_private_config, never readable from the browser).
+- Old pending 'whatsapp' test messages were marked 'skipped' so they are never sent.
 ## 2026-12-04
 - Checkout: replaced the native payment dropdown with selectable payment cards
   (bKash, Nagad, Visa/Mastercard marked "Soon", Cash on Delivery). Same form field name and
