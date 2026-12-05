@@ -9,119 +9,465 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="admin.js"></script>
 <style>
-.ig{--bd:var(--line,rgba(22,40,40,.09))}
+.ig{--bd:rgba(22,40,40,.1);--g:#1f8a5b;--gb:#e3f4eb;--r:#c23447;--rb:#fde3e6;--a:#a8700f;--ab:#fdf0d6;--p:#5b34c9;--pb:#ece6fd;--soft:#f6f8f7}
 .ig *{box-sizing:border-box}
 .ig button,.ig input,.ig select,.ig textarea{font-family:inherit}
-.gc{background:rgba(255,255,255,.78);border:1px solid var(--rim,#fff);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
-.gc h3{margin:0 0 4px;font-size:16px}
-.gc .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.fg label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 5px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+.ic.l{width:22px;height:22px}
+.gc{background:rgba(255,255,255,.8);border:1px solid var(--rim,#fff);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;min-width:0}
+.gc h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.gc>.sub{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.55}
+.sub{color:var(--mut);font-size:13px}
+.s11{font-size:11.5px;color:var(--mut)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(123,77,240,.12),rgba(240,138,36,.12)),rgba(255,255,255,.8)}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--ac2,#7b4df0) calc(var(--p)*1%),#e6e9ec 0);display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.ring b{position:relative;z-index:1;font-size:1.5rem}
+.hero h2{margin:0 0 4px;font-size:1.25rem}
+@media(max-width:620px){.hero{grid-template-columns:1fr;justify-items:start}}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px}
+.st{background:rgba(255,255,255,.82);border:1px solid var(--rim,#fff);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.st .t{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.st .t i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-style:normal}
+.st b{font-size:1.55rem;line-height:1.1}
+.st.g .t i{background:var(--gb);color:var(--g)}.st.r .t i{background:var(--rb);color:var(--r)}.st.a .t i{background:var(--ab);color:var(--a)}.st.p .t i{background:var(--pb);color:var(--p)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding:5px;background:rgba(255,255,255,.7);border:1px solid var(--rim,#fff);border-radius:30px;width:max-content;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;border-radius:24px;padding:9px 16px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tab.on{background:var(--ink,#16191c);color:#fff}
+.tab .bd{font-size:10px;background:var(--r);color:#fff;border-radius:10px;padding:1px 7px}
+.pane{display:none}.pane.on{display:block}
+
+/* pills / chips */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:14px;background:#eceff1;color:#56636b;white-space:nowrap}
+.pill.g{background:var(--gb);color:var(--g)}.pill.r{background:var(--rb);color:var(--r)}.pill.a{background:var(--ab);color:var(--a)}.pill.p{background:var(--pb);color:var(--p)}
+.pill .ic{width:13px;height:13px}
+
+/* checklist */
+.ck{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px dashed var(--bd)}
+.ck:first-child{border-top:0}
+.ck .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eceff1;color:#8a949b;flex:none}
+.ck.done .dot{background:var(--g);color:#fff}
+.ck .tx{flex:1;min-width:0}.ck .tx b{display:block;font-size:14px}.ck .tx span{font-size:12px;color:var(--mut)}
+.ck.done .tx b{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25);color:var(--mut)}
+
+/* buttons / inputs */
+.btn{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
+.btn:hover{border-color:var(--ac2,#7b4df0)}
+.btn.pr{background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
 .in2{width:100%;background:#fff;border:1px solid rgba(22,40,40,.16);border-radius:12px;padding:10px 13px;font-size:14px;outline:none;color:inherit}
 .in2:focus{border-color:var(--ac2,#7b4df0)}
-textarea.in2{resize:vertical;min-height:62px}
-.sw{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#f6f8f7;border:1px solid var(--bd);margin-bottom:12px;cursor:pointer}
-.sw input{width:20px;height:20px;accent-color:var(--ac2,#7b4df0);flex:none}
-.sw b{display:block;font-size:14px}.sw small{color:var(--mut);font-size:12px}
-.btn2{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
-.btn2.pr{background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;border-color:transparent}
-.btn2:disabled{opacity:.5;cursor:default}
-.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.tag2{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:12px;background:#eceff1;color:#56636b}
-.tag2.ok{background:#e3f4eb;color:#1f8a5b}.tag2.no{background:#fde3e6;color:#c23447}.tag2.wt{background:#fdf0d6;color:#a8700f}
-.tk{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1eefd;color:#5b34c9;padding:1px 7px;border-radius:7px;display:inline-block;margin:2px 3px 2px 0}
-.ev{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--bd)}
-.ev:first-child{border-top:0}.ev input[type=checkbox]{width:18px;height:18px;margin-top:8px;accent-color:var(--ac2,#7b4df0)}
-.ev b{font-size:13px;display:block;margin-bottom:4px}
-.lg{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-top:1px dashed var(--bd)}
-.lg .m{min-width:0;flex:1}.lg .m div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg small{color:var(--mut)}
-.guide{font-size:13px;line-height:1.7;color:var(--mut)}.guide b{color:var(--ink)}
-.empty{padding:18px;text-align:center;color:var(--mut);font-size:13px}
+textarea.in2{resize:vertical;min-height:66px;line-height:1.5}
+.lbl{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 5px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{display:flex;gap:9px;align-items:flex-start;background:var(--pb);color:#3f2a8f;border-radius:14px;padding:10px 13px;font-size:12.5px;line-height:1.55;margin:10px 0}
+.hint.a{background:var(--ab);color:#7a5208}.hint.g{background:var(--gb);color:#17694a}
+.hint .ic{margin-top:2px}
+.eye{position:relative}.eye button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:6px;cursor:pointer;color:var(--mut)}
+
+/* switch */
+.sw{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:16px;background:var(--soft);border:1px solid var(--bd);margin-bottom:10px}
+.sw .tx{flex:1;min-width:0}.sw .tx b{display:block;font-size:14px}.sw .tx span{font-size:12px;color:var(--mut)}
+.tg{position:relative;width:46px;height:26px;flex:none}
+.tg input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.tg i{position:absolute;inset:0;border-radius:20px;background:#cfd5d9;transition:.2s}
+.tg i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.tg input:checked+i{background:var(--g)}.tg input:checked+i::after{left:23px}
+.tg input:disabled{cursor:not-allowed}.tg input:disabled+i{opacity:.45}
+
+/* stepper */
+.stp{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:6px}
+.stp .n{display:flex;flex-direction:column;align-items:center}
+.stp .n b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink,#16191c);color:#fff;font-size:14px;flex:none}
+.stp.done .n b{background:var(--g)}
+.stp .n::after{content:"";flex:1;width:2px;background:var(--bd);margin-top:6px}
+.stp:last-child .n::after{display:none}
+.stp h4{margin:4px 0 2px;font-size:15px}
+.stp .bd2{padding-bottom:18px}
+
+/* provider cards */
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.pc{border:2px solid var(--bd);border-radius:18px;padding:13px;cursor:pointer;background:#fff;display:block;position:relative}
+.pc input{position:absolute;opacity:0}
+.pc.on{border-color:var(--ac2,#7b4df0);background:#faf8ff}
+.pc b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:4px}
+.pc p{margin:0 0 6px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.pc a{font-size:12px;font-weight:700;color:var(--p);text-decoration:none}
+
+/* chart */
+.bars{display:flex;gap:8px;align-items:flex-end;height:130px;padding-top:8px}
+.bars .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars .stk{width:100%;max-width:38px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px 8px 3px 3px;overflow:hidden;min-height:3px;background:#eceff1}
+.bars .s1{background:linear-gradient(var(--ac2,#7b4df0),#9b7bf5)}.bars .s2{background:var(--r)}
+.bars small{font-size:10.5px;color:var(--mut);margin-top:5px}.bars em{font-style:normal;font-size:10.5px;font-weight:800;margin-bottom:3px}
+.lgd{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:6px;flex-wrap:wrap}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fl{background:var(--soft);border-radius:16px;padding:12px;font-size:12.5px;line-height:1.5;position:relative}
+.fl b{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:3px}
+.fl .no{width:22px;height:22px;border-radius:50%;background:var(--ink,#16191c);color:#fff;display:grid;place-items:center;font-size:11px}
+
+/* template card */
+.tpc{display:grid;grid-template-columns:1fr minmax(210px,260px);gap:16px;padding:16px 0;border-top:1px dashed var(--bd)}
+.tpc:first-of-type{border-top:0}
+@media(max-width:760px){.tpc{grid-template-columns:1fr}}
+.tpc h4{margin:0;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.tpc .when{font-size:12px;color:var(--mut);margin:2px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.chip{border:1px dashed var(--p);background:var(--pb);color:var(--p);border-radius:10px;padding:3px 9px;font:700 11.5px ui-monospace,Menlo,monospace;cursor:pointer}
+.cnt{font-size:11.5px;color:var(--mut)}
+.phone{background:#1c1f26;border-radius:26px;padding:12px 11px 16px;align-self:start}
+.phone .top{color:#9aa3ad;font-size:10.5px;text-align:center;margin-bottom:8px}
+.bub{background:#2e3440;color:#f2f4f7;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:12.5px;line-height:1.5;word-break:break-word}
+.bub.off{opacity:.45;font-style:italic}
+
+/* table/log */
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--mut);padding:10px 12px;background:#fafbfa;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.msgb{max-width:360px;white-space:normal;line-height:1.45}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fb{border:1px solid var(--bd);background:#fff;border-radius:18px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+.fb.on{background:var(--ink,#16191c);color:#fff;border-color:transparent}
+.empty{padding:22px;text-align:center;color:var(--mut);font-size:13px}
+.feed{display:grid;gap:2px}
+.fe{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--bd);font-size:13px}
+.fe:first-child{border-top:0}
+.fe .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--soft);flex:none}
+.fe .m{flex:1;min-width:0}.fe .m div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+details{border-top:1px solid var(--bd);padding:12px 0}details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+details[open] summary .ic{transform:rotate(180deg)}
+details p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mut)}
 </style>
 </head>
 <body>
 <div id="page" class="ig">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3v3h-8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3 3 7L21 3Z"/><path d="m10 13.5 4-4"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 7l12-3v3M17 14h2"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12h11L21 7H6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17v.01"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+</svg>
 
-  <div class="gc">
-    <h3>📲 SMS গেটওয়ে</h3>
-    <p class="sub">অর্ডার কনফার্ম, শিপড, ডেলিভারড ইত্যাদির মেসেজ ক্রেতার ফোনে অটো যাবে। প্রতি মিনিটে কিউ চেক হয়।</p>
-    <label class="sw"><input type="checkbox" id="m-en"><span><b>অটো মেসেজ চালু</b><small>বন্ধ থাকলে কোনো মেসেজ কিউতে ঢুকবে না (পুরোনো অর্ডারের মেসেজ হঠাৎ চলে যাবে না)</small></span></label>
-    <div class="fg">
-      <div><label class="l">প্রোভাইডার</label><select class="in2" id="m-pv"><option value="bulksmsbd">BulkSMSBD (bulksmsbd.net)</option><option value="greenweb">Greenweb (greenweb.com.bd)</option></select></div>
-      <div><label class="l">Sender ID</label><input class="in2" id="m-sid" placeholder="যেমন: AABHA (প্রোভাইডার অনুমোদিত)"></div>
-      <div><label class="l">API Key <span id="k-sms"></span></label><input class="in2" id="m-key" type="password" autocomplete="new-password" placeholder="নতুন key বসালে সেভ হবে"></div>
-    </div>
-    <div class="row2">
-      <button class="btn2 pr" id="m-save">💾 সেভ</button>
-      <input class="in2" id="t-to" placeholder="টেস্ট নম্বর 01XXXXXXXXX" style="max-width:210px" inputmode="tel">
-      <button class="btn2" id="t-go">📨 টেস্ট SMS পাঠান</button>
-      <span id="t-res" class="sub" style="margin:0"></span>
+  <!-- ===== HERO ===== -->
+  <div class="gc hero" id="hero"></div>
+
+  <!-- ===== TOP STATS ===== -->
+  <div class="stats" id="stats"></div>
+
+  <!-- ===== TABS ===== -->
+  <div class="tabs" id="tabs"></div>
+
+  <!-- ===== OVERVIEW ===== -->
+  <div class="pane on" id="p-ov">
+    <div class="g2">
+      <div class="gc"><h3><svg class="ic"><use href="#i-check"/></svg> সেটআপ চেকলিস্ট</h3><p class="sub">উপর থেকে নিচে একটা একটা করে সম্পন্ন করুন। ১০০% হলে সব অটো চালু।</p><div id="ckl"></div></div>
+      <div>
+        <div class="gc"><h3><svg class="ic"><use href="#i-chart"/></svg> গত ৭ দিনের SMS</h3><p class="sub" id="ch-sub"></p><div class="bars" id="ch"></div><div class="lgd"><span><i style="background:#7b4df0"></i>পাঠানো হয়েছে</span><span><i style="background:#c23447"></i>ব্যর্থ</span></div></div>
+        <div class="gc"><h3><svg class="ic"><use href="#i-bolt"/></svg> সাম্প্রতিক কার্যক্রম</h3><div class="feed" id="feed"></div></div>
+      </div>
     </div>
   </div>
 
-  <div class="gc">
-    <h3>✉️ কোন কোন ঘটনায় মেসেজ যাবে</h3>
-    <p class="sub">টেমপ্লেটে এই ট্যাগ ব্যবহার করা যায়:
-      <span class="tk">{name}</span><span class="tk">{order_no}</span><span class="tk">{total}</span><span class="tk">{eta}</span><span class="tk">{track}</span>
-      · বাংলা SMS-এর খরচ ইংরেজির চেয়ে বেশি (৭০ অক্ষরে ১ SMS)।</p>
-    <div id="evs"></div>
-    <div class="row2"><button class="btn2 pr" id="e-save">💾 টেমপ্লেট সেভ</button></div>
-  </div>
+  <!-- ===== SMS ===== -->
+  <div class="pane" id="p-sms">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-sms"/></svg> SMS সেটআপ</h3>
+      <p class="sub">ক্রেতা অর্ডার করলে, অর্ডার কনফার্ম/শিপড/ডেলিভারড হলে তার ফোনে নিজে নিজে SMS চলে যাবে। ৪টা ধাপে চালু হয়।</p>
 
-  <div class="gc">
-    <h3>🚚 Steadfast কুরিয়ার</h3>
-    <p class="sub">অর্ডার লিস্টে "কুরিয়ার বুক করুন" বাটন আসবে। বুক হলে ট্র্যাকিং কোড সেভ হয়, অর্ডার Shipped হয় ও ক্রেতা SMS পায়। প্রতি ৩০ মিনিটে ডেলিভারি স্ট্যাটাস মিলিয়ে দেখা হয়।</p>
-    <label class="sw"><input type="checkbox" id="c-en"><span><b>কুরিয়ার ইন্টিগ্রেশন চালু</b><small>COD অর্ডারে মোট টাকা COD হিসেবে যায়; bKash/Nagad Paid হলে COD = ০</small></span></label>
-    <label class="sw"><input type="checkbox" id="c-auto"><span><b>Steadfast "delivered" বললে অর্ডার অটো Delivered</b><small>এতে ক্রেতা লয়্যালটি পয়েন্ট পায়। বন্ধ রাখলে শুধু আপনাকে নোটিফিকেশন যাবে।</small></span></label>
-    <div class="fg">
-      <div><label class="l">Api-Key <span id="k-sa"></span></label><input class="in2" id="c-ak" type="password" autocomplete="new-password" placeholder="Steadfast Api Key"></div>
-      <div><label class="l">Secret-Key <span id="k-ss"></span></label><input class="in2" id="c-sk" type="password" autocomplete="new-password" placeholder="Steadfast Secret Key"></div>
+      <div class="stp" id="s1"><div class="n"><b>1</b></div><div class="bd2">
+        <h4>SMS কোম্পানি বাছুন</h4><div class="sub">আপনি যে কোম্পানি থেকে SMS প্যাকেজ কিনবেন বা কিনেছেন সেটা নিন।</div>
+        <div class="pv" id="pv"></div>
+      </div></div>
+
+      <div class="stp" id="s2"><div class="n"><b>2</b></div><div class="bd2">
+        <h4>পরিচয়পত্র (API Key) বসান</h4><div class="sub">API Key হলো আপনার অ্যাকাউন্টের গোপন পাসওয়ার্ডের মতো — এটা দিয়েই আমাদের সাইট আপনার হয়ে SMS পাঠায়। <b>সেভ করার পর আর দেখা যাবে না</b>, শুধু "সেট আছে" লেখা থাকবে।</div>
+        <div class="fg" style="margin-top:10px">
+          <div><label class="lbl">API Key <span id="k-sms"></span></label><div class="eye"><input class="in2" id="m-key" type="password" autocomplete="new-password" placeholder="কোম্পানির ড্যাশবোর্ড থেকে কপি করে বসান"><button type="button" data-eye="m-key" aria-label="দেখান"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+          <div><label class="lbl">Sender ID (ক্রেতা কোন নামে SMS দেখবে)</label><input class="in2" id="m-sid" placeholder="যেমন: AABHA"></div>
+        </div>
+        <div class="hint"><svg class="ic"><use href="#i-info"/></svg><span>Sender ID কোম্পানির অনুমোদন লাগে। না থাকলে ফাঁকা রাখতে পারেন বা কোম্পানিকে জিজ্ঞেস করুন কোনটা ব্যবহার করবেন।</span></div>
+      </div></div>
+
+      <div class="stp" id="s3"><div class="n"><b>3</b></div><div class="bd2">
+        <h4>টেস্ট SMS পাঠিয়ে দেখুন</h4><div class="sub">আগে নিজের নম্বরে একটা পাঠিয়ে নিশ্চিত হয়ে নিন সব ঠিক আছে।</div>
+        <div class="row" style="margin-top:10px"><input class="in2" id="t-to" placeholder="01XXXXXXXXX" style="max-width:200px" inputmode="tel"><button class="btn" id="t-go"><svg class="ic"><use href="#i-send"/></svg> টেস্ট পাঠান</button></div>
+        <div id="t-res" style="margin-top:9px"></div>
+      </div></div>
+
+      <div class="stp" id="s4"><div class="n"><b>4</b></div><div class="bd2" style="padding-bottom:0">
+        <h4>অটো মেসেজ চালু করুন</h4><div class="sub">চালু করার পর থেকে নতুন ঘটনার মেসেজ যাবে। আগের অর্ডারের মেসেজ যাবে না।</div>
+        <div class="sw" style="margin-top:10px"><span class="tg"><input type="checkbox" id="m-en"><i></i></span><div class="tx"><b>অটো SMS চালু</b><span id="m-en-h">টগল করলেই সাথে সাথে সেভ হয়</span></div></div>
+      </div></div>
     </div>
-    <div class="row2"><button class="btn2 pr" id="c-save">💾 সেভ</button></div>
-  </div>
 
-  <div class="gc">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h3 style="margin:0">📜 মেসেজ লগ</h3>
-      <div class="row2" style="margin:0"><span id="lg-sum" class="sub" style="margin:0"></span><button class="btn2" id="lg-retry">🔁 ফেইল্ডগুলো আবার চেষ্টা</button></div>
+    <div class="gc">
+      <h3><svg class="ic"><use href="#i-shield"/></svg> নিরাপত্তা ও খরচ নিয়ন্ত্রণ</h3>
+      <p class="sub">ভুলে বেশি SMS চলে গেলে বা রাতে ক্রেতাকে বিরক্ত করলে সমস্যা — এখান থেকে সীমা বেঁধে দিন।</p>
+      <div class="fg">
+        <div><label class="lbl"><svg class="ic"><use href="#i-moon"/></svg> শান্ত সময় শুরু</label><select class="in2" id="q-s"></select></div>
+        <div><label class="lbl">শান্ত সময় শেষ</label><select class="in2" id="q-e"></select></div>
+        <div><label class="lbl">প্রতিদিন সর্বোচ্চ SMS</label><input class="in2" id="d-lim" type="number" min="1" max="100000"></div>
+        <div><label class="lbl"><svg class="ic"><use href="#i-wallet"/></svg> প্রতি SMS-এর দাম (৳)</label><input class="in2" id="r-rate" type="number" min="0" step="0.01"></div>
+      </div>
+      <div class="hint"><svg class="ic"><use href="#i-moon"/></svg><span><b>শান্ত সময়:</b> এই সময়ে মেসেজ আটকে থাকে, সময় শেষ হলে নিজে নিজে চলে যায় (বাংলাদেশ সময়)। বন্ধ রাখতে দুটোতেই "বন্ধ" বাছুন।</span></div>
+      <div class="row"><button class="btn pr" id="m-save"><svg class="ic"><use href="#i-check"/></svg> সব সেভ করুন</button></div>
     </div>
-    <div id="lg" style="margin-top:8px"></div>
   </div>
 
-  <div class="gc">
-    <h3>কীভাবে চালু করবেন</h3>
-    <div class="guide">
-      <b>SMS:</b> প্রোভাইডারের সাইটে অ্যাকাউন্ট খুলে API Key ও Sender ID নিন → এখানে বসিয়ে সেভ করুন → টেস্ট SMS পাঠান → ঠিক এলে "অটো মেসেজ চালু" টিক দিন।<br>
-      <b>কুরিয়ার:</b> Steadfast পোর্টালের API সেটিং থেকে Api-Key ও Secret-Key নিন → বসিয়ে "চালু" টিক দিন।<br>
-      কী (key) গুলো শুধু সার্ভারে থাকে, এই পেজে আর দেখা যায় না।
+  <!-- ===== COURIER ===== -->
+  <div class="pane" id="p-cr">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-truck"/></svg> Steadfast কুরিয়ার</h3>
+      <p class="sub">এক ক্লিকে পার্সেল বুক হবে — হাতে লিখে কুরিয়ারের সাইটে ঢোকার দরকার নেই।</p>
+      <div class="flow" style="margin-bottom:14px">
+        <div class="fl"><b><span class="no">1</span> বুক</b>অর্ডার লিস্টে "কুরিয়ার বুক করুন" চাপুন</div>
+        <div class="fl"><b><span class="no">2</span> অটো আপডেট</b>অর্ডার Shipped হবে, ট্র্যাকিং কোড সেভ হবে, ক্রেতা SMS পাবে</div>
+        <div class="fl"><b><span class="no">3</span> প্রতি ৩০ মিনিটে</b>Steadfast-এর স্ট্যাটাস মিলিয়ে দেখা হবে</div>
+        <div class="fl"><b><span class="no">4</span> ডেলিভারি</b>পৌঁছালে অর্ডার Delivered, ক্রেতা লয়্যালটি পয়েন্ট পাবে</div>
+      </div>
+      <div class="fg">
+        <div><label class="lbl">Api-Key <span id="k-sa"></span></label><div class="eye"><input class="in2" id="c-ak" type="password" autocomplete="new-password" placeholder="Steadfast পোর্টালের API সেটিং থেকে"><button type="button" data-eye="c-ak" aria-label="দেখান"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+        <div><label class="lbl">Secret-Key <span id="k-ss"></span></label><div class="eye"><input class="in2" id="c-sk" type="password" autocomplete="new-password" placeholder="Steadfast Secret Key"><button type="button" data-eye="c-sk" aria-label="দেখান"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+      </div>
+      <div class="row" style="margin:12px 0"><button class="btn pr" id="c-save"><svg class="ic"><use href="#i-check"/></svg> Key সেভ করুন</button><a class="btn" href="https://steadfast.com.bd" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> Steadfast সাইট</a></div>
+      <div class="sw"><span class="tg"><input type="checkbox" id="c-en"><i></i></span><div class="tx"><b>কুরিয়ার ইন্টিগ্রেশন চালু</b><span>COD অর্ডারে মোট টাকা কালেকশন হবে; bKash/Nagad Paid হলে COD = ০ যাবে</span></div></div>
+      <div class="sw"><span class="tg"><input type="checkbox" id="c-auto"><i></i></span><div class="tx"><b>পৌঁছালে অর্ডার নিজে নিজে "Delivered" হোক</b><span>এতে ক্রেতা অটো পয়েন্ট পায়। বন্ধ রাখলে শুধু আপনাকে নোটিফিকেশন যাবে, আপনি নিজে Delivered করবেন।</span></div></div>
+    </div>
+    <div class="stats" id="cstats"></div>
+    <div class="gc"><h3><svg class="ic"><use href="#i-box"/></svg> বুক করা পার্সেল</h3><p class="sub" id="c-sync"></p><div id="parcels"></div></div>
+  </div>
+
+  <!-- ===== TEMPLATES ===== -->
+  <div class="pane" id="p-tp">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-list"/></svg> কোন ঘটনায় কী মেসেজ যাবে</h3>
+      <p class="sub">প্রতিটা ঘটনার জন্য মেসেজ নিজের মতো লিখুন। নিচের <b>বেগুনি ট্যাগে ক্লিক</b> করলে ক্রেতার আসল তথ্য (নাম, অর্ডার নম্বর ইত্যাদি) নিজে নিজে বসে যাবে। ডানের ফোনে দেখুন ক্রেতা ঠিক কী দেখবে।</p>
+      <div id="evs"></div>
+      <div class="row" style="margin-top:6px"><button class="btn pr" id="e-save"><svg class="ic"><use href="#i-check"/></svg> সব টেমপ্লেট সেভ করুন</button></div>
+    </div>
+  </div>
+
+  <!-- ===== LOGS ===== -->
+  <div class="pane" id="p-lg">
+    <div class="gc">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0"><svg class="ic l"><use href="#i-clock"/></svg> মেসেজ লগ</h3><button class="btn sm" id="lg-retry"><svg class="ic"><use href="#i-refresh"/></svg> ফেইল্ডগুলো আবার চেষ্টা</button></div>
+      <div class="fbar" id="fbar"></div>
+      <div id="lg"></div>
+    </div>
+  </div>
+
+  <!-- ===== HELP ===== -->
+  <div class="pane" id="p-help">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-help"/></svg> সাধারণ প্রশ্ন</h3>
+      <p class="sub">আটকে গেলে এখানে দেখুন।</p>
+      <details><summary>SMS যাচ্ছে না, কেন? <svg class="ic"><use href="#i-down"/></svg></summary><p>১) "অটো SMS চালু" টগল অন আছে কিনা দেখুন। ২) API Key-র পাশে "সেট আছে" লেখা আছে কিনা দেখুন। ৩) মেসেজ লগে গিয়ে ব্যর্থ মেসেজের কারণ পড়ুন — সাধারণত Key ভুল, ব্যালেন্স শেষ, বা Sender ID অনুমোদিত না। ৪) এখন "শান্ত সময়" চলছে কিনা দেখুন, তখন মেসেজ আটকে থাকে।</p></details>
+      <details><summary>API Key কোথায় পাব? <svg class="ic"><use href="#i-down"/></svg></summary><p>SMS কোম্পানির ওয়েবসাইটে লগইন করে ড্যাশবোর্ডের "API" বা "Developer" অংশ খুঁজুন। সেখান থেকে Key কপি করে এই পেজে বসান। Steadfast-এর ক্ষেত্রে পোর্টালের API সেটিং-এ Api-Key আর Secret-Key দুটোই পাবেন।</p></details>
+      <details><summary>খরচ কত পড়বে? <svg class="ic"><use href="#i-down"/></svg></summary><p>বাংলা মেসেজ "ইউনিকোড" হওয়ায় ইংরেজির চেয়ে বেশি খরচ — একটা SMS-এ প্রায় ৭০ অক্ষর ধরে। মেসেজ লম্বা হলে একাধিক SMS হিসেবে কাটে। "টেমপ্লেট" ট্যাবে প্রতিটা মেসেজের পাশে কয়টা SMS লাগবে দেখানো আছে, আর "ওভারভিউ"-তে গত ৭ দিনের আনুমানিক খরচ দেখাবে।</p></details>
+      <details><summary>কুরিয়ার বুক করলে ঠিক কী হয়? <svg class="ic"><use href="#i-down"/></svg></summary><p>Steadfast-এ ক্রেতার নাম, ফোন, ঠিকানা ও COD টাকা পাঠানো হয়। সফল হলে ট্র্যাকিং কোড অর্ডারে সেভ হয়, অর্ডার "Shipped" হয় এবং ক্রেতা SMS পায়। একই অর্ডার দুইবার বুক হয় না।</p></details>
+      <details><summary>bKash/Nagad-এ টাকা যাচাই না করে বুক করা যায়? <svg class="ic"><use href="#i-down"/></svg></summary><p>না। যাচাই (Paid/Reject) না হওয়া পর্যন্ত বুক বাটন আসে না, যাতে ভুলে দুইবার টাকা নেওয়া না হয়।</p></details>
+      <details><summary>নিরাপদ তো? আমার Key কেউ দেখতে পাবে? <svg class="ic"><use href="#i-down"/></svg></summary><p>Key শুধু আপনার ডাটাবেসের গোপন জায়গায় থাকে। ব্রাউজার থেকে সেটা আর পড়া যায় না, শুধু সেট আছে কিনা জানা যায়। কেবল Admin Key বদলাতে পারে।</p></details>
+      <details><summary>সব বন্ধ করতে চাইলে? <svg class="ic"><use href="#i-down"/></svg></summary><p>SMS ট্যাবে "অটো SMS চালু" টগল বন্ধ করুন — সাথে সাথে নতুন মেসেজ কিউতে ঢোকা বন্ধ। কুরিয়ার ট্যাবে "কুরিয়ার ইন্টিগ্রেশন চালু" বন্ধ করলে বুক বাটন আর আসবে না।</p></details>
     </div>
   </div>
 </div>
 
 <script>
-const A=Admin, sb=A.sb, $=A.$, esc=A.esc;
-const EV=[['placed','অর্ডার পাওয়া গেলে'],['confirmed','কনফার্ম হলে'],['shipped','শিপড হলে'],['delivered','ডেলিভারড হলে'],['cancelled','বাতিল হলে'],['abandoned','কার্টে পণ্য ফেলে গেলে (১ দিন পর, ৩ দিনে একবার)']];
-let S=null;
+const A=Admin, sb=A.sb, $=A.$, esc=A.esc, DAY=864e5;
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}"><use href="#i-${n}"/></svg>`;
+const num=n=>Number(n||0).toLocaleString('en-US');
+const EV=[
+ ['placed','অর্ডার পাওয়া গেলে','ক্রেতা অর্ডার দেওয়ার সাথে সাথে','cart'],
+ ['confirmed','অর্ডার কনফার্ম হলে','আপনি স্ট্যাটাস "Confirmed" করলে','check'],
+ ['shipped','শিপড / কুরিয়ারে দিলে','স্ট্যাটাস "Shipped" হলে (কুরিয়ার বুক করলেও)','truck'],
+ ['delivered','ডেলিভারড হলে','পণ্য পৌঁছালে','box'],
+ ['cancelled','অর্ডার বাতিল হলে','স্ট্যাটাস "Cancelled" হলে','x'],
+ ['abandoned','কার্টে পণ্য ফেলে গেলে','কার্টে রেখে ১ দিন অর্ডার না করলে (একই জনকে ৩ দিনে একবার)','bolt']];
+const TOK=['{name}','{order_no}','{total}','{eta}','{track}'];
+const SAMPLE={'{name}':'রহিম','{order_no}':'1024','{total}':'৳3,850','{eta}':'1-2','{track}':' কুরিয়ার: Steadfast, ট্র্যাকিং: SF123456.'};
+const PV={
+ bulksmsbd:{n:'BulkSMSBD',u:'https://bulksmsbd.net',d:'ড্যাশবোর্ডের API অংশ থেকে API Key নিন। Sender ID-র জন্য আলাদা অনুমোদন লাগে।'},
+ greenweb:{n:'Greenweb',u:'https://greenweb.com.bd',d:'ড্যাশবোর্ড থেকে Token (এখানে API Key হিসেবে বসবে) নিন।'}};
+const ERRH=[[/api.?key|token|auth|unauthor|invalid key/i,'API Key ভুল বা মেয়াদ শেষ'],[/balance|credit|insufficient|fund/i,'SMS ব্যালেন্স শেষ হয়ে গেছে'],[/sender/i,'Sender ID অনুমোদিত নয়'],[/phone|number|invalid phone/i,'ফোন নম্বর ঠিক নয়'],[/fetch|network|timeout/i,'কোম্পানির সার্ভারে পৌঁছানো যায়নি']];
+const errHuman=e=>{if(!e)return '';for(const [r,t] of ERRH)if(r.test(e))return t;return ''};
+const segs=t=>{const u=/[^\x00-\x7f]/.test(t),l=[...t].length;const per=u?70:160,mp=u?67:153;return {len:l,uni:u,n:l<=per?1:Math.ceil(l/mp)}};
+const tzDay=d=>{const x=new Date(new Date(d).getTime()+6*36e5);return x.toISOString().slice(0,10)};
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'এইমাত্র':m<60?m+' মিনিট আগে':m<1440?Math.round(m/60)+' ঘণ্টা আগে':Math.round(m/1440)+' দিন আগে'};
+
+let S=null,K={},MQ=[],PC=[],TAB='ov',LF='all',PROV='bulksmsbd';
+const tested=()=>{try{return localStorage.getItem('aabha_sms_tested')==='1'}catch(e){return false}};
 
 async function load(){
-  const [st,ks]=await Promise.all([sb.from('msg_settings').select('*').eq('id',1).maybeSingle(),sb.rpc('integration_status')]);
+  const [st,ks,mq,pc]=await Promise.all([
+    sb.from('msg_settings').select('*').eq('id',1).maybeSingle(),
+    sb.rpc('integration_status'),
+    sb.from('message_queue').select('id,recipient,body,status,error,event,created_at,sent_at').order('id',{ascending:false}).limit(500),
+    sb.from('orders').select('id,order_no,customer_name,tracking_no,consignment_id,courier_status,courier_synced_at,status,created_at,total').not('consignment_id','is',null).order('created_at',{ascending:false}).limit(100)
+  ]);
   if(st.error||!st.data){A.toast('সেটিং লোড হয়নি');return}
-  S=st.data;
-  $('m-en').checked=S.enabled;$('m-pv').value=S.provider;$('m-sid').value=S.sender_id||'';
-  $('c-en').checked=S.courier_enabled;$('c-auto').checked=S.courier_auto_deliver;
-  const k=ks.data||{};const tg=v=>v?'<span class="tag2 ok">সেট আছে</span>':'<span class="tag2 no">সেট নেই</span>';
-  $('k-sms').innerHTML=tg(k.sms_api_key);$('k-sa').innerHTML=tg(k.steadfast_api_key);$('k-ss').innerHTML=tg(k.steadfast_secret_key);
-  $('evs').innerHTML=EV.map(([id,l])=>`<div class="ev"><input type="checkbox" data-ev="${id}" ${S['ev_'+id]?'checked':''}><div><b>${l}</b><textarea class="in2" data-tpl="${id}" rows="2">${esc((S.tpl||{})[id]||'')}</textarea></div></div>`).join('');
-  loadLog();
+  S=st.data;K=ks.data||{};MQ=mq.data||[];PC=pc.data||[];PROV=S.provider;
+  drawAll();
 }
-async function loadLog(){
-  const r=await sb.from('message_queue').select('id,recipient,body,status,error,event,created_at').order('id',{ascending:false}).limit(25);
-  const L=r.data||[];
-  const c={};L.forEach(x=>c[x.status]=(c[x.status]||0)+1);
-  $('lg-sum').textContent=['sent','pending','failed'].map(k=>(c[k]||0)+' '+k).join(' · ');
-  const cls={sent:'ok',failed:'no',pending:'wt',sending:'wt'};
-  $('lg').innerHTML=L.length?L.map(m=>`<div class="lg"><div class="m"><div><b>${esc(m.recipient)}</b> · ${esc(m.body)}</div><small>${esc(A.fmtDate(m.created_at))}${m.event?' · '+esc(m.event):''}${m.error?' · <span style="color:#c23447">'+esc(m.error)+'</span>':''}</small></div><span class="tag2 ${cls[m.status]||''}">${esc(m.status)}</span></div>`).join(''):'<div class="empty">এখনো কোনো মেসেজ নেই।</div>';
+function drawAll(){drawHero();drawStats();drawTabs();drawOverview();drawSms();drawCourier();drawTpl();drawLog();}
+
+/* ---- progress ---- */
+function steps(){
+  const smsKey=!!K.sms_api_key,sid=!!(S.sender_id&&S.sender_id.trim()),sentAny=MQ.some(m=>m.status==='sent');
+  return [
+   {k:'key',ok:smsKey,t:'SMS কোম্পানির API Key বসান',s:'SMS ট্যাব → ধাপ ২',tab:'sms',ic:'key'},
+   {k:'sid',ok:sid,t:'Sender ID দিন',s:'SMS ট্যাব → ধাপ ২ (ঐচ্ছিক হলেও ভালো)',tab:'sms',ic:'sms'},
+   {k:'test',ok:tested()||sentAny,t:'টেস্ট SMS পাঠিয়ে দেখুন',s:'SMS ট্যাব → ধাপ ৩',tab:'sms',ic:'send'},
+   {k:'on',ok:S.enabled,t:'অটো SMS চালু করুন',s:'SMS ট্যাব → ধাপ ৪',tab:'sms',ic:'bolt'},
+   {k:'ckey',ok:!!(K.steadfast_api_key&&K.steadfast_secret_key),t:'Steadfast Api-Key ও Secret-Key বসান',s:'কুরিয়ার ট্যাব',tab:'cr',ic:'key'},
+   {k:'con',ok:S.courier_enabled,t:'কুরিয়ার ইন্টিগ্রেশন চালু করুন',s:'কুরিয়ার ট্যাব',tab:'cr',ic:'truck'}];
 }
+function drawHero(){
+  const st=steps(),done=st.filter(x=>x.ok).length,p=Math.round(done*100/st.length),next=st.find(x=>!x.ok);
+  $('hero').innerHTML=`<div class="ring" style="--p:${p}"><b>${p}%</b></div><div>
+   <h2>${p===100?'সব চালু আছে 🎉':'ইন্টিগ্রেশন কন্ট্রোল সেন্টার'}</h2>
+   <div class="sub">${p===100?'আপনার SMS ও কুরিয়ার দুটোই সচল। মেসেজ ও পার্সেল নিজে নিজে চলছে।':`${st.length} ধাপের ${done}টা সম্পন্ন। এরপর করুন: <b>${esc(next.t)}</b>`}</div>
+   <div class="row" style="margin-top:10px">${next?`<button class="btn pr sm" data-go="${next.tab}">${ic('bolt')} এখনই করুন</button>`:''}<span class="pill ${S.enabled?'g':'a'}">${ic(S.enabled?'check':'clock')} SMS ${S.enabled?'চালু':'বন্ধ'}</span><span class="pill ${S.courier_enabled?'g':'a'}">${ic(S.courier_enabled?'check':'clock')} কুরিয়ার ${S.courier_enabled?'চালু':'বন্ধ'}</span></div></div>`;
+}
+function todayStats(){
+  const td=tzDay(Date.now()),sent=MQ.filter(m=>m.status==='sent'&&m.sent_at&&tzDay(m.sent_at)===td).length;
+  const wk=MQ.filter(m=>Date.now()-new Date(m.created_at)<7*DAY);
+  return {sent,fail:wk.filter(m=>m.status==='failed').length,pend:MQ.filter(m=>m.status==='pending'||m.status==='sending').length};
+}
+function drawStats(){
+  const t=todayStats(),lim=S.daily_limit||500,transit=PC.filter(p=>p.status==='shipped').length;
+  const smsState=!K.sms_api_key?['a','Key নেই','alert']:S.enabled?['g','চালু আছে','check']:['','বন্ধ আছে','clock'];
+  const crState=!(K.steadfast_api_key&&K.steadfast_secret_key)?['a','Key নেই','alert']:S.courier_enabled?['g','চালু আছে','check']:['','বন্ধ আছে','clock'];
+  $('stats').innerHTML=
+   `<div class="st ${smsState[0]}"><div class="t"><i>${ic('sms')}</i>SMS সেবা</div><b>${smsState[1]}</b><span class="s11">${esc(PV[S.provider]?PV[S.provider].n:S.provider)}</span></div>`+
+   `<div class="st p"><div class="t"><i>${ic('send')}</i>আজ পাঠানো</div><b>${t.sent} <small style="font-size:.9rem;color:var(--mut)">/ ${num(lim)}</small></b><span class="s11">${t.pend?t.pend+' টা অপেক্ষায়':'কিউ খালি'}</span></div>`+
+   `<div class="st ${t.fail?'r':'g'}"><div class="t"><i>${ic(t.fail?'alert':'shield')}</i>ব্যর্থ (৭ দিন)</div><b>${t.fail}</b><span class="s11">${t.fail?'লগ ট্যাবে কারণ দেখুন':'সব ঠিক আছে'}</span></div>`+
+   `<div class="st ${crState[0]}"><div class="t"><i>${ic('truck')}</i>কুরিয়ার</div><b>${crState[1]}</b><span class="s11">রাস্তায় ${transit} টা পার্সেল</span></div>`;
+}
+function drawTabs(){
+  const fail=MQ.filter(m=>m.status==='failed').length;
+  const T=[['ov','chart','ওভারভিউ'],['sms','sms','SMS'],['cr','truck','কুরিয়ার'],['tp','list','টেমপ্লেট'],['lg','clock','লগ'],['help','help','সাহায্য']];
+  $('tabs').innerHTML=T.map(([id,i,l])=>`<button class="tab ${TAB===id?'on':''}" data-tab="${id}">${ic(i)} ${l}${id==='lg'&&fail?` <span class="bd">${fail}</span>`:''}</button>`).join('');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+TAB));
+}
+function go(t){TAB=t;drawTabs();scrollTo({top:0,behavior:'smooth'})}
+
+/* ---- overview ---- */
+function drawOverview(){
+  $('ckl').innerHTML=steps().map(s=>`<div class="ck ${s.ok?'done':''}"><span class="dot">${ic(s.ok?'check':s.ic)}</span><div class="tx"><b>${s.t}</b><span>${s.s}</span></div>${s.ok?'<span class="pill g">সম্পন্ন</span>':`<button class="btn sm" data-go="${s.tab}">করুন →</button>`}</div>`).join('');
+  const days=[];for(let i=6;i>=0;i--)days.push(tzDay(Date.now()-i*DAY));
+  const by={};days.forEach(d=>by[d]={s:0,f:0});
+  MQ.forEach(m=>{const d=tzDay(m.sent_at||m.created_at);if(!by[d])return;if(m.status==='sent')by[d].s++;else if(m.status==='failed')by[d].f++});
+  const mx=Math.max(1,...days.map(d=>by[d].s+by[d].f));
+  $('ch').innerHTML=days.map(d=>{const v=by[d],tot=v.s+v.f;return `<div class="c"><em>${tot||''}</em><div class="stk" style="height:${tot?Math.max(8,tot/mx*100):3}%">${v.f?`<div class="s2" style="height:${v.f/tot*100}%"></div>`:''}${v.s?`<div class="s1" style="height:${v.s/tot*100}%"></div>`:''}</div><small>${d.slice(8)}/${d.slice(5,7)}</small></div>`}).join('');
+  let cost=0,sc=0;MQ.filter(m=>m.status==='sent'&&Date.now()-new Date(m.sent_at||m.created_at)<7*DAY).forEach(m=>{sc+=segs(m.body).n});cost=sc*Number(S.sms_rate||0);
+  $('ch-sub').innerHTML=`মোট <b>${sc}</b> টি SMS খরচ হয়েছে · আনুমানিক <b>৳${cost.toFixed(2)}</b>`;
+  const ev=[];
+  MQ.slice(0,8).forEach(m=>ev.push({t:m.sent_at||m.created_at,i:m.status==='sent'?'check':m.status==='failed'?'x':'clock',c:m.status==='sent'?'g':m.status==='failed'?'r':'a',h:`<b>${esc(m.recipient)}</b> · ${esc(m.body)}`}));
+  PC.slice(0,5).forEach(p=>ev.push({t:p.courier_synced_at||p.created_at,i:'truck',c:'p',h:`অর্ডার <b>#${esc(p.order_no)}</b> · ${esc(p.courier_status||'বুক হয়েছে')}`}));
+  ev.sort((a,b)=>new Date(b.t)-new Date(a.t));
+  $('feed').innerHTML=ev.length?ev.slice(0,8).map(e=>`<div class="fe"><span class="ico pill ${e.c}" style="padding:0;width:30px;height:30px;justify-content:center;border-radius:10px">${ic(e.i)}</span><div class="m"><div>${e.h}</div><span class="s11">${ago(e.t)}</span></div></div>`).join(''):'<div class="empty">এখনো কোনো কার্যক্রম নেই। সেটআপ শেষ হলে এখানে দেখা যাবে।</div>';
+}
+
+/* ---- sms ---- */
+function hourOpts(sel){const o=['<option value="">বন্ধ</option>'];for(let h=0;h<24;h++){const l=h===0?'রাত ১২:০০':h<12?'সকাল '+h+':০০':h===12?'দুপুর ১২:০০':(h-12)+':০০ '+(h<18?'বিকাল':'রাত');o.push(`<option value="${h}" ${sel===h?'selected':''}>${l}</option>`)}return o.join('')}
+function drawSms(){
+  $('pv').innerHTML=Object.entries(PV).map(([id,p])=>`<label class="pc ${PROV===id?'on':''}"><input type="radio" name="pv" value="${id}" ${PROV===id?'checked':''}><b>${ic('sms')} ${p.n} ${PROV===id?'<span class="pill p">বাছাই করা</span>':''}</b><p>${p.d}</p><a href="${p.u}" target="_blank" rel="noopener">${ic('link')} সাইট খুলুন</a></label>`).join('');
+  const tg=v=>v?'<span class="pill g">'+ic('check')+' সেট আছে</span>':'<span class="pill r">'+ic('x')+' সেট নেই</span>';
+  $('k-sms').innerHTML=tg(K.sms_api_key);$('k-sa').innerHTML=tg(K.steadfast_api_key);$('k-ss').innerHTML=tg(K.steadfast_secret_key);
+  if(document.activeElement!==$('m-sid'))$('m-sid').value=S.sender_id||'';
+  $('m-en').checked=!!S.enabled;$('m-en').disabled=!K.sms_api_key;
+  $('m-en-h').textContent=K.sms_api_key?'টগল করলেই সাথে সাথে সেভ হয়':'আগে ধাপ ২-এ API Key সেভ করুন';
+  $('q-s').innerHTML=hourOpts(S.quiet_start);$('q-e').innerHTML=hourOpts(S.quiet_end);
+  $('d-lim').value=S.daily_limit??500;$('r-rate').value=S.sms_rate??0.35;
+  const sd=(id,ok)=>$(id).classList.toggle('done',!!ok);sd('s1',true);sd('s2',K.sms_api_key);sd('s3',tested()||MQ.some(m=>m.status==='sent'));sd('s4',S.enabled);
+}
+
+/* ---- courier ---- */
+function drawCourier(){
+  $('c-en').checked=!!S.courier_enabled;$('c-auto').checked=!!S.courier_auto_deliver;
+  $('c-en').disabled=!(K.steadfast_api_key&&K.steadfast_secret_key);
+  const n=s=>PC.filter(p=>s(p)).length;
+  const bad=['cancelled','returned','failed','partial_delivered','hold'];
+  $('cstats').innerHTML=
+   `<div class="st p"><div class="t"><i>${ic('box')}</i>মোট বুক</div><b>${PC.length}</b></div>`+
+   `<div class="st a"><div class="t"><i>${ic('truck')}</i>রাস্তায়</div><b>${n(p=>p.status==='shipped')}</b></div>`+
+   `<div class="st g"><div class="t"><i>${ic('check')}</i>ডেলিভারড</div><b>${n(p=>p.status==='delivered')}</b></div>`+
+   `<div class="st r"><div class="t"><i>${ic('alert')}</i>ফেরত / সমস্যা</div><b>${n(p=>bad.includes(p.courier_status))}</b></div>`;
+  const last=PC.map(p=>p.courier_synced_at).filter(Boolean).sort().pop();
+  $('c-sync').textContent=last?'শেষবার Steadfast-এর সাথে মেলানো হয়েছে: '+ago(last):'এখনো কোনো পার্সেল বুক হয়নি। অর্ডার লিস্টে গিয়ে "কুরিয়ার বুক করুন" চাপুন।';
+  $('parcels').innerHTML=PC.length?`<div class="tw"><table><thead><tr><th>অর্ডার</th><th>ক্রেতা</th><th>ট্র্যাকিং</th><th>কুরিয়ার স্ট্যাটাস</th><th>অর্ডার স্ট্যাটাস</th></tr></thead><tbody>`+PC.slice(0,30).map(p=>{const c=p.courier_status||'';const k=c==='delivered'?'g':bad.includes(c)?'r':'a';return `<tr><td><b>#${esc(p.order_no)}</b></td><td>${esc(p.customer_name||'')}</td><td><span class="mono">${esc(p.tracking_no||'-')}</span> ${p.tracking_no?`<button class="btn sm" data-copy="${esc(p.tracking_no)}" style="padding:3px 8px">${ic('copy')}</button>`:''}</td><td><span class="pill ${k}">${esc(c||'বুক হয়েছে')}</span></td><td>${esc(p.status)}</td></tr>`}).join('')+`</tbody></table></div><div class="row" style="margin-top:10px"><a class="btn" href="index.html">${ic('home')} অর্ডার লিস্টে যান</a></div>`:`<div class="empty">${ic('box','l')}<br>কোনো পার্সেল নেই</div>`;
+}
+
+/* ---- templates ---- */
+function renderTpl(t){return TOK.reduce((s,k)=>s.split(k).join(SAMPLE[k]),t)}
+function drawTpl(){
+  if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.tpl)return;
+  $('evs').innerHTML=EV.map(([id,l,w,i])=>{const t=(S.tpl||{})[id]||'',on=S['ev_'+id];return `<div class="tpc"><div>
+   <h4><span class="pill p" style="padding:4px 8px">${ic(i)}</span> ${l}</h4><div class="when">${w}</div>
+   <div class="sw" style="margin:0 0 8px"><span class="tg"><input type="checkbox" data-ev="${id}" ${on?'checked':''}><i></i></span><div class="tx"><b>${on?'এই মেসেজ যাবে':'এই মেসেজ বন্ধ'}</b></div></div>
+   <textarea class="in2" data-tpl="${id}" rows="3">${esc(t)}</textarea>
+   <div class="chips">${TOK.map(k=>`<button type="button" class="chip" data-ins="${id}" data-tok="${k}">${k}</button>`).join('')}</div>
+   <div class="cnt" id="cnt-${id}"></div></div>
+   <div class="phone"><div class="top">ক্রেতার ফোন · ${esc(S.sender_id||'AABHA')}</div><div class="bub ${on?'':'off'}" id="pv-${id}"></div></div></div>`}).join('');
+  EV.forEach(([id])=>upd(id));
+}
+function upd(id){
+  const ta=document.querySelector(`[data-tpl="${id}"]`);if(!ta)return;
+  const r=renderTpl(ta.value),g=segs(r),on=document.querySelector(`[data-ev="${id}"]`).checked;
+  $('pv-'+id).textContent=r||'(খালি)';$('pv-'+id).classList.toggle('off',!on);
+  $('cnt-'+id).innerHTML=`${g.len} অক্ষর · <b>${g.n} SMS</b> ${g.uni?'(বাংলা — প্রতি SMS ~৭০ অক্ষর)':'(ইংরেজি — প্রতি SMS ১৬০ অক্ষর)'}${g.n>2?' · <span style="color:#c23447">একটু বড় হয়ে গেছে, খরচ বাড়বে</span>':''}`;
+}
+
+/* ---- logs ---- */
+function drawLog(){
+  const c={all:MQ.length};MQ.forEach(m=>c[m.status]=(c[m.status]||0)+1);
+  const F=[['all','সব'],['sent','পাঠানো'],['pending','অপেক্ষায়'],['failed','ব্যর্থ'],['skipped','বাদ']];
+  $('fbar').innerHTML=F.map(([k,l])=>`<button class="fb ${LF===k?'on':''}" data-f="${k}">${l} (${c[k]||0})</button>`).join('');
+  const L=MQ.filter(m=>LF==='all'||m.status===LF).slice(0,100);
+  const EVL=Object.fromEntries(EV.map(e=>[e[0],e[1]]));
+  const cls={sent:'g',failed:'r',pending:'a',sending:'a',skipped:''};
+  $('lg').innerHTML=L.length?`<div class="tw"><table><thead><tr><th>অবস্থা</th><th>নম্বর</th><th>মেসেজ</th><th>কখন</th></tr></thead><tbody>`+L.map(m=>{const h=errHuman(m.error);return `<tr><td><span class="pill ${cls[m.status]||''}">${esc(m.status)}</span>${m.event?`<div class="s11" style="margin-top:4px">${esc(EVL[m.event]||m.event)}</div>`:''}</td><td class="mono">${esc(m.recipient)}</td><td class="msgb">${esc(m.body)}${m.error?`<div style="color:#c23447;font-size:12px;margin-top:4px">${ic('alert')} ${h?esc(h)+' · ':''}<span class="mono">${esc(m.error)}</span></div>`:''}</td><td class="s11" style="white-space:nowrap">${ago(m.sent_at||m.created_at)}</td></tr>`}).join('')+`</tbody></table></div>`:'<div class="empty">এই ফিল্টারে কোনো মেসেজ নেই।</div>';
+}
+
+/* ---- saving ---- */
 async function saveKey(key,inp){
   const v=$(inp).value.trim();if(!v)return true;
   const r=await sb.rpc('set_integration_secret',{p_key:key,p_value:v});
@@ -136,32 +482,55 @@ async function saveSettings(patch){
 
 Admin.boot({key:'integrations',title:'Integrations',perm:'admin',ready:async()=>{
   A.onRefresh=load;
+  document.addEventListener('click',async e=>{
+    const t=e.target;
+    const go_=t.closest('[data-go]');if(go_){go(go_.dataset.go);return}
+    const tb=t.closest('[data-tab]');if(tb){go(tb.dataset.tab);return}
+    const eye=t.closest('[data-eye]');if(eye){const i=$(eye.dataset.eye);i.type=i.type==='password'?'text':'password';return}
+    const cp=t.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);A.toast('কপি হয়েছে')}catch(x){}return}
+    const f=t.closest('[data-f]');if(f){LF=f.dataset.f;drawLog();return}
+    const ins=t.closest('[data-ins]');if(ins){const ta=document.querySelector(`[data-tpl="${ins.dataset.ins}"]`),p=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,p)+ins.dataset.tok+ta.value.slice(ta.selectionEnd??p);ta.focus();ta.selectionStart=ta.selectionEnd=p+ins.dataset.tok.length;upd(ins.dataset.ins);return}
+  });
+  document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.tpl;if(id)upd(id)});
+  document.addEventListener('change',async e=>{
+    const t=e.target;
+    if(t.name==='pv'){PROV=t.value;document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.contains(t)));return}
+    if(t.dataset&&t.dataset.ev){upd(t.dataset.ev);return}
+    if(t.id==='m-en'){if(await saveSettings({enabled:t.checked})){A.toast(t.checked?'অটো SMS চালু হয়েছে':'অটো SMS বন্ধ হয়েছে');S.enabled=t.checked;drawHero();drawStats();drawOverview();drawSms()}else t.checked=!t.checked}
+    if(t.id==='c-en'){if(await saveSettings({courier_enabled:t.checked})){A.toast(t.checked?'কুরিয়ার চালু হয়েছে':'কুরিয়ার বন্ধ হয়েছে');S.courier_enabled=t.checked;drawHero();drawStats();drawOverview()}else t.checked=!t.checked}
+    if(t.id==='c-auto'){if(await saveSettings({courier_auto_deliver:t.checked}))A.toast('সেভ হয়েছে');else t.checked=!t.checked}
+  });
   $('m-save').onclick=async()=>{
-    const b=$('m-save');b.disabled=true;
-    const ok=await saveKey('sms_api_key','m-key')&&await saveSettings({enabled:$('m-en').checked,provider:$('m-pv').value,sender_id:$('m-sid').value.trim()});
-    b.disabled=false;if(ok){A.toast('সেভ হয়েছে');load()}
+    const b=$('m-save'),qs=$('q-s').value,qe=$('q-e').value;
+    if((qs===''&&qe!=='')||(qs!==''&&qe==='')){A.toast('শান্ত সময়ের শুরু ও শেষ দুটোই বাছুন (বা দুটোই বন্ধ)');return}
+    const lim=parseInt($('d-lim').value,10);if(!(lim>=1)){A.toast('দৈনিক সীমা ১ বা তার বেশি দিন');return}
+    b.disabled=true;
+    const ok=await saveKey('sms_api_key','m-key')&&await saveSettings({provider:PROV,sender_id:$('m-sid').value.trim(),quiet_start:qs===''?null:+qs,quiet_end:qe===''?null:+qe,daily_limit:lim,sms_rate:Math.max(0,parseFloat($('r-rate').value)||0)});
+    b.disabled=false;if(ok){A.toast('সেভ হয়েছে ✓');load()}
   };
   $('t-go').onclick=async()=>{
     const to=$('t-to').value.trim(),b=$('t-go');if(!to){A.toast('টেস্ট নম্বর দিন');return}
-    b.disabled=true;$('t-res').textContent='পাঠানো হচ্ছে...';
+    b.disabled=true;$('t-res').innerHTML='<span class="sub">পাঠানো হচ্ছে...</span>';
     const {data,error}=await sb.functions.invoke('send-messages',{body:{action:'test',to:to,text:'AABHA টেস্ট SMS — সব ঠিক আছে।'}});
     b.disabled=false;
     let ok=data&&data.ok,m=(data&&data.error)||'';
-    if(error&&!ok){try{const j=await error.context.json();m=j.error||error.message}catch(e){m=error.message}}
-    $('t-res').innerHTML=ok?'<span style="color:#1f8a5b">✓ পাঠানো হয়েছে, ফোন চেক করুন</span>':'<span style="color:#c23447">✕ '+esc(m||'ব্যর্থ')+'</span>';
+    if(error&&!ok){try{const j=await error.context.json();m=j.error||error.message}catch(x){m=error.message}}
+    if(ok){try{localStorage.setItem('aabha_sms_tested','1')}catch(x){}
+      $('t-res').innerHTML=`<div class="hint g">${ic('check')}<span>পাঠানো হয়েছে! ফোনে SMS এসেছে কিনা দেখুন। বাংলা ঠিকঠাক দেখাচ্ছে কিনাও দেখে নিন।</span></div>`;drawHero();drawOverview();drawSms()}
+    else $('t-res').innerHTML=`<div class="hint a">${ic('alert')}<span><b>পাঠানো যায়নি।</b> ${esc(errHuman(m)||'')} <span class="mono">${esc(m||'ব্যর্থ')}</span></span></div>`;
   };
   $('e-save').onclick=async()=>{
     const p={tpl:{}};
     document.querySelectorAll('[data-ev]').forEach(x=>p['ev_'+x.dataset.ev]=x.checked);
     document.querySelectorAll('[data-tpl]').forEach(x=>p.tpl[x.dataset.tpl]=x.value.trim());
-    if(await saveSettings(p)){A.toast('টেমপ্লেট সেভ হয়েছে');load()}
+    if(await saveSettings(p)){A.toast('টেমপ্লেট সেভ হয়েছে ✓');load()}
   };
   $('c-save').onclick=async()=>{
     const b=$('c-save');b.disabled=true;
-    const ok=await saveKey('steadfast_api_key','c-ak')&&await saveKey('steadfast_secret_key','c-sk')&&await saveSettings({courier_enabled:$('c-en').checked,courier_auto_deliver:$('c-auto').checked});
-    b.disabled=false;if(ok){A.toast('সেভ হয়েছে');load()}
+    const ok=await saveKey('steadfast_api_key','c-ak')&&await saveKey('steadfast_secret_key','c-sk');
+    b.disabled=false;if(ok){A.toast('Key সেভ হয়েছে ✓');load()}
   };
-  $('lg-retry').onclick=async()=>{const r=await sb.rpc('msg_retry_failed');if(r.error){A.toast('হয়নি');return}A.toast(r.data+' টি আবার কিউতে গেছে');loadLog()};
+  $('lg-retry').onclick=async()=>{const r=await sb.rpc('msg_retry_failed');if(r.error){A.toast('হয়নি');return}A.toast(r.data+' টি আবার কিউতে গেছে');load()};
   await load();
 }});
 </script>

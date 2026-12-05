@@ -4,6 +4,8 @@
 - Tapping the photo opens a fullscreen viewer: pinch / wheel / double-tap zoom, drag to pan, swipe or arrows between photos, swipe down or Esc to close.
 - DB (additive): `products.images jsonb`, `products.colors jsonb` (`[{"n":"Rose","h":"#d98aa0","img":"https://..."}]`).
 - Limitation: cart/stock/orders are still per size, not per colour. No product has extra photos or colours yet.
+## 2026-12-06 — Integrations dashboard
+- Integrations page redesigned: setup progress ring, stat cards, tabs (Overview/SMS/Courier/Templates/Logs/Help), SMS setup wizard, quiet hours, daily SMS limit, SMS cost estimate, parcel pipeline, template editor with live phone preview, Bangla error explanations, FAQ.
 
 ## 2026-12-05
 - Auto SMS: order placed / confirmed / shipped / delivered / cancelled (+ optional abandoned-cart reminder) are queued by DB triggers
