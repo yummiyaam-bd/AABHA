@@ -48,7 +48,7 @@ a.txtbtn{text-decoration:none;display:inline-block}
 .spark i:last-child{box-shadow:0 0 12px var(--s2,#e24d8f)}
 .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f9e6d;margin-left:10px;vertical-align:middle;animation:lv 1.8s infinite}
 @keyframes lv{0%{box-shadow:0 0 0 0 rgba(47,158,109,.55)}70%{box-shadow:0 0 0 9px rgba(47,158,109,0)}100%{box-shadow:0 0 0 0 rgba(47,158,109,0)}}
-</style>
+.pst{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;background:#eee;color:#555}.pst.pw{background:#fff4d6;color:#8a5a00}.pst.pp2{background:#dff5e3;color:#176b2c}.pst.pr{background:#fde2e4;color:#a4262c}.pb{display:flex;gap:6px;margin-top:6px}.pbtn{border:0;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer}.pbtn.ok{background:#176b2c;color:#fff}.pbtn.no{background:#fde2e4;color:#a4262c}</style>
 </head>
 <body>
 <div id="page">
@@ -164,7 +164,7 @@ async function loadOrders(){
         <td><strong>#${esc(o.order_no)}</strong><div class="sub">${esc(A.fmtDate(o.created_at))}</div></td>
         <td><strong>${esc(o.customer_name)||'Anonymous'}</strong><div class="sub">${esc(o.phone)}</div><div class="sub">${esc(o.address)}</div></td>
         <td><strong>৳${esc(o.total)}</strong>${o.discount_label?`<div class="sub">${esc(o.discount_label)}</div>`:''}</td>
-        <td><span class="tag">${esc(String(o.payment||'Cash').toUpperCase())}</span></td>
+        <td>${payCell(o)}</td>
         <td>${flags||'<span class="sub">—</span>'}</td>
         <td>${etaCell(o)}</td>
         <td><span class="pill s-${esc(o.status)}">${esc(STATUS_LABEL[o.status]||o.status)}</span>
@@ -175,6 +175,29 @@ async function loadOrders(){
   drawCharts(list,counts);
 }
 
+
+function payCell(o){
+  const ps=o.payment_status||'cod';
+  const lab={cod:'COD',awaiting_verification:'যাচাই বাকি',paid:'Paid',rejected:'Rejected'}[ps]||ps;
+  const cls={cod:'',awaiting_verification:'pw',paid:'pp2',rejected:'pr'}[ps]||'';
+  let h=`<span class="tag">${esc(String(o.payment||'Cash').toUpperCase())}</span> <span class="pst ${cls}">${esc(lab)}</span>`;
+  if(o.payment_trx_id) h+=`<div class="sub">TrxID: <b>${esc(o.payment_trx_id)}</b></div><div class="sub">From: ${esc(o.payment_sender)}</div>`;
+  if(ps==='awaiting_verification') h+=`<div class="pb"><button class="pbtn ok" onclick="setPay('${esc(o.id)}','paid')">✓ Paid</button><button class="pbtn no" onclick="setPay('${esc(o.id)}','rejected')">✕ Reject</button></div>`;
+  return h;
+}
+async function setPay(id,st){
+  if(!confirm(st==='paid'?'পেমেন্ট এসেছে — কনফার্ম করবেন?':'পেমেন্ট রিজেক্ট করবেন?'))return;
+  const {error}=await sb.from('orders').update({payment_status:st,payment_verified_at:new Date().toISOString()}).eq('id',id);
+  if(error){A.toast('ব্যর্থ: '+error.message);return}
+  A.toast('পেমেন্ট আপডেট হয়েছে');loadDashboardData();
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();setTimeout(()=>{o.stop();c.close()},220)}catch(e){}}
+function liveOrders(){
+  try{sb.channel('orders-live')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'orders'},p=>{A.toast('🛎 নতুন অর্ডার #'+p.new.order_no+' ('+p.new.payment+')');beep();loadDashboardData()})
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},()=>loadDashboardData())
+    .subscribe()}catch(e){}
+}
 async function changeStatus(orderId,el){
   const newStatus=el.value, old=el.dataset.old;
   if(newStatus==='cancelled' && !confirm('অর্ডার বাতিল করলে আর ফেরানো যাবে না এবং স্টক ফিরে যাবে। নিশ্চিত?')){
@@ -319,6 +342,7 @@ Admin.boot({key:'index',title:'Dashboard',ready:async()=>{
     setText('rg-s',RANGE==='12'?'গত ১২ মাসের অর্ডার (৳)':RANGE==='30'?'গত ৩০ দিনের অর্ডার (৳)':'গত ৭ দিনের অর্ডার (৳)');
     drawCharts(ALL,COUNTS)};
   await loadDashboardData();
+  liveOrders();
   setInterval(loadDashboardData,30000);
 }});
 </script>
