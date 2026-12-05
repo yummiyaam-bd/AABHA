@@ -48,7 +48,11 @@ a.txtbtn{text-decoration:none;display:inline-block}
 .spark i:last-child{box-shadow:0 0 12px var(--s2,#e24d8f)}
 .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f9e6d;margin-left:10px;vertical-align:middle;animation:lv 1.8s infinite}
 @keyframes lv{0%{box-shadow:0 0 0 0 rgba(47,158,109,.55)}70%{box-shadow:0 0 0 9px rgba(47,158,109,0)}100%{box-shadow:0 0 0 0 rgba(47,158,109,0)}}
-.pst{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;background:#eee;color:#555}.pst.pw{background:#fff4d6;color:#8a5a00}.pst.pp2{background:#dff5e3;color:#176b2c}.pst.pr{background:#fde2e4;color:#a4262c}.pb{display:flex;gap:6px;margin-top:6px}.pbtn{border:0;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer}.pbtn.ok{background:#176b2c;color:#fff}.pbtn.no{background:#fde2e4;color:#a4262c}</style>
+.pst{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:700;background:#eee;color:#555}.pst.pw{background:#fff4d6;color:#8a5a00}.pst.pp2{background:#dff5e3;color:#176b2c}.pst.pr{background:#fde2e4;color:#a4262c}.pb{display:flex;gap:6px;margin-top:6px}.pbtn{border:0;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer}.pbtn.ok{background:#176b2c;color:#fff}.pbtn.no{background:#fde2e4;color:#a4262c}.cbk{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 11.5px var(--sans);cursor:pointer}
+.cbk:hover{border-color:var(--ac2);color:var(--ac2)}.cbk:disabled{opacity:.5;cursor:default}
+.cchip{display:block;margin-top:6px;font-size:11.5px;line-height:1.35}.cchip b{color:var(--ac2)}.cchip i{font-style:normal;font-weight:700;padding:1px 8px;border-radius:10px;background:#eceff1}
+.cchip i.ok{background:#e3f4eb;color:#1f8a5b}.cchip i.bad{background:#fde3e6;color:#c23447}
+</style>
 </head>
 <body>
 <div id="page">
@@ -99,7 +103,7 @@ const A=Admin, sb=A.sb, $=A.$, esc=A.esc, ic=A.ic, css=A.css;
 const STATUSES=['pending','confirmed','processing','shipped','delivered','cancelled'];
 const STATUS_LABEL={pending:'Pending',confirmed:'Confirmed',processing:'Processing',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 let salesChart, statusChart, ALL=[], COUNTS={}, RANGE='7';
-let MONTH_SALES=0;
+let MONTH_SALES=0, COURIER_ON=false;
 const setText=(id,v)=>{$(id).innerText=v};
 
 function etaCell(o){
@@ -127,6 +131,7 @@ async function loadOrders(){
     return;
   }
   const list=orders||[];
+  try{const cs=await sb.from('msg_settings').select('courier_enabled').eq('id',1).maybeSingle();COURIER_ON=!!(cs.data&&cs.data.courier_enabled)}catch(e){}
   let totalSales=0, pending=0;
   const counts={}; STATUSES.forEach(s=>counts[s]=0);
   list.forEach(o=>{
@@ -168,7 +173,7 @@ async function loadOrders(){
         <td>${flags||'<span class="sub">—</span>'}</td>
         <td>${etaCell(o)}</td>
         <td><span class="pill s-${esc(o.status)}">${esc(STATUS_LABEL[o.status]||o.status)}</span>
-          <select class="ssel" ${dis} data-old="${esc(o.status)}" onchange="changeStatus('${esc(o.id)}',this)">${opts}</select></td>
+          <select class="ssel" ${dis} data-old="${esc(o.status)}" onchange="changeStatus('${esc(o.id)}',this)">${opts}</select>${courierCell(o)}</td>
       </tr>`;
     }).join('');
   }
@@ -197,6 +202,26 @@ function liveOrders(){
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'orders'},p=>{A.toast('🛎 নতুন অর্ডার #'+p.new.order_no+' ('+p.new.payment+')');beep();loadDashboardData()})
     .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},()=>loadDashboardData())
     .subscribe()}catch(e){}
+}
+function courierCell(o){
+  if(o.consignment_id){
+    const cs=o.courier_status||'';const good=cs==='delivered',bad=['cancelled','returned','failed'].includes(cs);
+    return `<span class="cchip">🚚 <b>${esc(o.courier||'Courier')}</b> · ${esc(o.tracking_no||'')}${cs?` <i class="${good?'ok':bad?'bad':''}">${esc(cs)}</i>`:''}</span>`;
+  }
+  if(COURIER_ON&&!['cancelled','delivered'].includes(o.status)&&o.payment_status!=='awaiting_verification'&&o.payment_status!=='rejected')
+    return `<button class="cbk" onclick="bookCourier('${esc(o.id)}',this)">🚚 কুরিয়ার বুক করুন</button>`;
+  return '';
+}
+async function bookCourier(id,btn){
+  if(!confirm('Steadfast-এ এই অর্ডারের পার্সেল বুক করবেন? (অর্ডার "Shipped" হয়ে যাবে এবং ক্রেতা SMS পাবেন)'))return;
+  btn.disabled=true;btn.textContent='বুক হচ্ছে...';
+  const {data,error}=await sb.functions.invoke('courier',{body:{action:'book',order_id:id}});
+  if(error||!data||!data.ok){
+    let m=(data&&data.error)||(error&&error.message)||'ব্যর্থ';
+    try{if(error&&error.context){const j=await error.context.json();m=j.error||m}}catch(e){}
+    alert('কুরিয়ার বুক হয়নি: '+m);btn.disabled=false;btn.textContent='🚚 কুরিয়ার বুক করুন';return;
+  }
+  A.toast('বুক হয়েছে ✓ ট্র্যাকিং: '+(data.tracking_code||data.consignment_id));loadDashboardData();
 }
 async function changeStatus(orderId,el){
   const newStatus=el.value, old=el.dataset.old;

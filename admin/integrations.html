@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0b11">
+<title>AABHA | Integrations</title>
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+<style>
+.ig{--bd:var(--line,rgba(22,40,40,.09))}
+.ig *{box-sizing:border-box}
+.ig button,.ig input,.ig select,.ig textarea{font-family:inherit}
+.gc{background:rgba(255,255,255,.78);border:1px solid var(--rim,#fff);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.gc h3{margin:0 0 4px;font-size:16px}
+.gc .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fg label.l{display:block;font-size:12px;color:var(--mut);font-weight:700;margin:0 0 5px}
+.in2{width:100%;background:#fff;border:1px solid rgba(22,40,40,.16);border-radius:12px;padding:10px 13px;font-size:14px;outline:none;color:inherit}
+.in2:focus{border-color:var(--ac2,#7b4df0)}
+textarea.in2{resize:vertical;min-height:62px}
+.sw{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#f6f8f7;border:1px solid var(--bd);margin-bottom:12px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--ac2,#7b4df0);flex:none}
+.sw b{display:block;font-size:14px}.sw small{color:var(--mut);font-size:12px}
+.btn2{border:1px solid var(--bd);background:#fff;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.btn2.pr{background:linear-gradient(135deg,var(--ac,#f08a24),var(--ac2,#7b4df0));color:#fff;border-color:transparent}
+.btn2:disabled{opacity:.5;cursor:default}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.tag2{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:12px;background:#eceff1;color:#56636b}
+.tag2.ok{background:#e3f4eb;color:#1f8a5b}.tag2.no{background:#fde3e6;color:#c23447}.tag2.wt{background:#fdf0d6;color:#a8700f}
+.tk{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f1eefd;color:#5b34c9;padding:1px 7px;border-radius:7px;display:inline-block;margin:2px 3px 2px 0}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed var(--bd)}
+.ev:first-child{border-top:0}.ev input[type=checkbox]{width:18px;height:18px;margin-top:8px;accent-color:var(--ac2,#7b4df0)}
+.ev b{font-size:13px;display:block;margin-bottom:4px}
+.lg{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-top:1px dashed var(--bd)}
+.lg .m{min-width:0;flex:1}.lg .m div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg small{color:var(--mut)}
+.guide{font-size:13px;line-height:1.7;color:var(--mut)}.guide b{color:var(--ink)}
+.empty{padding:18px;text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div id="page" class="ig">
+
+  <div class="gc">
+    <h3>📲 SMS গেটওয়ে</h3>
+    <p class="sub">অর্ডার কনফার্ম, শিপড, ডেলিভারড ইত্যাদির মেসেজ ক্রেতার ফোনে অটো যাবে। প্রতি মিনিটে কিউ চেক হয়।</p>
+    <label class="sw"><input type="checkbox" id="m-en"><span><b>অটো মেসেজ চালু</b><small>বন্ধ থাকলে কোনো মেসেজ কিউতে ঢুকবে না (পুরোনো অর্ডারের মেসেজ হঠাৎ চলে যাবে না)</small></span></label>
+    <div class="fg">
+      <div><label class="l">প্রোভাইডার</label><select class="in2" id="m-pv"><option value="bulksmsbd">BulkSMSBD (bulksmsbd.net)</option><option value="greenweb">Greenweb (greenweb.com.bd)</option></select></div>
+      <div><label class="l">Sender ID</label><input class="in2" id="m-sid" placeholder="যেমন: AABHA (প্রোভাইডার অনুমোদিত)"></div>
+      <div><label class="l">API Key <span id="k-sms"></span></label><input class="in2" id="m-key" type="password" autocomplete="new-password" placeholder="নতুন key বসালে সেভ হবে"></div>
+    </div>
+    <div class="row2">
+      <button class="btn2 pr" id="m-save">💾 সেভ</button>
+      <input class="in2" id="t-to" placeholder="টেস্ট নম্বর 01XXXXXXXXX" style="max-width:210px" inputmode="tel">
+      <button class="btn2" id="t-go">📨 টেস্ট SMS পাঠান</button>
+      <span id="t-res" class="sub" style="margin:0"></span>
+    </div>
+  </div>
+
+  <div class="gc">
+    <h3>✉️ কোন কোন ঘটনায় মেসেজ যাবে</h3>
+    <p class="sub">টেমপ্লেটে এই ট্যাগ ব্যবহার করা যায়:
+      <span class="tk">{name}</span><span class="tk">{order_no}</span><span class="tk">{total}</span><span class="tk">{eta}</span><span class="tk">{track}</span>
+      · বাংলা SMS-এর খরচ ইংরেজির চেয়ে বেশি (৭০ অক্ষরে ১ SMS)।</p>
+    <div id="evs"></div>
+    <div class="row2"><button class="btn2 pr" id="e-save">💾 টেমপ্লেট সেভ</button></div>
+  </div>
+
+  <div class="gc">
+    <h3>🚚 Steadfast কুরিয়ার</h3>
+    <p class="sub">অর্ডার লিস্টে "কুরিয়ার বুক করুন" বাটন আসবে। বুক হলে ট্র্যাকিং কোড সেভ হয়, অর্ডার Shipped হয় ও ক্রেতা SMS পায়। প্রতি ৩০ মিনিটে ডেলিভারি স্ট্যাটাস মিলিয়ে দেখা হয়।</p>
+    <label class="sw"><input type="checkbox" id="c-en"><span><b>কুরিয়ার ইন্টিগ্রেশন চালু</b><small>COD অর্ডারে মোট টাকা COD হিসেবে যায়; bKash/Nagad Paid হলে COD = ০</small></span></label>
+    <label class="sw"><input type="checkbox" id="c-auto"><span><b>Steadfast "delivered" বললে অর্ডার অটো Delivered</b><small>এতে ক্রেতা লয়্যালটি পয়েন্ট পায়। বন্ধ রাখলে শুধু আপনাকে নোটিফিকেশন যাবে।</small></span></label>
+    <div class="fg">
+      <div><label class="l">Api-Key <span id="k-sa"></span></label><input class="in2" id="c-ak" type="password" autocomplete="new-password" placeholder="Steadfast Api Key"></div>
+      <div><label class="l">Secret-Key <span id="k-ss"></span></label><input class="in2" id="c-sk" type="password" autocomplete="new-password" placeholder="Steadfast Secret Key"></div>
+    </div>
+    <div class="row2"><button class="btn2 pr" id="c-save">💾 সেভ</button></div>
+  </div>
+
+  <div class="gc">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h3 style="margin:0">📜 মেসেজ লগ</h3>
+      <div class="row2" style="margin:0"><span id="lg-sum" class="sub" style="margin:0"></span><button class="btn2" id="lg-retry">🔁 ফেইল্ডগুলো আবার চেষ্টা</button></div>
+    </div>
+    <div id="lg" style="margin-top:8px"></div>
+  </div>
+
+  <div class="gc">
+    <h3>কীভাবে চালু করবেন</h3>
+    <div class="guide">
+      <b>SMS:</b> প্রোভাইডারের সাইটে অ্যাকাউন্ট খুলে API Key ও Sender ID নিন → এখানে বসিয়ে সেভ করুন → টেস্ট SMS পাঠান → ঠিক এলে "অটো মেসেজ চালু" টিক দিন।<br>
+      <b>কুরিয়ার:</b> Steadfast পোর্টালের API সেটিং থেকে Api-Key ও Secret-Key নিন → বসিয়ে "চালু" টিক দিন।<br>
+      কী (key) গুলো শুধু সার্ভারে থাকে, এই পেজে আর দেখা যায় না।
+    </div>
+  </div>
+</div>
+
+<script>
+const A=Admin, sb=A.sb, $=A.$, esc=A.esc;
+const EV=[['placed','অর্ডার পাওয়া গেলে'],['confirmed','কনফার্ম হলে'],['shipped','শিপড হলে'],['delivered','ডেলিভারড হলে'],['cancelled','বাতিল হলে'],['abandoned','কার্টে পণ্য ফেলে গেলে (১ দিন পর, ৩ দিনে একবার)']];
+let S=null;
+
+async function load(){
+  const [st,ks]=await Promise.all([sb.from('msg_settings').select('*').eq('id',1).maybeSingle(),sb.rpc('integration_status')]);
+  if(st.error||!st.data){A.toast('সেটিং লোড হয়নি');return}
+  S=st.data;
+  $('m-en').checked=S.enabled;$('m-pv').value=S.provider;$('m-sid').value=S.sender_id||'';
+  $('c-en').checked=S.courier_enabled;$('c-auto').checked=S.courier_auto_deliver;
+  const k=ks.data||{};const tg=v=>v?'<span class="tag2 ok">সেট আছে</span>':'<span class="tag2 no">সেট নেই</span>';
+  $('k-sms').innerHTML=tg(k.sms_api_key);$('k-sa').innerHTML=tg(k.steadfast_api_key);$('k-ss').innerHTML=tg(k.steadfast_secret_key);
+  $('evs').innerHTML=EV.map(([id,l])=>`<div class="ev"><input type="checkbox" data-ev="${id}" ${S['ev_'+id]?'checked':''}><div><b>${l}</b><textarea class="in2" data-tpl="${id}" rows="2">${esc((S.tpl||{})[id]||'')}</textarea></div></div>`).join('');
+  loadLog();
+}
+async function loadLog(){
+  const r=await sb.from('message_queue').select('id,recipient,body,status,error,event,created_at').order('id',{ascending:false}).limit(25);
+  const L=r.data||[];
+  const c={};L.forEach(x=>c[x.status]=(c[x.status]||0)+1);
+  $('lg-sum').textContent=['sent','pending','failed'].map(k=>(c[k]||0)+' '+k).join(' · ');
+  const cls={sent:'ok',failed:'no',pending:'wt',sending:'wt'};
+  $('lg').innerHTML=L.length?L.map(m=>`<div class="lg"><div class="m"><div><b>${esc(m.recipient)}</b> · ${esc(m.body)}</div><small>${esc(A.fmtDate(m.created_at))}${m.event?' · '+esc(m.event):''}${m.error?' · <span style="color:#c23447">'+esc(m.error)+'</span>':''}</small></div><span class="tag2 ${cls[m.status]||''}">${esc(m.status)}</span></div>`).join(''):'<div class="empty">এখনো কোনো মেসেজ নেই।</div>';
+}
+async function saveKey(key,inp){
+  const v=$(inp).value.trim();if(!v)return true;
+  const r=await sb.rpc('set_integration_secret',{p_key:key,p_value:v});
+  if(r.error){A.toast('Key সেভ হয়নি: '+r.error.message);return false}
+  $(inp).value='';return true;
+}
+async function saveSettings(patch){
+  patch.updated_at=new Date().toISOString();
+  const r=await sb.from('msg_settings').update(patch).eq('id',1);
+  if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return false}return true;
+}
+
+Admin.boot({key:'integrations',title:'Integrations',perm:'admin',ready:async()=>{
+  A.onRefresh=load;
+  $('m-save').onclick=async()=>{
+    const b=$('m-save');b.disabled=true;
+    const ok=await saveKey('sms_api_key','m-key')&&await saveSettings({enabled:$('m-en').checked,provider:$('m-pv').value,sender_id:$('m-sid').value.trim()});
+    b.disabled=false;if(ok){A.toast('সেভ হয়েছে');load()}
+  };
+  $('t-go').onclick=async()=>{
+    const to=$('t-to').value.trim(),b=$('t-go');if(!to){A.toast('টেস্ট নম্বর দিন');return}
+    b.disabled=true;$('t-res').textContent='পাঠানো হচ্ছে...';
+    const {data,error}=await sb.functions.invoke('send-messages',{body:{action:'test',to:to,text:'AABHA টেস্ট SMS — সব ঠিক আছে।'}});
+    b.disabled=false;
+    let ok=data&&data.ok,m=(data&&data.error)||'';
+    if(error&&!ok){try{const j=await error.context.json();m=j.error||error.message}catch(e){m=error.message}}
+    $('t-res').innerHTML=ok?'<span style="color:#1f8a5b">✓ পাঠানো হয়েছে, ফোন চেক করুন</span>':'<span style="color:#c23447">✕ '+esc(m||'ব্যর্থ')+'</span>';
+  };
+  $('e-save').onclick=async()=>{
+    const p={tpl:{}};
+    document.querySelectorAll('[data-ev]').forEach(x=>p['ev_'+x.dataset.ev]=x.checked);
+    document.querySelectorAll('[data-tpl]').forEach(x=>p.tpl[x.dataset.tpl]=x.value.trim());
+    if(await saveSettings(p)){A.toast('টেমপ্লেট সেভ হয়েছে');load()}
+  };
+  $('c-save').onclick=async()=>{
+    const b=$('c-save');b.disabled=true;
+    const ok=await saveKey('steadfast_api_key','c-ak')&&await saveKey('steadfast_secret_key','c-sk')&&await saveSettings({courier_enabled:$('c-en').checked,courier_auto_deliver:$('c-auto').checked});
+    b.disabled=false;if(ok){A.toast('সেভ হয়েছে');load()}
+  };
+  $('lg-retry').onclick=async()=>{const r=await sb.rpc('msg_retry_failed');if(r.error){A.toast('হয়নি');return}A.toast(r.data+' টি আবার কিউতে গেছে');loadLog()};
+  await load();
+}});
+</script>
+</body>
+</html>

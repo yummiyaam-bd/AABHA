@@ -68,6 +68,7 @@ const NAV=[
  ['desc','Description','edit','desc.html','products'],
  ['studio','Photo Studio','camera','studio.html','products'],
  ['crm','CRM','users','crm.html','orders'],
+ ['integrations','Integrations','chat','integrations.html','admin'],
  ['settings','Settings','gear','settings.html',null]];
 
 A.boot=async function(o){

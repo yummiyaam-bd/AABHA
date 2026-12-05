@@ -167,3 +167,6 @@ html.embed body{background:transparent}
 .nav .nx svg{width:12px;height:12px;fill:#fff}
 .nav a.active .nx{background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));box-shadow:none}
 .nav a.active .nx svg{fill:var(--ink)}
+
+/* sidebar: মেনু বেশি হলে স্ক্রল করবে, Sign Out কাটা পড়বে না */
+.nav{overflow-y:auto;min-height:0;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
