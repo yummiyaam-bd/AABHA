@@ -1,4 +1,10 @@
 # Changelog
+## Product detail page + fullscreen zoom
+- Tapping a product card opens a full detail sheet: gallery with thumbnails/arrows/swipe, colour swatches, size picker with stock state, quantity, price details (price, discount, you save, total), add to cart / buy now, related products. Back button, Esc and `#p-<id>` deep links supported.
+- Tapping the photo opens a fullscreen viewer: pinch / wheel / double-tap zoom, drag to pan, swipe or arrows between photos, swipe down or Esc to close.
+- DB (additive): `products.images jsonb`, `products.colors jsonb` (`[{"n":"Rose","h":"#d98aa0","img":"https://..."}]`).
+- Limitation: cart/stock/orders are still per size, not per colour. No product has extra photos or colours yet.
+
 ## 2026-12-05
 - Auto SMS: order placed / confirmed / shipped / delivered / cancelled (+ optional abandoned-cart reminder) are queued by DB triggers
   and sent by the `send-messages` edge function (cron every minute, only when something is pending). Providers: BulkSMSBD, Greenweb.
