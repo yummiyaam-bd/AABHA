@@ -103,7 +103,7 @@ const A=Admin, sb=A.sb, $=A.$, esc=A.esc, ic=A.ic, css=A.css;
 const STATUSES=['pending','confirmed','processing','shipped','delivered','cancelled'];
 const STATUS_LABEL={pending:'Pending',confirmed:'Confirmed',processing:'Processing',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled'};
 let salesChart, statusChart, ALL=[], COUNTS={}, RANGE='7';
-let MONTH_SALES=0, COURIER_ON=false;
+let MONTH_SALES=0, COURIER_ON=false, RISK={};
 const setText=(id,v)=>{$(id).innerText=v};
 
 function etaCell(o){
@@ -123,6 +123,9 @@ async function loadDashboardData(){
   loadProfit();
 }
 
+function riskChip(ph){const r=RISK[ph];if(!r)return '';
+  const m={high:['#c23447','#fde8eb','⚠ ঝুঁকিপূর্ণ — '+r.bad+'টা ক্যান্সেল/ফেরত, ফোন করে কনফার্ম করুন'],watch:['#b45309','#fef3c7','👀 আগে ১টা ক্যান্সেল'],trusted:['#0f7a55','#e3f6ee','⭐ বিশ্বস্ত ('+r.delivered+'টা ডেলিভারি)'],new:['#5b45c9','#efeafd','🆕 নতুন কাস্টমার']}[r.level];
+  return m?`<div style="margin-top:4px"><span style="display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:${m[0]};background:${m[1]}">${m[2]}</span></div>`:''}
 async function loadOrders(){
   const tbody=$('order-table-body');
   const {data:orders,error}=await sb.from('orders').select('*').order('created_at',{ascending:false});
@@ -132,6 +135,8 @@ async function loadOrders(){
   }
   const list=orders||[];
   try{const cs=await sb.from('msg_settings').select('courier_enabled').eq('id',1).maybeSingle();COURIER_ON=!!(cs.data&&cs.data.courier_enabled)}catch(e){}
+  try{const ph=[...new Set(list.slice(0,50).filter(o=>o.phone&&!['delivered','cancelled'].includes(o.status)).map(o=>o.phone))];
+    if(ph.length){const rr=await sb.rpc('phone_risks',{p_phones:ph});RISK=(rr&&rr.data)||{}}}catch(e){RISK={}}
   let totalSales=0, pending=0;
   const counts={}; STATUSES.forEach(s=>counts[s]=0);
   list.forEach(o=>{
@@ -167,7 +172,7 @@ async function loadOrders(){
       const flags=(o.flags||[]).map(f=>`<span class="flag">${esc(f)}</span>`).join('');
       return `<tr>
         <td><strong>#${esc(o.order_no)}</strong><div class="sub">${esc(A.fmtDate(o.created_at))}</div></td>
-        <td><strong>${esc(o.customer_name)||'Anonymous'}</strong><div class="sub">${esc(o.phone)}</div><div class="sub">${esc(o.address)}</div></td>
+        <td><strong>${esc(o.customer_name)||'Anonymous'}</strong><div class="sub">${esc(o.phone)}</div>${riskChip(o.phone)}<div class="sub">${esc(o.address)}</div></td>
         <td><strong>৳${esc(o.total)}</strong>${o.discount_label?`<div class="sub">${esc(o.discount_label)}</div>`:''}</td>
         <td>${payCell(o)}</td>
         <td>${flags||'<span class="sub">—</span>'}</td>
