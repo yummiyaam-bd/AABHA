@@ -154,6 +154,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}
 details[open] summary .ic{transform:rotate(180deg)}
 details p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mut)}
+#stats{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 </style>
 </head>
 <body>
@@ -183,6 +184,14 @@ details p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mut)}
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17v.01"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.2L11 20l3-4.2 4.5 3.3L21 4Z"/><path d="m9 13.2 7-5.7"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7H21"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4l2-2Z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/><path d="M9 10c.5 2 2 3.5 4 4l1.3-1.3 2 1c-.4 1.3-1.5 2-2.8 1.8C10.5 15 8.5 12.5 8 10.5c-.2-1.200.5-2.200 1.700-2.600l1 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.500a3.500 3.500 0 0 1 0 7M18 14a6 6 0 0 1 3.500 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
 </svg>
 
@@ -285,6 +294,99 @@ details p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mut)}
     </div>
   </div>
 
+  <!-- ===== TELEGRAM ===== -->
+  <div class="pane" id="p-tg">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-tg"/></svg> Telegram অ্যালার্ট (আপনার ফোনে সাথে সাথে খবর)</h3>
+      <p class="sub">নতুন অর্ডার এলে, স্টক কমে গেলে, SMS না গেলে বা সকালে আগের দিনের হিসাব — সব আপনার Telegram-এ চলে আসবে। একদম ফ্রি। অ্যাডমিন প্যানেল খুলে বসে থাকতে হবে না।</p>
+
+      <div class="stp" id="g1"><div class="n"><b>1</b></div><div class="bd2">
+        <h4>Telegram-এ একটা Bot বানান (২ মিনিট)</h4>
+        <div class="sub">১) Telegram খুলে <b>@BotFather</b> সার্চ করুন (নীল টিক সহ)। ২) <b>/newbot</b> লিখে পাঠান। ৩) একটা নাম দিন (যেমন AABHA Alerts), তারপর একটা ইউজারনেম দিন যেটা <b>bot</b> দিয়ে শেষ হয়। ৪) BotFather একটা লম্বা <b>Token</b> দেবে — সেটা কপি করুন।</div>
+        <div class="row" style="margin-top:8px"><a class="btn sm" href="https://t.me/BotFather" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> BotFather খুলুন</a></div>
+      </div></div>
+
+      <div class="stp" id="g2"><div class="n"><b>2</b></div><div class="bd2">
+        <h4>Token বসান ও আপনার Chat ID বের করুন</h4>
+        <div class="sub">Token বসিয়ে সেভ করুন। এরপর <b>আপনার বানানো Bot-কে Telegram-এ খুঁজে "Start" চাপুন ও /start লিখুন</b>, তারপর নিচের "আমার Chat ID খুঁজে দাও" বাটন চাপুন — নিজে নিজে বের হয়ে যাবে।</div>
+        <div class="fg" style="margin-top:10px">
+          <div><label class="lbl">Bot Token <span id="k-tg"></span></label><div class="eye"><input class="in2" id="tg-token" type="password" autocomplete="new-password" placeholder="123456:ABC-DEF..."><button type="button" data-eye="tg-token" aria-label="দেখান"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+          <div><label class="lbl">Chat ID (কোথায় খবর যাবে)</label><input class="in2" id="tg-chat" placeholder="যেমন: 123456789" inputmode="numeric"></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="tg-detect"><svg class="ic"><use href="#i-search"/></svg> আমার Chat ID খুঁজে দাও</button><button class="btn pr" id="tg-save"><svg class="ic"><use href="#i-check"/></svg> সেভ করুন</button></div>
+        <div id="tg-found" style="margin-top:9px"></div>
+        <div class="hint"><svg class="ic"><use href="#i-info"/></svg><span>নিজের ফোনে না চেয়ে গ্রুপে চাইলে: Bot-কে গ্রুপে অ্যাড করুন, গ্রুপে একটা মেসেজ দিন, তারপর বাটন চাপুন। গ্রুপে পুরো টিম খবর পাবে।</span></div>
+      </div></div>
+
+      <div class="stp" id="g3"><div class="n"><b>3</b></div><div class="bd2">
+        <h4>টেস্ট পাঠিয়ে দেখুন</h4><div class="sub">বাটন চাপলে আপনার Telegram-এ একটা মেসেজ আসবে।</div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="tg-test"><svg class="ic"><use href="#i-send"/></svg> টেস্ট অ্যালার্ট পাঠান</button></div>
+        <div id="tg-res" style="margin-top:9px"></div>
+      </div></div>
+
+      <div class="stp" id="g4"><div class="n"><b>4</b></div><div class="bd2" style="padding-bottom:0">
+        <h4>কোন কোন খবর চান?</h4><div class="sub">টগল করলেই সাথে সাথে সেভ হয়।</div>
+        <div class="sw" style="margin-top:10px"><span class="tg"><input type="checkbox" data-sv="tg_enabled" id="tg-en"><i></i></span><div class="tx"><b>Telegram অ্যালার্ট চালু (মাস্টার সুইচ)</b><span id="tg-en-h"></span></div></div>
+        <div class="sw"><span class="tg"><input type="checkbox" data-sv="tg_new_order"><i></i></span><div class="tx"><b>🛍 নতুন অর্ডার</b><span>নাম, ফোন, টাকা, ঠিকানা ও কাস্টমার ঝুঁকিপূর্ণ কিনা সহ</span></div></div>
+        <div class="sw"><span class="tg"><input type="checkbox" data-sv="tg_low_stock"><i></i></span><div class="tx"><b>📦 স্টক কমে গেলে</b><span>কোন পণ্যের কোন সাইজ কমে গেছে, কয়টা বাকি</span></div></div>
+        <div class="sw"><span class="tg"><input type="checkbox" data-sv="tg_failed"><i></i></span><div class="tx"><b>❌ SMS না গেলে</b><span>ব্যালেন্স শেষ বা Key ভুল হলে সাথে সাথে জানাবে</span></div></div>
+        <div class="sw"><span class="tg"><input type="checkbox" data-sv="tg_daily"><i></i></span><div class="tx"><b>📊 সকালের রিপোর্ট</b><span>প্রতিদিন সকাল ৮টায় গতকালের অর্ডার, বিক্রি, Pending ও কম স্টক</span></div></div>
+      </div></div>
+    </div>
+    <div class="gc"><h3><svg class="ic"><use href="#i-bell"/></svg> সাম্প্রতিক অ্যালার্ট</h3><div id="tg-log"></div></div>
+  </div>
+
+  <!-- ===== MARKETING ===== -->
+  <div class="pane" id="p-mk">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-target"/></svg> মার্কেটিং ও ওয়েবসাইট কানেকশন</h3>
+      <p class="sub">এখানে একবার বসালেই আপনার ওয়েবসাইটে নিজে নিজে বসে যাবে — কোনো কোড লাগবে না, ডেভেলপার লাগবে না।</p>
+      <div class="flow" style="margin-bottom:14px">
+        <div class="fl"><b><span class="no">1</span> Facebook Pixel</b>Facebook/Instagram বিজ্ঞাপন থেকে কে অর্ডার করল দেখা যায়। বিজ্ঞাপন আরও ভালো টার্গেট হয়।</div>
+        <div class="fl"><b><span class="no">2</span> Google Analytics</b>দিনে কত জন সাইটে এল, কোথা থেকে এল, কোন পণ্য বেশি দেখল।</div>
+        <div class="fl"><b><span class="no">3</span> WhatsApp ও ফোন</b>সাইটের সব WhatsApp ও Call বাটনে আপনার আসল নম্বর বসে যাবে।</div>
+      </div>
+      <div class="fg">
+        <div><label class="lbl">📣 Facebook Pixel ID <span id="mk-fb-s"></span></label><input class="in2" id="mk-fb" placeholder="যেমন: 1234567890123456" inputmode="numeric"><div class="s11">Facebook Events Manager → Data Sources → Pixel → ID কপি করুন (শুধু সংখ্যা)</div></div>
+        <div><label class="lbl">📈 Google Analytics 4 ID <span id="mk-ga-s"></span></label><input class="in2" id="mk-ga" placeholder="যেমন: G-ABCD123456"><div class="s11">analytics.google.com → Admin → Data Streams → Measurement ID (G- দিয়ে শুরু)</div></div>
+        <div><label class="lbl">💬 WhatsApp নম্বর <span id="mk-wa-s"></span></label><input class="in2" id="mk-wa" placeholder="880171XXXXXXX" inputmode="numeric"><div class="s11">দেশের কোড সহ, + ছাড়া। যেমন 8801712345678</div></div>
+        <div><label class="lbl">📞 কল করার নম্বর <span id="mk-ph-s"></span></label><input class="in2" id="mk-ph" placeholder="+8801712345678" inputmode="tel"><div class="s11">"Call Now" বাটন ও যোগাযোগ অংশে এই নম্বর দেখাবে</div></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn pr" id="mk-save"><svg class="ic"><use href="#i-check"/></svg> সেভ করুন</button><a class="btn" href="../index.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg> সাইট খুলে দেখুন</a></div>
+      <div class="hint"><svg class="ic"><use href="#i-info"/></svg><span>সেভ করার পর সাইটে ১০ মিনিটের মধ্যে চালু হবে (নতুন ভিজিটর সাথে সাথে)। এই ইভেন্টগুলো নিজে নিজে পাঠানো হয়: পণ্য কার্টে যোগ, অর্ডার সম্পন্ন (Purchase)।</span></div>
+    </div>
+  </div>
+
+  <!-- ===== RISK ===== -->
+  <div class="pane" id="p-rk">
+    <div class="gc">
+      <h3><svg class="ic l"><use href="#i-shield"/></svg> ভুয়া / ঝুঁকিপূর্ণ অর্ডার ধরা</h3>
+      <p class="sub">COD-তে সবচেয়ে বড় লস — কেউ অর্ডার করে পার্সেল ফেরত দেয়। আমরা একই ফোন নম্বরের আগের অর্ডারের ইতিহাস দেখে নিজে নিজে সতর্ক করি।</p>
+      <div class="flow" style="margin-bottom:14px">
+        <div class="fl"><b><span class="no">⭐</span> বিশ্বস্ত</b>আগে ২টা বা বেশি ডেলিভারি নিয়েছে</div>
+        <div class="fl"><b><span class="no">🆕</span> নতুন</b>এই নম্বরে আগে কোনো অর্ডার নেই</div>
+        <div class="fl"><b><span class="no">👀</span> সাবধান</b>আগে ১টা অর্ডার ক্যান্সেল/ফেরত, ডেলিভারি নেই</div>
+        <div class="fl"><b><span class="no">⚠</span> ঝুঁকিপূর্ণ</b>নির্ধারিত সংখ্যার বেশি ক্যান্সেল/ফেরত — অর্ডারে লাল "risky" ট্যাগ বসে</div>
+      </div>
+      <div class="sw"><span class="tg"><input type="checkbox" data-sv="risk_enabled" id="rk-en"><i></i></span><div class="tx"><b>ঝুঁকি চেক চালু</b><span>অর্ডার লিস্টে প্রতিটা কাস্টমারের পাশে ব্যাজ দেখাবে, ঝুঁকিপূর্ণ হলে Telegram-এও জানাবে</span></div></div>
+      <div class="fg" style="margin-top:10px"><div><label class="lbl">কয়টা ক্যান্সেল/ফেরতের পর "ঝুঁকিপূর্ণ" ধরবে?</label><select class="in2" id="rk-at" data-svn="risk_flag_at"><option value="1">১টা</option><option value="2">২টা (প্রস্তাবিত)</option><option value="3">৩টা</option><option value="5">৫টা</option></select></div></div>
+    </div>
+    <div class="gc">
+      <h3><svg class="ic"><use href="#i-search"/></svg> নম্বর চেক করুন</h3>
+      <p class="sub">কাউকে ফোন করার আগে বা অর্ডার কনফার্ম করার আগে নম্বর দিয়ে ইতিহাস দেখুন।</p>
+      <div class="row"><input class="in2" id="rk-ph" placeholder="01XXXXXXXXX" style="max-width:220px" inputmode="tel"><button class="btn pr" id="rk-go"><svg class="ic"><use href="#i-search"/></svg> চেক করুন</button></div>
+      <div id="rk-res" style="margin-top:10px"></div>
+    </div>
+    <div class="gc"><h3><svg class="ic"><use href="#i-alert"/></svg> ঝুঁকিপূর্ণ ট্যাগ পাওয়া সাম্প্রতিক অর্ডার</h3><div id="rk-list"></div></div>
+  </div>
+
+  <!-- ===== HEALTH ===== -->
+  <div class="pane" id="p-hl">
+    <div class="stats" id="hl-st"></div>
+    <div class="gc"><h3><svg class="ic l"><use href="#i-pulse"/></svg> সিস্টেম হেলথ</h3><p class="sub">নিচের কাজগুলো পেছনে নিজে নিজে চলে। সবুজ মানে ঠিক আছে, লাল বা হলুদ হলে কিছু একটা আটকে আছে।</p><div id="hl-jobs"></div></div>
+    <div class="gc"><h3><svg class="ic"><use href="#i-key"/></svg> কানেকশন স্ট্যাটাস</h3><div id="hl-keys"></div></div>
+  </div>
+
   <!-- ===== LOGS ===== -->
   <div class="pane" id="p-lg">
     <div class="gc">
@@ -305,6 +407,9 @@ details p{margin:8px 0 0;font-size:13px;line-height:1.65;color:var(--mut)}
       <details><summary>কুরিয়ার বুক করলে ঠিক কী হয়? <svg class="ic"><use href="#i-down"/></svg></summary><p>Steadfast-এ ক্রেতার নাম, ফোন, ঠিকানা ও COD টাকা পাঠানো হয়। সফল হলে ট্র্যাকিং কোড অর্ডারে সেভ হয়, অর্ডার "Shipped" হয় এবং ক্রেতা SMS পায়। একই অর্ডার দুইবার বুক হয় না।</p></details>
       <details><summary>bKash/Nagad-এ টাকা যাচাই না করে বুক করা যায়? <svg class="ic"><use href="#i-down"/></svg></summary><p>না। যাচাই (Paid/Reject) না হওয়া পর্যন্ত বুক বাটন আসে না, যাতে ভুলে দুইবার টাকা নেওয়া না হয়।</p></details>
       <details><summary>নিরাপদ তো? আমার Key কেউ দেখতে পাবে? <svg class="ic"><use href="#i-down"/></svg></summary><p>Key শুধু আপনার ডাটাবেসের গোপন জায়গায় থাকে। ব্রাউজার থেকে সেটা আর পড়া যায় না, শুধু সেট আছে কিনা জানা যায়। কেবল Admin Key বদলাতে পারে।</p></details>
+      <details><summary>Telegram অ্যালার্ট কেন লাগবে? <svg class="ic"><use href="#i-down"/></svg></summary><p>অ্যাডমিন প্যানেল সারাক্ষণ খুলে রাখা যায় না। Telegram অ্যালার্ট চালু থাকলে নতুন অর্ডার, স্টক শেষ হওয়া বা SMS ব্যালেন্স শেষ — সবই ফোনে নোটিফিকেশন হিসেবে আসবে। ফ্রি এবং কয়েক সেকেন্ডের মধ্যে পৌঁছায়।</p></details>
+      <details><summary>ঝুঁকি চেক কি ১০০% নির্ভুল? <svg class="ic"><use href="#i-down"/></svg></summary><p>না, এটা শুধু আপনার নিজের দোকানের আগের ইতিহাস দেখে সতর্ক করে। কেউ অন্য নম্বর দিয়ে অর্ডার করলে ধরা পড়বে না। ঝুঁকিপূর্ণ দেখালে অর্ডার নিজে থেকে বাতিল হয় না — আপনি ফোন করে কনফার্ম করে সিদ্ধান্ত নেবেন।</p></details>
+      <details><summary>Facebook Pixel বসালে কী লাভ? <svg class="ic"><use href="#i-down"/></svg></summary><p>আপনি Facebook/Instagram-এ বিজ্ঞাপন দিলে কোন বিজ্ঞাপন থেকে কয়টা অর্ডার এল তা দেখা যায়, আর Facebook এমন মানুষকে আপনার বিজ্ঞাপন দেখায় যারা কিনতে পারে। এতে বিজ্ঞাপনের টাকা কম নষ্ট হয়।</p></details>
       <details><summary>সব বন্ধ করতে চাইলে? <svg class="ic"><use href="#i-down"/></svg></summary><p>SMS ট্যাবে "অটো SMS চালু" টগল বন্ধ করুন — সাথে সাথে নতুন মেসেজ কিউতে ঢোকা বন্ধ। কুরিয়ার ট্যাবে "কুরিয়ার ইন্টিগ্রেশন চালু" বন্ধ করলে বুক বাটন আর আসবে না।</p></details>
     </div>
   </div>
@@ -332,21 +437,24 @@ const segs=t=>{const u=/[^\x00-\x7f]/.test(t),l=[...t].length;const per=u?70:160
 const tzDay=d=>{const x=new Date(new Date(d).getTime()+6*36e5);return x.toISOString().slice(0,10)};
 const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'এইমাত্র':m<60?m+' মিনিট আগে':m<1440?Math.round(m/60)+' ঘণ্টা আগে':Math.round(m/1440)+' দিন আগে'};
 
-let S=null,K={},MQ=[],PC=[],TAB='ov',LF='all',PROV='bulksmsbd';
+let S=null,K={},MQ=[],TQ=[],PC=[],SI={},RK=[],HL=null,TAB='ov',LF='all',PROV='bulksmsbd';
 const tested=()=>{try{return localStorage.getItem('aabha_sms_tested')==='1'}catch(e){return false}};
 
 async function load(){
-  const [st,ks,mq,pc]=await Promise.all([
+  const [st,ks,mq,pc,si,rk,hl]=await Promise.all([
     sb.from('msg_settings').select('*').eq('id',1).maybeSingle(),
     sb.rpc('integration_status'),
-    sb.from('message_queue').select('id,recipient,body,status,error,event,created_at,sent_at').order('id',{ascending:false}).limit(500),
-    sb.from('orders').select('id,order_no,customer_name,tracking_no,consignment_id,courier_status,courier_synced_at,status,created_at,total').not('consignment_id','is',null).order('created_at',{ascending:false}).limit(100)
+    sb.from('message_queue').select('id,channel,recipient,body,status,error,event,created_at,sent_at').order('id',{ascending:false}).limit(500),
+    sb.from('orders').select('id,order_no,customer_name,tracking_no,consignment_id,courier_status,courier_synced_at,status,created_at,total').not('consignment_id','is',null).order('created_at',{ascending:false}).limit(100),
+    sb.from('site_integrations').select('*').eq('id',1).maybeSingle(),
+    sb.from('orders').select('id,order_no,customer_name,phone,total,status,created_at').contains('flags',['risky']).order('created_at',{ascending:false}).limit(20),
+    sb.rpc('integration_health')
   ]);
   if(st.error||!st.data){A.toast('সেটিং লোড হয়নি');return}
-  S=st.data;K=ks.data||{};MQ=mq.data||[];PC=pc.data||[];PROV=S.provider;
+  S=st.data;K=ks.data||{};const allq=mq.data||[];MQ=allq.filter(m=>m.channel!=='telegram');TQ=allq.filter(m=>m.channel==='telegram');PC=pc.data||[];PROV=S.provider;SI=(si&&si.data)||{};RK=(rk&&rk.data)||[];HL=(hl&&hl.data)||null;
   drawAll();
 }
-function drawAll(){drawHero();drawStats();drawTabs();drawOverview();drawSms();drawCourier();drawTpl();drawLog();}
+function drawAll(){drawHero();drawStats();drawTabs();drawOverview();drawSms();drawCourier();drawTpl();drawLog();drawTg();drawMk();drawRk();drawHl();}
 
 /* ---- progress ---- */
 function steps(){
@@ -357,14 +465,18 @@ function steps(){
    {k:'test',ok:tested()||sentAny,t:'টেস্ট SMS পাঠিয়ে দেখুন',s:'SMS ট্যাব → ধাপ ৩',tab:'sms',ic:'send'},
    {k:'on',ok:S.enabled,t:'অটো SMS চালু করুন',s:'SMS ট্যাব → ধাপ ৪',tab:'sms',ic:'bolt'},
    {k:'ckey',ok:!!(K.steadfast_api_key&&K.steadfast_secret_key),t:'Steadfast Api-Key ও Secret-Key বসান',s:'কুরিয়ার ট্যাব',tab:'cr',ic:'key'},
-   {k:'con',ok:S.courier_enabled,t:'কুরিয়ার ইন্টিগ্রেশন চালু করুন',s:'কুরিয়ার ট্যাব',tab:'cr',ic:'truck'}];
+   {k:'con',ok:S.courier_enabled,t:'কুরিয়ার ইন্টিগ্রেশন চালু করুন',s:'কুরিয়ার ট্যাব',tab:'cr',ic:'truck'},
+   {k:'tgk',ok:!!(K.tg_bot_token&&S.tg_chat_id),t:'Telegram Bot ও Chat ID বসান',s:'Telegram ট্যাব → ধাপ ১-২ (ফোনে অর্ডার অ্যালার্ট পাবেন)',tab:'tg',ic:'tg'},
+   {k:'tgo',ok:!!S.tg_enabled,t:'Telegram অ্যালার্ট চালু করুন',s:'Telegram ট্যাব → ধাপ ৪',tab:'tg',ic:'bell'},
+   {k:'wa',ok:!!SI.wa_number,t:'WhatsApp ও ফোন নম্বর বসান',s:'মার্কেটিং ট্যাব (সাইটের বাটনে আসল নম্বর বসবে)',tab:'mk',ic:'chat'},
+   {k:'px',ok:!!(SI.fb_pixel_id||SI.ga4_id),t:'Facebook Pixel বা Google Analytics বসান',s:'মার্কেটিং ট্যাব (বিজ্ঞাপন ও ভিজিটর ট্র্যাকিং)',tab:'mk',ic:'target'}];
 }
 function drawHero(){
   const st=steps(),done=st.filter(x=>x.ok).length,p=Math.round(done*100/st.length),next=st.find(x=>!x.ok);
   $('hero').innerHTML=`<div class="ring" style="--p:${p}"><b>${p}%</b></div><div>
    <h2>${p===100?'সব চালু আছে 🎉':'ইন্টিগ্রেশন কন্ট্রোল সেন্টার'}</h2>
-   <div class="sub">${p===100?'আপনার SMS ও কুরিয়ার দুটোই সচল। মেসেজ ও পার্সেল নিজে নিজে চলছে।':`${st.length} ধাপের ${done}টা সম্পন্ন। এরপর করুন: <b>${esc(next.t)}</b>`}</div>
-   <div class="row" style="margin-top:10px">${next?`<button class="btn pr sm" data-go="${next.tab}">${ic('bolt')} এখনই করুন</button>`:''}<span class="pill ${S.enabled?'g':'a'}">${ic(S.enabled?'check':'clock')} SMS ${S.enabled?'চালু':'বন্ধ'}</span><span class="pill ${S.courier_enabled?'g':'a'}">${ic(S.courier_enabled?'check':'clock')} কুরিয়ার ${S.courier_enabled?'চালু':'বন্ধ'}</span></div></div>`;
+   <div class="sub">${p===100?'SMS, কুরিয়ার, Telegram ও মার্কেটিং সব সচল। বাকি কাজ নিজে নিজে চলছে।':`${st.length} ধাপের ${done}টা সম্পন্ন। এরপর করুন: <b>${esc(next.t)}</b>`}</div>
+   <div class="row" style="margin-top:10px">${next?`<button class="btn pr sm" data-go="${next.tab}">${ic('bolt')} এখনই করুন</button>`:''}<span class="pill ${S.enabled?'g':'a'}">${ic(S.enabled?'check':'clock')} SMS ${S.enabled?'চালু':'বন্ধ'}</span><span class="pill ${S.courier_enabled?'g':'a'}">${ic(S.courier_enabled?'check':'clock')} কুরিয়ার ${S.courier_enabled?'চালু':'বন্ধ'}</span><span class="pill ${S.tg_enabled?'g':'a'}">${ic(S.tg_enabled?'check':'clock')} Telegram ${S.tg_enabled?'চালু':'বন্ধ'}</span></div></div>`;
 }
 function todayStats(){
   const td=tzDay(Date.now()),sent=MQ.filter(m=>m.status==='sent'&&m.sent_at&&tzDay(m.sent_at)===td).length;
@@ -379,12 +491,15 @@ function drawStats(){
    `<div class="st ${smsState[0]}"><div class="t"><i>${ic('sms')}</i>SMS সেবা</div><b>${smsState[1]}</b><span class="s11">${esc(PV[S.provider]?PV[S.provider].n:S.provider)}</span></div>`+
    `<div class="st p"><div class="t"><i>${ic('send')}</i>আজ পাঠানো</div><b>${t.sent} <small style="font-size:.9rem;color:var(--mut)">/ ${num(lim)}</small></b><span class="s11">${t.pend?t.pend+' টা অপেক্ষায়':'কিউ খালি'}</span></div>`+
    `<div class="st ${t.fail?'r':'g'}"><div class="t"><i>${ic(t.fail?'alert':'shield')}</i>ব্যর্থ (৭ দিন)</div><b>${t.fail}</b><span class="s11">${t.fail?'লগ ট্যাবে কারণ দেখুন':'সব ঠিক আছে'}</span></div>`+
-   `<div class="st ${crState[0]}"><div class="t"><i>${ic('truck')}</i>কুরিয়ার</div><b>${crState[1]}</b><span class="s11">রাস্তায় ${transit} টা পার্সেল</span></div>`;
+   `<div class="st ${crState[0]}"><div class="t"><i>${ic('truck')}</i>কুরিয়ার</div><b>${crState[1]}</b><span class="s11">রাস্তায় ${transit} টা পার্সেল</span></div>`+
+   `<div class="st ${S.tg_enabled&&K.tg_bot_token?'g':'a'}"><div class="t"><i>${ic('tg')}</i>Telegram অ্যালার্ট</div><b>${S.tg_enabled&&K.tg_bot_token?'চালু আছে':K.tg_bot_token?'বন্ধ আছে':'সেট নেই'}</b><span class="s11">${TQ.filter(m=>m.status==='sent').length} টা অ্যালার্ট গেছে</span></div>`+
+   `<div class="st ${RK.length?'r':'g'}"><div class="t"><i>${ic(RK.length?'alert':'shield')}</i>ঝুঁকিপূর্ণ অর্ডার</div><b>${RK.length}</b><span class="s11">${S.risk_enabled===false?'চেক বন্ধ আছে':RK.length?'ফোন করে কনফার্ম করুন':'কোনো ঝুঁকি নেই'}</span></div>`;
 }
 function drawTabs(){
   const fail=MQ.filter(m=>m.status==='failed').length;
-  const T=[['ov','chart','ওভারভিউ'],['sms','sms','SMS'],['cr','truck','কুরিয়ার'],['tp','list','টেমপ্লেট'],['lg','clock','লগ'],['help','help','সাহায্য']];
-  $('tabs').innerHTML=T.map(([id,i,l])=>`<button class="tab ${TAB===id?'on':''}" data-tab="${id}">${ic(i)} ${l}${id==='lg'&&fail?` <span class="bd">${fail}</span>`:''}</button>`).join('');
+  const rk=RK.length,hb=HL&&HL.queue&&(HL.queue.oldest_pending_min>15||(HL.jobs||[]).some(j=>j.active&&j.last_status==='failed'));
+  const T=[['ov','chart','ওভারভিউ'],['sms','sms','SMS'],['cr','truck','কুরিয়ার'],['tg','tg','Telegram'],['mk','target','মার্কেটিং'],['rk','shield','ঝুঁকি'],['tp','list','টেমপ্লেট'],['lg','clock','লগ'],['hl','pulse','হেলথ'],['help','help','সাহায্য']];
+  $('tabs').innerHTML=T.map(([id,i,l])=>`<button class="tab ${TAB===id?'on':''}" data-tab="${id}">${ic(i)} ${l}${id==='lg'&&fail?` <span class="bd">${fail}</span>`:''}${id==='rk'&&rk?` <span class="bd">${rk}</span>`:''}${id==='hl'&&hb?' <span class="bd">!</span>':''}</button>`).join('');
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+TAB));
 }
 function go(t){TAB=t;drawTabs();scrollTo({top:0,behavior:'smooth'})}
@@ -467,6 +582,58 @@ function drawLog(){
   $('lg').innerHTML=L.length?`<div class="tw"><table><thead><tr><th>অবস্থা</th><th>নম্বর</th><th>মেসেজ</th><th>কখন</th></tr></thead><tbody>`+L.map(m=>{const h=errHuman(m.error);return `<tr><td><span class="pill ${cls[m.status]||''}">${esc(m.status)}</span>${m.event?`<div class="s11" style="margin-top:4px">${esc(EVL[m.event]||m.event)}</div>`:''}</td><td class="mono">${esc(m.recipient)}</td><td class="msgb">${esc(m.body)}${m.error?`<div style="color:#c23447;font-size:12px;margin-top:4px">${ic('alert')} ${h?esc(h)+' · ':''}<span class="mono">${esc(m.error)}</span></div>`:''}</td><td class="s11" style="white-space:nowrap">${ago(m.sent_at||m.created_at)}</td></tr>`}).join('')+`</tbody></table></div>`:'<div class="empty">এই ফিল্টারে কোনো মেসেজ নেই।</div>';
 }
 
+
+/* ---- telegram ---- */
+function drawTg(){
+  const tg=v=>v?'<span class="pill g">'+ic('check')+' সেট আছে</span>':'<span class="pill r">'+ic('x')+' সেট নেই</span>';
+  $('k-tg').innerHTML=tg(K.tg_bot_token);
+  if(document.activeElement!==$('tg-chat'))$('tg-chat').value=S.tg_chat_id||'';
+  document.querySelectorAll('[data-sv]').forEach(i=>{if(document.activeElement!==i)i.checked=S[i.dataset.sv]!==false&&!!S[i.dataset.sv]});
+  const ready=!!(K.tg_bot_token&&S.tg_chat_id);
+  $('tg-en').disabled=!ready;$('tg-en-h').textContent=ready?'বন্ধ করলে কোনো অ্যালার্ট যাবে না':'আগে ধাপ ২-এ Token ও Chat ID সেভ করুন';
+  const sd=(id,ok)=>$(id).classList.toggle('done',!!ok);sd('g1',K.tg_bot_token);sd('g2',ready);sd('g3',TQ.some(m=>m.status==='sent'));sd('g4',S.tg_enabled);
+  const cls={sent:'g',failed:'r',pending:'a',sending:'a'};
+  $('tg-log').innerHTML=TQ.length?TQ.slice(0,10).map(m=>`<div class="fe"><span class="ico pill ${cls[m.status]||''}" style="padding:0;width:30px;height:30px;justify-content:center;border-radius:10px">${ic(m.status==='sent'?'check':m.status==='failed'?'x':'clock')}</span><div class="m"><div>${esc((m.body||'').split('\n')[0])}</div><span class="s11">${ago(m.sent_at||m.created_at)}${m.error?' · <span style="color:#c23447">'+esc(m.error)+'</span>':''}</span></div></div>`).join(''):'<div class="empty">এখনো কোনো অ্যালার্ট যায়নি। চালু করার পর নতুন অর্ডার এলে এখানে দেখাবে।</div>';
+}
+async function tgSave(){
+  const chat=$('tg-chat').value.trim();
+  if(chat&&!/^-?\d{5,20}$/.test(chat)){A.toast('Chat ID শুধু সংখ্যা (গ্রুপ হলে - দিয়ে শুরু)');return false}
+  if(!(await saveKey('tg_bot_token','tg-token')))return false;
+  return await saveSettings({tg_chat_id:chat||null});
+}
+
+/* ---- marketing ---- */
+function drawMk(){
+  const f=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v||''};
+  f('mk-fb',SI.fb_pixel_id);f('mk-ga',SI.ga4_id);f('mk-wa',SI.wa_number);f('mk-ph',SI.phone_number);
+  const b=(id,v)=>$(id).innerHTML=v?'<span class="pill g">'+ic('check')+' চালু</span>':'<span class="pill a">'+ic('clock')+' বসানো হয়নি</span>';
+  b('mk-fb-s',SI.fb_pixel_id);b('mk-ga-s',SI.ga4_id);b('mk-wa-s',SI.wa_number);b('mk-ph-s',SI.phone_number);
+}
+
+/* ---- risk ---- */
+function drawRk(){
+  $('rk-en').checked=S.risk_enabled!==false;$('rk-at').value=String(S.risk_flag_at||2);
+  $('rk-list').innerHTML=RK.length?`<div class="tw"><table><thead><tr><th>অর্ডার</th><th>কাস্টমার</th><th>ফোন</th><th>টাকা</th><th>স্ট্যাটাস</th></tr></thead><tbody>`+RK.map(o=>`<tr><td><b>#${esc(o.order_no)}</b></td><td>${esc(o.customer_name||'')}</td><td class="mono">${esc(o.phone||'')}</td><td>৳${num(o.total)}</td><td>${esc(o.status)}</td></tr>`).join('')+`</tbody></table></div>`:'<div class="empty">'+ic('shield','l')+'<br>এখনো কোনো ঝুঁকিপূর্ণ অর্ডার আসেনি</div>';
+}
+const RKL={high:['r','⚠ ঝুঁকিপূর্ণ','ফোন করে কনফার্ম না করে কুরিয়ারে দেবেন না।'],watch:['a','👀 সাবধান','আগে একটা অর্ডার ক্যান্সেল হয়েছে, ডেলিভারি নেই।'],trusted:['g','⭐ বিশ্বস্ত','নিশ্চিন্তে পাঠাতে পারেন।'],new:['p','🆕 নতুন কাস্টমার','এই নম্বরে আগে অর্ডার নেই — ইতিহাস নেই।'],ok:['g','ঠিক আছে','আগের অর্ডারে বড় সমস্যা নেই।']};
+
+/* ---- health ---- */
+const JOBN={'aabha-send-messages':['SMS পাঠানো','প্রতি মিনিটে কিউ দেখে SMS পাঠায়'],'aabha-alerts':['Telegram অ্যালার্ট','প্রতি মিনিটে অ্যালার্ট পাঠায়'],'aabha-courier-sync':['কুরিয়ার স্ট্যাটাস মেলানো','প্রতি ৩০ মিনিটে Steadfast থেকে আপডেট আনে'],'aabha-abandoned-carts':['কার্ট রিমাইন্ডার','প্রতি ঘণ্টায় কার্ট ফেলে যাওয়া খোঁজে'],'aabha-daily-summary':['দৈনিক সামারি','সকাল ৮টায় নোটিফিকেশন'],'aabha-daily-brief':['দৈনিক ব্রিফ (AI)','সকাল ৮টায়'],'aabha-cleanup-notifications':['পুরনো নোটিফিকেশন মোছা','৯০ দিনের পুরনো'],'aabha-cleanup-message-queue':['পুরনো মেসেজ মোছা','৩০ দিনের পুরনো পাঠানো মেসেজ'],'aabha-cleanup-ai-chats':['পুরনো AI চ্যাট মোছা','৯০ দিনের পুরনো']};
+function drawHl(){
+  if(!HL){$('hl-st').innerHTML='';$('hl-jobs').innerHTML='<div class="empty">হেলথ তথ্য লোড হয়নি।</div>';$('hl-keys').innerHTML='';return}
+  const q=HL.queue||{},jobs=HL.jobs||[],badJobs=jobs.filter(j=>!j.active||j.last_status==='failed').length;
+  const stuck=q.oldest_pending_min>15;
+  $('hl-st').innerHTML=
+   `<div class="st ${stuck?'r':'g'}"><div class="t"><i>${ic(stuck?'alert':'check')}</i>কিউ</div><b>${num((q.pending_sms||0)+(q.pending_tg||0))}</b><span class="s11">${stuck?'মেসেজ '+q.oldest_pending_min+' মিনিট ধরে আটকে':'কিছু আটকে নেই'}</span></div>`+
+   `<div class="st g"><div class="t"><i>${ic('send')}</i>গত ২৪ ঘণ্টায় গেছে</div><b>${num(q.sent_24h||0)}</b><span class="s11">SMS + Telegram</span></div>`+
+   `<div class="st ${q.failed_7d?'r':'g'}"><div class="t"><i>${ic('alert')}</i>ব্যর্থ (৭ দিন)</div><b>${num(q.failed_7d||0)}</b></div>`+
+   `<div class="st ${badJobs?'r':'g'}"><div class="t"><i>${ic('pulse')}</i>স্বয়ংক্রিয় কাজ</div><b>${jobs.length-badJobs}/${jobs.length}</b><span class="s11">${badJobs?badJobs+'টায় সমস্যা':'সব ঠিক চলছে'}</span></div>`;
+  $('hl-jobs').innerHTML=`<div class="tw"><table><thead><tr><th>কাজ</th><th>কখন চলে</th><th>শেষ চলা</th><th>অবস্থা</th></tr></thead><tbody>`+jobs.map(j=>{const n=JOBN[j.name]||[j.name,''];const ok=j.active&&(!j.last_status||j.last_status==='succeeded');
+    return `<tr><td><b>${esc(n[0])}</b><div class="s11">${esc(n[1])}</div></td><td class="mono">${esc(j.schedule)}</td><td class="s11">${j.last_run?ago(j.last_run):'এখনো চলেনি'}</td><td><span class="pill ${!j.active?'':ok?'g':'r'}">${!j.active?'বন্ধ':ok?'ঠিক আছে':'সমস্যা'}</span>${!ok&&j.last_msg?`<div class="s11 mono" style="color:#c23447">${esc(j.last_msg)}</div>`:''}</td></tr>`}).join('')+`</tbody></table></div>`+(HL.http_errors_1h?`<div class="hint a" style="margin-top:10px">${ic('alert')}<span>গত ১ ঘণ্টায় ${HL.http_errors_1h}টা ব্যাকগ্রাউন্ড রিকোয়েস্ট ব্যর্থ হয়েছে।</span></div>`:'');
+  const row=(ok,t,s,tab)=>`<div class="ck ${ok?'done':''}"><span class="dot">${ic(ok?'check':'x')}</span><div class="tx"><b>${t}</b><span>${s}</span></div>${ok?'<span class="pill g">ঠিক আছে</span>':`<button class="btn sm" data-go="${tab}">ঠিক করুন →</button>`}</div>`;
+  $('hl-keys').innerHTML=row(!!K.sms_api_key,'SMS API Key','SMS পাঠাতে লাগে','sms')+row(!!(K.steadfast_api_key&&K.steadfast_secret_key),'Steadfast Key','কুরিয়ার বুক করতে লাগে','cr')+row(!!(K.tg_bot_token&&S.tg_chat_id),'Telegram Bot','ফোনে অ্যালার্ট পেতে লাগে','tg')+row(!!SI.wa_number,'WhatsApp নম্বর','সাইটের বাটনে আসল নম্বর বসাতে','mk')+row(!!(SI.fb_pixel_id||SI.ga4_id),'ট্র্যাকিং','বিজ্ঞাপন ও ভিজিটর মাপতে','mk');
+}
+
 /* ---- saving ---- */
 async function saveKey(key,inp){
   const v=$(inp).value.trim();if(!v)return true;
@@ -529,6 +696,46 @@ Admin.boot({key:'integrations',title:'Integrations',perm:'admin',ready:async()=>
     const b=$('c-save');b.disabled=true;
     const ok=await saveKey('steadfast_api_key','c-ak')&&await saveKey('steadfast_secret_key','c-sk');
     b.disabled=false;if(ok){A.toast('Key সেভ হয়েছে ✓');load()}
+  };
+
+  document.addEventListener('change',async e=>{
+    const t=e.target;
+    if(t.dataset&&t.dataset.sv){const k=t.dataset.sv;if(await saveSettings({[k]:t.checked})){S[k]=t.checked;A.toast('সেভ হয়েছে');drawHero();drawStats();drawOverview();drawTg();drawRk()}else t.checked=!t.checked}
+    if(t.dataset&&t.dataset.svn){const k=t.dataset.svn;if(await saveSettings({[k]:+t.value})){S[k]=+t.value;A.toast('সেভ হয়েছে')}}
+  });
+  $('tg-save').onclick=async()=>{const b=$('tg-save');b.disabled=true;const ok=await tgSave();b.disabled=false;if(ok){A.toast('সেভ হয়েছে ✓');load()}};
+  $('tg-detect').onclick=async()=>{
+    const b=$('tg-detect');b.disabled=true;$('tg-found').innerHTML='<span class="sub">খোঁজা হচ্ছে...</span>';
+    if(!(await saveKey('tg_bot_token','tg-token'))){b.disabled=false;return}
+    const {data,error}=await sb.functions.invoke('alerts',{body:{action:'detect'}});b.disabled=false;
+    let m=(data&&data.error)||'';if(error&&!(data&&data.ok)){try{const j=await error.context.json();m=j.error||error.message}catch(x){m=error.message}}
+    if(data&&data.ok){$('tg-found').innerHTML='<div class="sub" style="margin-bottom:6px">যেটা আপনার সেটায় ক্লিক করুন:</div><div class="chips">'+data.chats.map(c=>`<button type="button" class="chip" data-chat="${esc(c.id)}">${esc(c.name)} · ${esc(c.id)}</button>`).join('')+'</div>'}
+    else $('tg-found').innerHTML=`<div class="hint a">${ic('alert')}<span>${esc(m||'পাওয়া যায়নি')}</span></div>`;
+  };
+  document.addEventListener('click',e=>{const c=e.target.closest('[data-chat]');if(c){$('tg-chat').value=c.dataset.chat;$('tg-found').innerHTML=`<div class="hint g">${ic('check')}<span>Chat ID বসানো হয়েছে। এবার "সেভ করুন" চাপুন।</span></div>`}});
+  $('tg-test').onclick=async()=>{
+    const b=$('tg-test');b.disabled=true;$('tg-res').innerHTML='<span class="sub">পাঠানো হচ্ছে...</span>';
+    if(!(await tgSave())){b.disabled=false;$('tg-res').innerHTML='';return}
+    const {data,error}=await sb.functions.invoke('alerts',{body:{action:'test'}});b.disabled=false;
+    let ok=data&&data.ok,m=(data&&data.error)||'';if(error&&!ok){try{const j=await error.context.json();m=j.error||error.message}catch(x){m=error.message}}
+    if(ok){$('tg-res').innerHTML=`<div class="hint g">${ic('check')}<span>পাঠানো হয়েছে! Telegram-এ মেসেজ এসেছে কিনা দেখুন।</span></div>`;load()}
+    else $('tg-res').innerHTML=`<div class="hint a">${ic('alert')}<span><b>পাঠানো যায়নি।</b> ${/chat not found/i.test(m)?'Chat ID ভুল, বা Bot-কে /start দেননি।':/unauthor|token/i.test(m)?'Bot Token ভুল।':''} <span class="mono">${esc(m)}</span></span></div>`;
+  };
+  $('mk-save').onclick=async()=>{
+    const v=id=>$(id).value.trim()||null,fb=v('mk-fb'),ga=v('mk-ga'),wa=v('mk-wa'),ph=v('mk-ph');
+    if(fb&&!/^[0-9]{8,20}$/.test(fb)){A.toast('Pixel ID শুধু সংখ্যা হবে');return}
+    if(ga&&!/^G-[A-Z0-9]{6,14}$/.test(ga)){A.toast('GA4 ID এমন হবে: G-ABCD123456');return}
+    if(wa&&!/^[0-9]{10,15}$/.test(wa)){A.toast('WhatsApp নম্বর দেশের কোড সহ, + ছাড়া। যেমন 8801712345678');return}
+    if(ph&&!/^\+?[0-9]{10,15}$/.test(ph)){A.toast('ফোন নম্বর ঠিক নয়। যেমন +8801712345678');return}
+    const b=$('mk-save');b.disabled=true;
+    const r=await sb.from('site_integrations').upsert({id:1,fb_pixel_id:fb,ga4_id:ga,wa_number:wa,phone_number:ph,updated_at:new Date().toISOString()});
+    b.disabled=false;if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}A.toast('সেভ হয়েছে ✓ সাইটে নিজে বসে যাবে');load();
+  };
+  $('rk-go').onclick=async()=>{
+    const p=$('rk-ph').value.trim();if(p.replace(/\D/g,'').length<10){A.toast('সঠিক ফোন নম্বর দিন');return}
+    const r=await sb.rpc('phone_risks',{p_phones:[p]});if(r.error||!r.data){A.toast('চেক হয়নি');return}
+    const x=r.data[p],l=RKL[x.level]||RKL.ok;
+    $('rk-res').innerHTML=`<div class="hint ${l[0]==='r'?'a':l[0]==='g'?'g':''}"><span style="flex:1"><b>${l[1]}</b> — ${l[2]}<br><span class="s11">মোট অর্ডার ${x.total} · ডেলিভারড ${x.delivered} · ক্যান্সেল/ফেরত ${x.bad}</span></span></div>`;
   };
   $('lg-retry').onclick=async()=>{const r=await sb.rpc('msg_retry_failed');if(r.error){A.toast('হয়নি');return}A.toast(r.data+' টি আবার কিউতে গেছে');load()};
   await load();

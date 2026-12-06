@@ -237,6 +237,7 @@ html.lite .pd-bk,html.lite .pd-top,html.lite .pd-hb,html.lite .pd-ar,html.lite .
 <button class="btn" type="submit">Place Order</button></form><div class="ok" id="dn"></div></aside>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="track.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],WA='8801000000000',TK='\u09F3',MIN=3000,FEE=80,CODE='AABHA10',S4=['S','M','L','XL'];
 if((navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2)document.documentElement.classList.add('lite');
@@ -383,7 +384,7 @@ function pdOpen(i,push){const x=D[i];if(!x)return;PD={i,k:0,c:-1,s:ST[i]?ST[i].s
 function pdSetColImg(){const x=D[PD.i],c=pdCols(x)[PD.c];if(c&&c.img){const L=pdImgs(x),j=L.indexOf(c.img);if(j>=0)PD.k=j}}
 function pdClose(fromPop){if(lbEl()&&!lbEl().hidden){lbClose(true)}pdEl().hidden=true;pdEl().innerHTML='';document.documentElement.classList.remove('pd-lock');if(!fromPop&&/^#p-/.test(location.hash)){try{history.back()}catch(e){}}}
 function pdGo(n){const L=pdList();PD.dir=n>0?'r':'l';PD.k=(PD.k+n+L.length)%L.length;pdRedraw()}
-function pdAdd(){const x=D[PD.i];if(!x||out(x,PD.s))return false;const k=ik(x)+'|'+PD.s;cart[k]=(cart[k]||0)+PD.q;const c=pdCols(x)[PD.c];toast(tr('Added:')+' '+x.n+' ('+PD.s+(c&&c.n?', '+c.n:'')+')');up();return true}
+function pdAdd(){const x=D[PD.i];if(!x||out(x,PD.s))return false;const k=ik(x)+'|'+PD.s;cart[k]=(cart[k]||0)+PD.q;try{AabhaTrack.event('add_to_cart',{value:(x.p||0)*PD.q,name:x.n})}catch(_){}const c=pdCols(x)[PD.c];toast(tr('Added:')+' '+x.n+' ('+PD.s+(c&&c.n?', '+c.n:'')+')');up();return true}
 document.addEventListener('click',e=>{const t=e.target;
  const pc=t.closest('.pc[data-open]');if(pc&&!t.closest('button,a,input')){pdOpen(+pc.dataset.open);return}
  const P=pdEl();if(!P||P.hidden||!P.contains(t))return;
@@ -440,7 +441,7 @@ document.addEventListener('click',e=>{const x0=e.target.closest('[data-sz],[data
  if(d.bsz){const[i,s]=d.bsz.split(':');BS[i]=s;x0.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===x0));return}
  if(d.h!==undefined){const x=D[+d.h],k=ik(x);WL.has(k)?WL.delete(k):WL.add(k);x0.classList.toggle('on');save();toast(WL.has(k)?tr('Saved to wishlist'):tr('Removed from wishlist'));if(flt=='wl')grid();return}
  if(d.f){flt=d.f;$$('.fc').forEach(b=>b.classList.toggle('on',b===x0));grid();renderSlider();langSoon();return}
- if(d.a!==undefined){const i=+d.a,x=D[i],k=ik(x)+'|'+ST[i].s;cart[k]=(cart[k]||0)+1;toast(tr('Added:')+' '+x.n+' ('+ST[i].s+')');fly(x0);$('#sf').classList.remove('show')}
+ if(d.a!==undefined){const i=+d.a,x=D[i],k=ik(x)+'|'+ST[i].s;cart[k]=(cart[k]||0)+1;try{AabhaTrack.event('add_to_cart',{name:x.n})}catch(_){}toast(tr('Added:')+' '+x.n+' ('+ST[i].s+')');fly(x0);$('#sf').classList.remove('show')}
  else if(d.b!==undefined){const bi=+d.b,b=BUN[bi];b.parts.forEach(i=>{const x=D[i],s=x.sz.includes(BS[bi])&&!out(x,BS[bi])?BS[bi]:(x.sz.find(z=>!out(x,z))||x.sz[0]),k=ik(x)+'|'+s;cart[k]=(cart[k]||0)+1});toast(tr('Added:')+' '+b.n);fly(x0)}
  else if(d.m!==undefined){if(--cart[d.m]<1)delete cart[d.m]}else cart[d.p]++;up()});
 function sugg(){const L=TOP.filter(n=>!qry||n.toLowerCase().includes(qry)).slice(0,5),b=$('#sg2');b.innerHTML=L.length?`<small>${tr('Best sellers')}</small>`+L.map(n=>`<button data-sg="${esc(n)}">${esc(n)}</button>`).join(''):'';b.hidden=!L.length;langSoon()}
@@ -467,6 +468,7 @@ $('#co').onsubmit=async e=>{e.preventDefault();const c=calc(),dn=$('#dn');dn.sty
   const{data,error}=await Promise.race([sb.rpc('place_order',{p_name:v('name'),p_phone:v('phone').replace(/\s/g,''),p_address:v('addr'),p_mode:mode,p_payment:v('pay'),p_note:v('note'),p_promo:promo?CODE:(cpn?cpn.code:''),p_items:items,p_trx:v('trx'),p_sender:v('sender')}),new Promise(r=>setTimeout(()=>r({data:null,error:{message:'TIMEOUT'}}),25000))]);btn.disabled=false;
   if(error){dn.textContent=errMsg(error.message||'');return}
   dn.innerHTML=`✦ ${tr('Thank you')}, ${esc(v('name'))}! ${tr('Order')} #${data.order_no} · ${fm(data.total)}${data.discount_label?' ('+esc(tr(data.discount_label))+')':''}${data.payment_status==='awaiting_verification'?'<br>'+tr('We will verify your bKash payment shortly.'):''}<br>${tr('Estimated delivery')}: ${ETA[0]}–${ETA[1]} ${tr('days')}<br><a class="btn" style="margin-top:10px" href="account/">${tr('Track your order')}</a>`;
+  try{AabhaTrack.event('purchase',{value:Number(data.total),id:data.order_no})}catch(_){}
   confetti();cart={};promo=false;cpn=null;e.target.reset();mode='Delivery';$('#ad').required=true;await loadStock();await setSess(SESS);grid();return}
  const pdv=Math.round((c.sub-c.bs-c.fr)*c.pc/100),msg=`New order (${mode})\n`+c.ks.map(k=>`${cart[k]} x ${find(k).n} - Size ${k.split('|')[1]}`).join('\n')+`\nSubtotal: ${c.sub} TK`+(c.bs?`\nOutfit deal: -${c.bs} TK`:'')+(pdv?`\n${c.lb}: -${pdv} TK`:'')+`\nDelivery: ${c.fee} TK\nTOTAL: ${c.tot} TK\nPayment: ${v('pay')}\nNote: ${v('note')||'-'}\nName: ${v('name')}\nPhone: ${v('phone')}\n${mode=='Delivery'?'Address':'Pickup'}: ${v('addr')||'-'}`;
  dn.innerHTML=`✦ ${tr('Thank you')}, ${esc(v('name'))}!<br><a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Send on WhatsApp</a>`;
