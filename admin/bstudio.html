@@ -90,7 +90,7 @@ input[type=range]{width:100%}
 <div id="page" class="bs">
 
   <div class="bs-card intro">
-    <h4>🎨 ব্যানার স্টুডিও</h4>
+    <h4>🎨 Banner Studio</h4>
     <p class="sub" style="margin:4px 0 0">ছবি দিন, লেখা লিখুন, স্টাইল বেছে নিন। ডাউনলোড করুন (ফেসবুক, ইনস্টা, টিকটক) বা এক ক্লিকে ওয়েবসাইটে দিন। প্রিভিউ উপরে আটকে থাকে, নিচের স্লাইডার সরালেই বদলাতে দেখবেন।</p>
   </div>
 
@@ -101,11 +101,11 @@ input[type=range]{width:100%}
     <div class="act" id="act">
       <button class="cb pri" id="b-dl">⬇ JPG</button>
       <button class="cb" id="b-png">⬇ PNG</button>
-      <button class="cb" id="b-zip">📦 সব সাইজ (ZIP)</button>
+      <button class="cb" id="b-zip">📦 All sizes (ZIP)</button>
       <button class="cb" id="b-hero" hidden>📁 hero-banner.jpg</button>
-      <button class="cb" id="b-pub" hidden>🌐 ওয়েবসাইটে দিন</button>
-      <button class="cb" id="b-prev">📱 সাইটে কেমন দেখাবে</button>
-      <button class="cb" id="b-chk">🔍 সাইট চেক</button>
+      <button class="cb" id="b-pub" hidden>🌐 Publish to website</button>
+      <button class="cb" id="b-prev">📱 Preview on site</button>
+      <button class="cb" id="b-chk">🔍 Site check</button>
     </div>
     <p class="sub" id="pubnote" style="margin:-4px 2px 10px"></p>
     <div class="res" id="chk" hidden></div>
@@ -114,151 +114,151 @@ input[type=range]{width:100%}
   <div class="ctl">
 
   <details class="bs-card" open>
-    <summary>১. ছবি</summary>
+    <summary>1. Image</summary>
     <div class="cbody">
       <div class="row">
-        <label class="cb pri" style="margin:0">📷 ছবি বাছুন<input type="file" id="p_file" accept="image/*" hidden></label>
-        <span class="sub" id="p_name">কোনো ছবি বাছা হয়নি</span>
+        <label class="cb pri" style="margin:0">📷 Choose image<input type="file" id="p_file" accept="image/*" hidden></label>
+        <span class="sub" id="p_name">No image selected</span>
       </div>
       <div class="row" style="margin-top:10px">
-        <label class="cb sm" style="margin:0"><input type="checkbox" id="dragmode"> ✋ ছবি আঙুলে টেনে সরান (দুই আঙুলে জুম)</label>
-        <label class="cb sm" style="margin:0"><input type="checkbox" id="p_flip"> ↔ ছবি উল্টান</label>
-        <label class="cb sm" style="margin:0"><input type="checkbox" id="guide" checked> 👁 গাইড দেখান</label>
+        <label class="cb sm" style="margin:0"><input type="checkbox" id="dragmode"> ✋ Drag image with finger (pinch to zoom)</label>
+        <label class="cb sm" style="margin:0"><input type="checkbox" id="p_flip"> ↔ Flip image</label>
+        <label class="cb sm" style="margin:0"><input type="checkbox" id="guide" checked> 👁 Show guide</label>
       </div>
       <p class="sub" style="margin:6px 0 0">গাইড: হিরো খিলানে সাইটে যতটুকু দেখা যাবে তার বাইরেটা ফিকে। স্টোরিতে লাল অংশে অ্যাপের বাটন ঢেকে যায়।</p>
       <div class="bs-f">
-        <div><label>জুম</label><input type="range" id="p_zoom" min="40" max="400" value="100"></div>
-        <div><label>বাম ↔ ডান</label><input type="range" id="p_x" min="-100" max="100" value="0"></div>
-        <div><label>উপর ↕ নিচ</label><input type="range" id="p_y" min="-100" max="100" value="0"></div>
-        <div><label>ছবি গাঢ় (লেখা পড়তে সুবিধা)</label><input type="range" id="p_dark" min="0" max="70" value="0"></div>
+        <div><label>Zoom</label><input type="range" id="p_zoom" min="40" max="400" value="100"></div>
+        <div><label>Left ↔ Right</label><input type="range" id="p_x" min="-100" max="100" value="0"></div>
+        <div><label>Up ↕ Down</label><input type="range" id="p_y" min="-100" max="100" value="0"></div>
+        <div><label>Darken image (easier to read text)</label><input type="range" id="p_dark" min="0" max="70" value="0"></div>
       </div>
-      <p class="lb" style="margin-top:6px">ফিল্টার</p>
+      <p class="lb" style="margin-top:6px">Filter</p>
       <div class="pg" id="filts"></div>
       <div class="bs-f">
-        <div><label>উজ্জ্বলতা</label><input type="range" id="p_br" min="50" max="150" value="100"></div>
-        <div><label>কনট্রাস্ট</label><input type="range" id="p_ct" min="50" max="150" value="100"></div>
-        <div><label>রঙের তীব্রতা</label><input type="range" id="p_sa" min="0" max="200" value="100"></div>
+        <div><label>Brightness</label><input type="range" id="p_br" min="50" max="150" value="100"></div>
+        <div><label>Contrast</label><input type="range" id="p_ct" min="50" max="150" value="100"></div>
+        <div><label>Saturation</label><input type="range" id="p_sa" min="0" max="200" value="100"></div>
       </div>
       <div id="p2box" hidden>
-        <div class="row"><label class="cb" style="margin:0">📷 ২য় ছবি (ডুয়ো স্টাইলে)<input type="file" id="p2_file" accept="image/*" hidden></label><span class="sub" id="p2_name"></span></div>
+        <div class="row"><label class="cb" style="margin:0">📷 2nd image (Duo style)<input type="file" id="p2_file" accept="image/*" hidden></label><span class="sub" id="p2_name"></span></div>
       </div>
     </div>
   </details>
 
   <details class="bs-card" open>
-    <summary>২. লেখা</summary>
+    <summary>2. Text</summary>
     <div class="cbody">
-      <p class="lb">রেডিমেড লেখা (এক ট্যাপে বসে যাবে)</p>
+      <p class="lb">Ready-made text (one tap to apply)</p>
       <div class="pg" id="quick"></div>
       <div class="bs-f">
-        <div class="w"><label>শিরোনাম</label><input class="mi" id="t_title" maxlength="60" value="Elegant Everyday Wear"></div>
-        <div class="w"><label>ছোট লেখা</label><input class="mi" id="t_sub" maxlength="90" value="Timeless Style for Modern Women"></div>
-        <div><label>বাটনের লেখা</label><input class="mi" id="t_btn" maxlength="24" value="Shop Now"></div>
-        <div><label>ব্যাজের লেখা (সেল স্টাইলে)</label><input class="mi" id="t_badge" maxlength="14" value="20% OFF"></div>
-        <div><label>নতুন দাম (যেমন ৳1,299)</label><input class="mi" id="t_pnew" maxlength="16" placeholder="৳1,299"></div>
-        <div><label>আগের দাম (কাটা দেখাবে)</label><input class="mi" id="t_pold" maxlength="16" placeholder="৳1,999"></div>
-        <div class="w"><label>নিচের ছোট নোট (যেমন Offer ends 30 Nov)</label><input class="mi" id="t_note" maxlength="50" placeholder="Free delivery all over Bangladesh"></div>
-        <div><label>ট্যাগ স্টিকার (যেমন FREE DELIVERY)</label><input class="mi" id="t_tag" maxlength="20" placeholder="NEW"></div>
-        <div><label>ট্যাগ কোথায়</label><select class="mi" id="x_tagpos"><option value="tr">উপরে ডানে</option><option value="tl">উপরে বামে</option><option value="br">নিচে ডানে</option><option value="bl">নিচে বামে</option></select></div>
-        <div><label>ব্র্যান্ড লেখা</label><input class="mi" id="t_brand" maxlength="30" value="AABHA FASHION"></div>
-        <div><label>ব্যানারে ট্যাপ করলে কোথায় যাবে (#shop = প্রোডাক্ট সেকশন)</label><input class="mi" id="t_link" value="#shop"></div>
+        <div class="w"><label>Title</label><input class="mi" id="t_title" maxlength="60" value="Elegant Everyday Wear"></div>
+        <div class="w"><label>Subtitle</label><input class="mi" id="t_sub" maxlength="90" value="Timeless Style for Modern Women"></div>
+        <div><label>Button text</label><input class="mi" id="t_btn" maxlength="24" value="Shop Now"></div>
+        <div><label>Badge text (Sale style)</label><input class="mi" id="t_badge" maxlength="14" value="20% OFF"></div>
+        <div><label>New price (e.g. ৳1,299)</label><input class="mi" id="t_pnew" maxlength="16" placeholder="৳1,299"></div>
+        <div><label>Old price (shown struck through)</label><input class="mi" id="t_pold" maxlength="16" placeholder="৳1,999"></div>
+        <div class="w"><label>Small note at bottom (e.g. Offer ends 30 Nov)</label><input class="mi" id="t_note" maxlength="50" placeholder="Free delivery all over Bangladesh"></div>
+        <div><label>Tag sticker (e.g. FREE DELIVERY)</label><input class="mi" id="t_tag" maxlength="20" placeholder="NEW"></div>
+        <div><label>Tag position</label><select class="mi" id="x_tagpos"><option value="tr">Top right</option><option value="tl">Top left</option><option value="br">Bottom right</option><option value="bl">Bottom left</option></select></div>
+        <div><label>Brand text</label><input class="mi" id="t_brand" maxlength="30" value="AABHA FASHION"></div>
+        <div><label>Banner tap link (#shop = product section)</label><input class="mi" id="t_link" value="#shop"></div>
       </div>
     </div>
   </details>
 
   <details class="bs-card" id="galc" open>
-    <summary>✨ ডিজাইন গ্যালারি (ট্যাপ করলেই লেগে যাবে)</summary>
+    <summary>✨ Design gallery (tap to apply)</summary>
     <div class="cbody">
-      <div class="row"><button class="cb sm pri" id="g_shuf">🎲 অন্যরকম দেখান</button><span class="sub">আপনার ছবি আর লেখা দিয়েই বানানো</span></div>
+      <div class="row"><button class="cb sm pri" id="g_shuf">🎲 Shuffle</button><span class="sub">Made from your image and text</span></div>
       <div class="gal" id="gal"></div>
     </div>
   </details>
 
   <details class="bs-card" open>
-    <summary>৩. স্টাইল ও সাইজ</summary>
+    <summary>3. Style &amp; size</summary>
     <div class="cbody">
-      <p class="lb">স্টাইল</p>
+      <p class="lb">Style</p>
       <div class="pg" id="tpls"></div>
-      <p class="lb" style="margin-top:12px">সাইজ</p>
+      <p class="lb" style="margin-top:12px">Size</p>
       <select class="mi" id="fmt"></select>
     </div>
   </details>
 
   <details class="bs-card" open>
-    <summary>৪. রঙ ও থিম</summary>
+    <summary>4. Colors &amp; theme</summary>
     <div class="cbody">
       <div class="tg" id="themes"></div>
       <div class="bs-f">
-        <div><label>ব্যাকগ্রাউন্ড</label><input class="mi" type="color" id="c_bg"></div>
-        <div><label>লেখার রং</label><input class="mi" type="color" id="c_tx"></div>
-        <div><label>বাটন/অ্যাকসেন্ট</label><input class="mi" type="color" id="c_ac"></div>
+        <div><label>Background</label><input class="mi" type="color" id="c_bg"></div>
+        <div><label>Text color</label><input class="mi" type="color" id="c_tx"></div>
+        <div><label>Button/accent</label><input class="mi" type="color" id="c_ac"></div>
       </div>
       <div class="bs-f">
-        <div class="w"><label>ছবির উপরের লেখার রং</label>
-          <select class="mi" id="x_col"><option value="auto">অটো (স্টাইল অনুযায়ী)</option><option value="white">সাদা</option><option value="dark">কালো</option><option value="gold">গোল্ড</option><option value="theme">থিমের লেখার রং</option></select></div>
+        <div class="w"><label>Text color over image</label>
+          <select class="mi" id="x_col"><option value="auto">Auto (by style)</option><option value="white">White</option><option value="dark">Black</option><option value="gold">Gold</option><option value="theme">Theme text color</option></select></div>
       </div>
     </div>
   </details>
 
   <details class="bs-card">
-    <summary>৫. ফন্ট, লেখার সেটিং ও বর্ডার</summary>
+    <summary>5. Font, text settings &amp; border</summary>
     <div class="cbody">
-      <p class="lb">ফন্ট</p>
+      <p class="lb">Font</p>
       <div class="pg" id="fonts"></div>
       <div class="bs-f">
-        <div><label>লেখার সাইজ</label><input type="range" id="x_size" min="70" max="140" value="100"></div>
-        <div><label>লেখা সাজানো</label><select class="mi" id="x_align"><option value="auto">অটো</option><option value="left">বামে</option><option value="center">মাঝে</option><option value="right">ডানে</option></select></div>
-        <div><label>লেখা কোথায় (উপর-নিচ)</label><select class="mi" id="x_v"><option value="auto">অটো</option><option value="top">উপরে</option><option value="middle">মাঝে</option><option value="bottom">নিচে</option></select></div>
-        <div><label>বর্ডার</label><select class="mi" id="x_border">
-          <option value="none">নেই</option><option value="w-line">সাদা চিকন</option><option value="g-line">গোল্ড চিকন</option><option value="g-double">গোল্ড ডাবল</option><option value="w-double">সাদা ডাবল</option><option value="g-corner">গোল্ড কোণা</option><option value="w-corner">সাদা কোণা</option><option value="a-line">অ্যাকসেন্ট রঙ</option></select></div>
+        <div><label>Text size</label><input type="range" id="x_size" min="70" max="140" value="100"></div>
+        <div><label>Text align</label><select class="mi" id="x_align"><option value="auto">Auto</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
+        <div><label>Text position (vertical)</label><select class="mi" id="x_v"><option value="auto">Auto</option><option value="top">Top</option><option value="middle">Center</option><option value="bottom">Bottom</option></select></div>
+        <div><label>Border</label><select class="mi" id="x_border">
+          <option value="none">None</option><option value="w-line">White thin</option><option value="g-line">Gold thin</option><option value="g-double">Gold double</option><option value="w-double">White double</option><option value="g-corner">Gold corners</option><option value="w-corner">White corners</option><option value="a-line">Accent color</option></select></div>
       </div>
     </div>
   </details>
 
   <details class="bs-card">
-    <summary>৬. লোগো</summary>
+    <summary>6. Logo</summary>
     <div class="cbody">
-      <div class="row"><label class="cb" style="margin:0">🏷 লোগো বাছুন (PNG ভালো)<input type="file" id="l_file" accept="image/*" hidden></label><span class="sub" id="l_name">লোগো নেই</span><button class="cb sm" id="l_clr" hidden>মুছুন</button></div>
+      <div class="row"><label class="cb" style="margin:0">🏷 Choose logo (PNG recommended)<input type="file" id="l_file" accept="image/*" hidden></label><span class="sub" id="l_name">No logo</span><button class="cb sm" id="l_clr" hidden>Remove</button></div>
       <div class="bs-f">
-        <div><label>কোথায়</label><select class="mi" id="x_logopos"><option value="tl">উপরে বামে</option><option value="tr">উপরে ডানে</option><option value="bl">নিচে বামে</option><option value="br">নিচে ডানে</option><option value="none">লুকান</option></select></div>
-        <div><label>সাইজ</label><input type="range" id="g_logo" min="6" max="40" value="16"></div>
+        <div><label>Position</label><select class="mi" id="x_logopos"><option value="tl">Top left</option><option value="tr">Top right</option><option value="bl">Bottom left</option><option value="br">Bottom right</option><option value="none">Hide</option></select></div>
+        <div><label>Size</label><input type="range" id="g_logo" min="6" max="40" value="16"></div>
       </div>
     </div>
   </details>
 
   <details class="bs-card" id="htc">
-    <summary>🏠 হোমপেজের লেখা (ব্যানারের নিচের লেখা বদলান বা লুকান)</summary>
+    <summary>🏠 Homepage text (edit or hide the text below the banner)</summary>
     <div class="cbody">
       <p class="sub" style="margin:0 0 6px">ওয়েবসাইটে ব্যানারের ঠিক নিচে যে লেখাগুলো আছে (WINTER 2026, STYLED ইত্যাদি) সেগুলো এখান থেকে বদলাবেন। ফাঁকা রাখলে আগের লেখাই থাকবে।</p>
       <div class="bs-f">
-        <div><label>ছোট উপরের লেখা</label><input class="mi" id="h_eye" maxlength="40"></div>
-        <div><label>বড় শিরোনাম</label><input class="mi" id="h_h1" maxlength="30"></div>
-        <div class="w"><label>দ্বিতীয় লাইন</label><input class="mi" id="h_l2" maxlength="80"></div>
-        <div class="w"><label>প্যারাগ্রাফ</label><textarea class="mi" id="h_p" style="min-height:80px" maxlength="260"></textarea></div>
-        <div><label>বড় বাটনের লেখা</label><input class="mi" id="h_btn" maxlength="24"></div>
-        <div><label>বাটনের নিচের ছোট লেখা</label><input class="mi" id="h_small" maxlength="50"></div>
-        <div class="w"><label>বাটন কোথায় নেবে</label><input class="mi" id="h_link" maxlength="200" placeholder="#shop"></div>
+        <div><label>Small top text</label><input class="mi" id="h_eye" maxlength="40"></div>
+        <div><label>Large heading</label><input class="mi" id="h_h1" maxlength="30"></div>
+        <div class="w"><label>Second line</label><input class="mi" id="h_l2" maxlength="80"></div>
+        <div class="w"><label>Paragraph</label><textarea class="mi" id="h_p" style="min-height:80px" maxlength="260"></textarea></div>
+        <div><label>Main button text</label><input class="mi" id="h_btn" maxlength="24"></div>
+        <div><label>Small text under button</label><input class="mi" id="h_small" maxlength="50"></div>
+        <div class="w"><label>Button link</label><input class="mi" id="h_link" maxlength="200" placeholder="#shop"></div>
       </div>
-      <div class="row"><label class="cb sm" style="margin:0"><input type="checkbox" id="h_hide1"> শিরোনাম ও প্যারাগ্রাফ লুকান</label>
-      <label class="cb sm" style="margin:0"><input type="checkbox" id="h_hide2"> Call us, 7-day exchange, অফার বক্স লুকান</label></div>
-      <div class="row" style="margin-top:10px"><button class="cb pri" id="h_save">💾 সাইটে সেভ করুন</button><button class="cb" id="h_reset">↺ আগের লেখায় ফিরুন</button></div>
+      <div class="row"><label class="cb sm" style="margin:0"><input type="checkbox" id="h_hide1"> Hide heading and paragraph</label>
+      <label class="cb sm" style="margin:0"><input type="checkbox" id="h_hide2"> Hide Call us, 7-day exchange, offer box</label></div>
+      <div class="row" style="margin-top:10px"><button class="cb pri" id="h_save">💾 Save to site</button><button class="cb" id="h_reset">↺ Restore previous text</button></div>
       <div class="res" id="h_msg" hidden></div>
     </div>
   </details>
 
   <details class="bs-card">
-    <summary>৭. ক্যাপশন (ফেসবুক/ইনস্টা পোস্টের লেখা)</summary>
+    <summary>7. Caption (Facebook/Insta post text)</summary>
     <div class="cbody">
-      <div class="row"><select class="mi" id="cap_lang" style="width:auto"><option value="bn">বাংলা</option><option value="en">English</option><option value="mix">মিক্স</option></select>
-      <button class="cb pri" id="cap_go">✍ বানান</button><button class="cb" id="cap_cp">📋 কপি</button></div>
+      <div class="row"><select class="mi" id="cap_lang" style="width:auto"><option value="bn">Bangla</option><option value="en">English</option><option value="mix">Mix</option></select>
+      <button class="cb pri" id="cap_go">✍ Generate</button><button class="cb" id="cap_cp">📋 Copy</button></div>
       <textarea class="mi" id="cap" style="margin-top:8px" placeholder="উপরের লেখা থেকে ক্যাপশন ও হ্যাশট্যাগ বানাবে"></textarea>
     </div>
   </details>
 
   <details class="bs-card">
-    <summary>৮. আমার ডিজাইন সেভ</summary>
+    <summary>8. My saved designs</summary>
     <div class="cbody">
-      <div class="row"><button class="cb pri" id="sv_new">💾 এই ডিজাইন সেভ করুন</button><button class="cb" id="rs">↺ সব রিসেট</button></div>
+      <div class="row"><button class="cb pri" id="sv_new">💾 Save this design</button><button class="cb" id="rs">↺ Reset all</button></div>
       <div id="saved" style="margin-top:6px"></div>
       <p class="sub">সেভ হয় এই ফোন/ব্রাউজারে (ছবি সেভ হয় না, শুধু লেখা, স্টাইল ও রং)।</p>
     </div>
@@ -267,7 +267,7 @@ input[type=range]{width:100%}
   </div>
 </div>
 
-<div id="pvm" hidden><div class="pvbox"><button class="cb pri" id="pvx">✕ বন্ধ করুন</button>
+<div id="pvm" hidden><div class="pvbox"><button class="cb pri" id="pvx">✕ Close</button>
   <div class="phone"><div class="fhd"><b>AABHA</b><span>BAG 3 &nbsp;☰</span></div><div id="pvimg"></div>
   <div class="ftx"><small>WINTER 2026</small><h2>STYLED</h2><p>for every story you wear.</p></div></div>
   <p class="sub" style="color:#ddd;text-align:center;margin-top:8px">এটা মোবাইলে সাইটের উপরে যেমন দেখাবে তার নমুনা</p></div></div>
@@ -277,58 +277,58 @@ const A=Admin, sb=A.sb, $=A.$;
 const cv=$('cv');let ctx=cv.getContext('2d');
 let IMG=null,IMG2=null,LOGO=null,TPL='elegant',RAF=0,FILT='none',THEMEI=0,LASTREG={w:1,h:1},LASTPUB=null;
 
-const TPLN={elegant:'এলিগ্যান্ট',full:'ফুল ফটো',split:'স্প্লিট',center:'সেন্টার',sale:'সেল ব্যাজ',arch:'খিলান',frame:'ফ্রেম',glass:'গ্লাস কার্ড',bold:'বোল্ড',luxe:'লাক্সারি',minimal:'মিনিমাল',magazine:'ম্যাগাজিন',duo:'ডুয়ো (২ ছবি)'};
+const TPLN={elegant:'Elegant',full:'Full photo',split:'Split',center:'Center',sale:'Sale badge',arch:'Arch',frame:'Frame',glass:'Glass card',bold:'Bold',luxe:'Luxe',minimal:'Minimal',magazine:'Magazine',duo:'Duo (2 images)'};
 const FMT={
- harch:{n:'হিরো খিলান (৪:৫) · ওয়েবসাইটের উপরে',w:1200,h:1500,pub:'hero',arch:1},
- hero:{n:'হিরো চওড়া (৩:২) · ওয়েবসাইটের উপরে',w:1536,h:1024,pub:'hero'},
- slider:{n:'স্লাইডার (১৬:৭) · ওয়েবসাইট',w:1600,h:700,pub:'slider'},
- promo:{n:'প্রোমো ব্যানার (৪:৩) · ওয়েবসাইট',w:1200,h:900,pub:'promo'},
- square:{n:'ফেসবুক/ইনস্টা পোস্ট (১:১)',w:1080,h:1080},
- post45:{n:'ইনস্টাগ্রাম পোর্ট্রেট (৪:৫)',w:1080,h:1350},
- story:{n:'স্টোরি / টিকটক / রিলস (৯:১৬)',w:1080,h:1920,safe:1},
- fbad:{n:'ফেসবুক অ্যাড / লিংক (১.৯১:১)',w:1200,h:628},
- fbcover:{n:'ফেসবুক কভার',w:1640,h:624}
+ harch:{n:'Hero arch (4:5) · top of website',w:1200,h:1500,pub:'hero',arch:1},
+ hero:{n:'Hero wide (3:2) · top of website',w:1536,h:1024,pub:'hero'},
+ slider:{n:'Slider (16:7) · website',w:1600,h:700,pub:'slider'},
+ promo:{n:'Promo banner (4:3) · website',w:1200,h:900,pub:'promo'},
+ square:{n:'Facebook/Insta post (1:1)',w:1080,h:1080},
+ post45:{n:'Instagram portrait (4:5)',w:1080,h:1350},
+ story:{n:'Story / TikTok / Reels (9:16)',w:1080,h:1920,safe:1},
+ fbad:{n:'Facebook ad / link (1.91:1)',w:1200,h:628},
+ fbcover:{n:'Facebook cover',w:1640,h:624}
 };
 const THEMES=[
- {n:'ক্রিম মেরুন',bg:'#f6e9df',tx:'#3d1c27',ac:'#4a1f2e'},
- {n:'কালো গোল্ড',bg:'#16130f',tx:'#f4e6c4',ac:'#c9962b'},
- {n:'রোজ গোল্ড',bg:'#f3d9ce',tx:'#4a2c2a',ac:'#b8715a'},
- {n:'এমারেল্ড',bg:'#0f3d33',tx:'#f1efe2',ac:'#d6b56a'},
- {n:'নেভি',bg:'#14213d',tx:'#ffffff',ac:'#fca311'},
- {n:'সাদা',bg:'#ffffff',tx:'#111111',ac:'#111111'},
- {n:'রয়্যাল ওয়াইন',bg:'#3a0d1c',tx:'#f6e8d6',ac:'#d9b26f'},
- {n:'শ্যাম্পেন',bg:'#efe3d0',tx:'#3a2a1a',ac:'#9c7438'},
- {n:'ডিপ প্লাম',bg:'#2a1233',tx:'#f3e6f7',ac:'#e8b4a0'},
- {n:'অলিভ ব্রোঞ্জ',bg:'#2b2a1a',tx:'#f2ecd8',ac:'#c08a3e'},
- {n:'প্ল্যাটিনাম নোয়ার',bg:'#0d0d0f',tx:'#ffffff',ac:'#cfd3d8'},
- {n:'ডাস্টি মভ',bg:'#e9dde3',tx:'#3a2733',ac:'#8b4a62'}
+ {n:'Cream Maroon',bg:'#f6e9df',tx:'#3d1c27',ac:'#4a1f2e'},
+ {n:'Black Gold',bg:'#16130f',tx:'#f4e6c4',ac:'#c9962b'},
+ {n:'Rose Gold',bg:'#f3d9ce',tx:'#4a2c2a',ac:'#b8715a'},
+ {n:'Emerald',bg:'#0f3d33',tx:'#f1efe2',ac:'#d6b56a'},
+ {n:'Navy',bg:'#14213d',tx:'#ffffff',ac:'#fca311'},
+ {n:'White',bg:'#ffffff',tx:'#111111',ac:'#111111'},
+ {n:'Royal Wine',bg:'#3a0d1c',tx:'#f6e8d6',ac:'#d9b26f'},
+ {n:'Champagne',bg:'#efe3d0',tx:'#3a2a1a',ac:'#9c7438'},
+ {n:'Deep Plum',bg:'#2a1233',tx:'#f3e6f7',ac:'#e8b4a0'},
+ {n:'Olive Bronze',bg:'#2b2a1a',tx:'#f2ecd8',ac:'#c08a3e'},
+ {n:'Platinum Noir',bg:'#0d0d0f',tx:'#ffffff',ac:'#cfd3d8'},
+ {n:'Dusty Mauve',bg:'#e9dde3',tx:'#3a2733',ac:'#8b4a62'}
 ];
 const FONTS={
- classic:{n:'ক্লাসিক',f:'"Playfair Display","Hind Siliguri",Georgia,serif',w:700,it:1},
- luxe:{n:'লাক্সারি',f:'"Cormorant Garamond","Tiro Bangla","Hind Siliguri",Georgia,serif',w:700,it:1},
- modern:{n:'মডার্ন',f:'"Poppins","Hind Siliguri",Arial,sans-serif',w:600,it:0},
- bold:{n:'বোল্ড',f:'"Oswald","Hind Siliguri",Arial,sans-serif',w:600,it:0},
- script:{n:'স্ক্রিপ্ট',f:'"Dancing Script","Hind Siliguri",cursive',w:700,it:0},
- bangla:{n:'বাংলা সেরিফ',f:'"Tiro Bangla","Hind Siliguri",serif',w:400,it:1}
+ classic:{n:'Classic',f:'"Playfair Display","Hind Siliguri",Georgia,serif',w:700,it:1},
+ luxe:{n:'Luxury',f:'"Cormorant Garamond","Tiro Bangla","Hind Siliguri",Georgia,serif',w:700,it:1},
+ modern:{n:'Modern',f:'"Poppins","Hind Siliguri",Arial,sans-serif',w:600,it:0},
+ bold:{n:'Bold',f:'"Oswald","Hind Siliguri",Arial,sans-serif',w:600,it:0},
+ script:{n:'Script',f:'"Dancing Script","Hind Siliguri",cursive',w:700,it:0},
+ bangla:{n:'Bangla Serif',f:'"Tiro Bangla","Hind Siliguri",serif',w:400,it:1}
 };
 const FILTS={
- none:['অরিজিনাল',''],
- warm:['ওয়ার্ম','sepia(.25) saturate(1.15) brightness(1.03)'],
- cool:['কুল','hue-rotate(-12deg) saturate(1.05) brightness(1.02)'],
- bw:['সাদাকালো','grayscale(1) contrast(1.1)'],
- vivid:['ভিভিড','saturate(1.45) contrast(1.08)'],
- matte:['ম্যাট','contrast(.9) saturate(.9) brightness(1.06)'],
- film:['ফিল্ম','sepia(.35) contrast(1.05) saturate(.9)']
+ none:['Original',''],
+ warm:['Warm','sepia(.25) saturate(1.15) brightness(1.03)'],
+ cool:['Cool','hue-rotate(-12deg) saturate(1.05) brightness(1.02)'],
+ bw:['B&W','grayscale(1) contrast(1.1)'],
+ vivid:['Vivid','saturate(1.45) contrast(1.08)'],
+ matte:['Matte','contrast(.9) saturate(.9) brightness(1.06)'],
+ film:['Film','sepia(.35) contrast(1.05) saturate(.9)']
 };
 const QUICK=[
- ['ঈদ স্পেশাল','ঈদ স্পেশাল কালেকশন','নতুন ডিজাইন, সেরা দাম','অর্ডার করুন','ঈদ অফার','FREE DELIVERY'],
- ['নতুন কালেকশন','নতুন কালেকশন','এবারের সবচেয়ে সুন্দর ডিজাইন','দেখুন','নতুন','NEW'],
- ['ফ্ল্যাশ সেল','ফ্ল্যাশ সেল','আজকের জন্য বিশেষ ছাড়','এখনই কিনুন','50% OFF','২৪ ঘণ্টা'],
+ ['Eid Special','ঈদ স্পেশাল কালেকশন','নতুন ডিজাইন, সেরা দাম','অর্ডার করুন','ঈদ অফার','FREE DELIVERY'],
+ ['New Collection','নতুন কালেকশন','এবারের সবচেয়ে সুন্দর ডিজাইন','দেখুন','নতুন','NEW'],
+ ['Flash Sale (Bangla)','ফ্ল্যাশ সেল','আজকের জন্য বিশেষ ছাড়','এখনই কিনুন','50% OFF','২৪ ঘণ্টা'],
  ['Winter Sale','Winter Collection 2026','Cosy styles for chilly days','Shop Now','30% OFF','LIMITED TIME'],
  ['New Arrival','New Arrival','Fresh styles just landed','Explore','NEW','JUST IN'],
  ['Flash Sale','Flash Sale','Today only, grab yours','Order Now','50% OFF','24 HOURS'],
  ['Buy 2 Get 1','Buy 2 Get 1 Free','Mix and match your favourites','Shop Now','B2G1','LIMITED'],
- ['Elegant (ডিফল্ট)','Elegant Everyday Wear','Timeless Style for Modern Women','Shop Now','20% OFF','']
+ ['Elegant (default)','Elegant Everyday Wear','Timeless Style for Modern Women','Shop Now','20% OFF','']
 ];
 const TXT=['t_title','t_sub','t_btn','t_badge','t_brand','t_link','t_pnew','t_pold','t_note','t_tag'];
 const NUM=['p_zoom','p_x','p_y','p_dark','p_br','p_ct','p_sa','x_size','g_logo'];
@@ -643,7 +643,7 @@ function render(c,f){
 function draw(){
   const f=FMT[$('fmt').value];render(cv,f);
   const p=f.pub;$('b-pub').hidden=!p;$('b-hero').hidden=p!=='hero';
-  if(p)$('b-pub').textContent='🌐 ওয়েবসাইটে দিন ('+({hero:'হিরো',slider:'স্লাইডার',promo:'প্রোমো'})[p]+')';
+  if(p)$('b-pub').textContent='🌐 Publish to website ('+({hero:'Hero',slider:'Slider',promo:'Promo'})[p]+')';
   $('pubnote').textContent=p?(p==='hero'?(f.arch?'হিরো খিলানের জায়গায় ঠিক বসবে। আগের হিরো ছবি বন্ধ হবে (Banner Manager থেকে আবার চালু করা যাবে)।':'হিরোতে দিলে আগের হিরো ছবি বন্ধ হয়ে যাবে (Banner Manager থেকে আবার চালু করা যাবে)।'):'Banner Manager এ গিয়ে ক্রম, তারিখ বা মুছে ফেলা যাবে।'):'এই সাইজ সোশ্যাল মিডিয়ার জন্য, ডাউনলোড করে পোস্ট করুন।';
   $('gd').className='gd'+(f.arch?' arch':f.safe?' safe':' off')+($('guide').checked?'':' off');
   $('p2box').hidden=TPL!=='duo';
@@ -659,18 +659,18 @@ function loadFonts(){
 const blobOf=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 function save(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function download(png){
-  const b=await blobOf(cv,png?'image/png':'image/jpeg',.92);if(!b){A.toast('ছবি তৈরি হয়নি');return}
+  const b=await blobOf(cv,png?'image/png':'image/jpeg',.92);if(!b){A.toast('Image not created');return}
   save(b,'aabha-banner-'+$('fmt').value+(png?'.png':'.jpg'));
 }
 function loadJSZip(){return window.JSZip?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=res;s.onerror=()=>rej(new Error('ZIP লাইব্রেরি লোড হয়নি'));document.head.appendChild(s)})}
 async function zipAll(){
   const btn=$('b-zip');btn.disabled=true;
   try{
-    A.toast('সব সাইজ বানানো হচ্ছে...');await loadJSZip();
+    A.toast('Creating all sizes...');await loadJSZip();
     const z=new JSZip(),tmp=document.createElement('canvas');
     for(const k of Object.keys(FMT)){render(tmp,FMT[k]);const b=await blobOf(tmp,'image/jpeg',.9);z.file('aabha-'+k+'.jpg',b)}
-    const out=await z.generateAsync({type:'blob'});save(out,'aabha-banners.zip');A.toast('ZIP নামছে');
-  }catch(e){A.toast('হয়নি: '+(e.message||e))}
+    const out=await z.generateAsync({type:'blob'});save(out,'aabha-banners.zip');A.toast('Downloading ZIP');
+  }catch(e){A.toast('Failed: '+(e.message||e))}
   btn.disabled=false;
 }
 async function publish(){
@@ -680,7 +680,7 @@ async function publish(){
   try{
     const b=await blobOf(cv,'image/jpeg',.9);
     const path='studio/'+kind+'-'+Date.now()+'.jpg';
-    A.toast('আপলোড হচ্ছে...');
+    A.toast('Uploading...');
     const up=await sb.storage.from('banners').upload(path,b,{contentType:'image/jpeg',cacheControl:'3600'});
     if(up.error)throw up.error;
     const url=sb.storage.from('banners').getPublicUrl(path).data.publicUrl;
@@ -698,16 +698,16 @@ async function publish(){
     const r=await sb.from('site_banners').insert(row);
     if(r.error)throw r.error;
     LASTPUB=url;
-    A.toast('ওয়েবসাইটে যোগ হয়েছে। সাইট রিফ্রেশ করে দেখুন।');
+    A.toast('Added to website. Refresh the site to see it.');
     siteCheck();
   }catch(e){
     const m=String(e.message||e);
-    A.toast(/style/i.test(m)?'SQL এ style কলাম যোগ করুন (ALTER)':/relation|does not exist|bucket/i.test(m)?'Banner এর SQL Run করেছেন?':'হয়নি: '+m);
+    A.toast(/style/i.test(m)?'SQL এ style কলাম যোগ করুন (ALTER)':/relation|does not exist|bucket/i.test(m)?'Banner এর SQL Run করেছেন?':'Failed: '+m);
   }
   btn.disabled=false;
 }
 async function siteCheck(){
-  const box=$('chk');box.hidden=false;box.textContent='চেক হচ্ছে...';
+  const box=$('chk');box.hidden=false;box.textContent='Checking...';
   const base=new URL('../',location.href).href,out=[];
   try{
     const r=await sb.from('site_banners').select('id,image_url,created_at').eq('kind','hero').eq('active',true).order('created_at',{ascending:false}).limit(1);
@@ -738,7 +738,7 @@ function setTpl(k){TPL=k;document.querySelectorAll('#tpls .cb').forEach(b=>b.cla
 function setFilt(k){FILT=k;document.querySelectorAll('#filts .cb').forEach(b=>b.classList.toggle('on',b.dataset.k===k));sched()}
 function setFont(k){FONTK=k;document.querySelectorAll('#fonts .cb').forEach(b=>b.classList.toggle('on',b.dataset.k===k));loadFonts()}
 function photoTheme(dark){
-  if(!IMG){A.toast('আগে ছবি বাছুন');return}
+  if(!IMG){A.toast('Choose an image first');return}
   const s=IMG._s||(softBg(IMG,0,0,1,1),IMG._s);
   const d=s.getContext('2d').getImageData(0,0,s.width,s.height).data;let r=0,g=0,b=0,n=0;
   for(let i=0;i<d.length;i+=4){const hs=rgb2hsl(d[i],d[i+1],d[i+2]),w=.3+hs[1]/100;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}
@@ -746,7 +746,7 @@ function photoTheme(dark){
   const t=dark?{bg:hsl2hex(H,38,11),tx:hsl2hex(H,25,93),ac:hsl2hex(H+8,60,66)}:{bg:hsl2hex(H,38,93),tx:hsl2hex(H,45,15),ac:hsl2hex(H,48,32)};
   $('c_bg').value=t.bg;$('c_tx').value=t.tx;$('c_ac').value=t.ac;document.querySelectorAll('#themes .tcb').forEach(b=>b.classList.remove('on'));sched();
 }
-function loadImg(file,cb){const im=new Image();im.onload=()=>cb(im);im.onerror=()=>A.toast('ছবি পড়া যায়নি');im.src=URL.createObjectURL(file)}
+function loadImg(file,cb){const im=new Image();im.onload=()=>cb(im);im.onerror=()=>A.toast('Could not read image');im.src=URL.createObjectURL(file)}
 
 /* drag + pinch on canvas */
 const ptrs=new Map();let lastD=0;
@@ -766,14 +766,14 @@ cv.addEventListener('pointermove',e=>{
 /* ---------- save / load designs ---------- */
 const SKEY='aabha_studio_designs';
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}};
-const putSaved=a=>{try{localStorage.setItem(SKEY,JSON.stringify(a))}catch(e){A.toast('এই ব্রাউজারে সেভ করা যাচ্ছে না')}};
+const putSaved=a=>{try{localStorage.setItem(SKEY,JSON.stringify(a))}catch(e){A.toast('Cannot save in this browser')}};
 function getState(){const s={TPL,FILT,FONTK,THEMEI,v:{}};[].concat(TXT,NUM,SEL,COL).forEach(i=>s.v[i]=$(i).value);CHK.forEach(i=>s.v[i]=$(i).checked);return s}
 function setState(s){TPL=s.TPL||TPL;FILT=s.FILT||'none';FONTK=s.FONTK||'classic';THEMEI=s.THEMEI;
   Object.keys(s.v||{}).forEach(i=>{const e=$(i);if(!e)return;if(e.type==='checkbox')e.checked=!!s.v[i];else e.value=s.v[i]});
   setTpl(TPL);setFilt(FILT);setFont(FONTK);
   document.querySelectorAll('#themes .tcb').forEach((b,j)=>b.classList.toggle('on',j===THEMEI));sched()}
 function showSaved(){
-  const a=getSaved();$('saved').innerHTML=a.length?a.map((d,i)=>`<div class="sv"><button class="cb" data-load="${i}">${A.esc(d.name)}</button><button class="cb sm" data-del="${i}">×</button></div>`).join(''):'<p class="sub">এখনো কিছু সেভ করা নেই।</p>';
+  const a=getSaved();$('saved').innerHTML=a.length?a.map((d,i)=>`<div class="sv"><button class="cb" data-load="${i}">${A.esc(d.name)}</button><button class="cb sm" data-del="${i}">×</button></div>`).join(''):'<p class="sub">Nothing saved yet.</p>';
 }
 let DEF=null;
 
@@ -817,18 +817,18 @@ async function hSave(){
     else r=await sb.from('site_banners').insert(row).select();
     if(r.error)throw r.error;
     HROW=(r.data&&r.data[0])||HROW;
-    A.toast('সেভ হয়েছে। সাইট রিফ্রেশ করলে দেখাবে');
+    A.toast('Saved. Refresh the site to see it.');
   }catch(e){
     const t=String(e.message||e);
-    A.toast('সেভ হয়নি');
-    m.hidden=false;m.textContent='সেভ হয়নি: '+t+(/kind|check|constraint|violat/i.test(t)?'\n\nSupabase SQL Editor এ এই লাইনটা একবার Run করুন, তারপর আবার সেভ করুন:\nalter table site_banners drop constraint if exists site_banners_kind_check;':'');
+    A.toast('Not saved');
+    m.hidden=false;m.textContent='Not saved: '+t+(/kind|check|constraint|violat/i.test(t)?'\n\nSupabase SQL Editor এ এই লাইনটা একবার Run করুন, তারপর আবার সেভ করুন:\nalter table site_banners drop constraint if exists site_banners_kind_check;':'');
   }
   btn.disabled=false;
 }
 async function hReset(){
   if(!confirm('সাইটের লেখা আগের অবস্থায় ফিরবে। ঠিক আছে?'))return;
   try{if(HROW){await sb.from('site_banners').delete().eq('id',HROW.id);HROW=null}}catch(e){}
-  hFill(null);A.toast('আগের লেখায় ফেরানো হয়েছে');
+  hFill(null);A.toast('Previous text restored');
 }
 
 /* ---------- design gallery ---------- */
@@ -855,7 +855,7 @@ Admin.boot({key:'bstudio',title:'Banner Studio',perm:'products',ready:async()=>{
   if(tb){const ps=getComputedStyle(tb).position;document.documentElement.style.setProperty('--tb',(ps==='sticky'||ps==='fixed')?tb.offsetHeight+'px':'0px')}
   $('tpls').innerHTML=Object.keys(TPLN).map(k=>`<button class="cb${k===TPL?' on':''}" data-k="${k}">${TPLN[k]}</button>`).join('');
   $('themes').innerHTML=THEMES.map((t,i)=>`<button class="tcb" data-i="${i}"><span class="sw"><i style="background:${t.bg}"></i><i style="background:${t.ac}"></i><i style="background:${t.tx}"></i></span>${t.n}</button>`).join('')
-    +'<button class="tcb" id="pt_l"><span class="sw"><i style="background:linear-gradient(90deg,#f6e9df,#cfae98)"></i></span>ছবি থেকে (হালকা)</button><button class="tcb" id="pt_d"><span class="sw"><i style="background:linear-gradient(90deg,#2a1a1a,#b98a7a)"></i></span>ছবি থেকে (গাঢ়)</button>';
+    +'<button class="tcb" id="pt_l"><span class="sw"><i style="background:linear-gradient(90deg,#f6e9df,#cfae98)"></i></span>From image (light)</button><button class="tcb" id="pt_d"><span class="sw"><i style="background:linear-gradient(90deg,#2a1a1a,#b98a7a)"></i></span>From image (dark)</button>';
   $('fmt').innerHTML=Object.keys(FMT).map(k=>`<option value="${k}">${FMT[k].n}</option>`).join('');
   $('filts').innerHTML=Object.keys(FILTS).map(k=>`<button class="cb sm${k===FILT?' on':''}" data-k="${k}">${FILTS[k][0]}</button>`).join('');
   $('fonts').innerHTML=Object.keys(FONTS).map(k=>`<button class="cb sm${k===FONTK?' on':''}" data-k="${k}" style="font-family:${FONTS[k].f}">${FONTS[k].n}</button>`).join('');
@@ -882,17 +882,17 @@ Admin.boot({key:'bstudio',title:'Banner Studio',perm:'products',ready:async()=>{
     const f=e.target.files[0];if(!f)return;
     loadImg(f,im=>{LOGO=im;$('l_name').textContent=f.name;$('l_clr').hidden=false;draw()});
   });
-  $('l_clr').onclick=()=>{LOGO=null;$('l_name').textContent='লোগো নেই';$('l_clr').hidden=true;$('l_file').value='';sched()};
+  $('l_clr').onclick=()=>{LOGO=null;$('l_name').textContent='No logo';$('l_clr').hidden=true;$('l_file').value='';sched()};
   $('b-dl').onclick=()=>download(false);$('b-png').onclick=()=>download(true);$('b-zip').onclick=zipAll;
   $('b-pub').onclick=publish;$('b-hero').onclick=async()=>{const x=await blobOf(cv,'image/jpeg',.92);if(x){save(x,'hero-banner.jpg');A.toast('hero-banner.jpg নামছে। GitHub এর মেইন ফোল্ডারে আপলোড করুন')}};$('b-chk').onclick=siteCheck;
   $('cap_go').onclick=makeCap;
   $('h_save').onclick=hSave;$('h_reset').onclick=hReset;hLoad();
   $('g_shuf').onclick=()=>{GSEED++;drawGallery()};
   $('galc').addEventListener('toggle',()=>{if($('galc').open)drawGallery()});
-  $('gal').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=GITEMS[+b.dataset.i];if(!x)return;setTpl(x.k);setTheme(x.th);window.scrollTo({top:0,behavior:'smooth'});A.toast('ডিজাইন লাগানো হয়েছে')};
+  $('gal').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const x=GITEMS[+b.dataset.i];if(!x)return;setTpl(x.k);setTheme(x.th);window.scrollTo({top:0,behavior:'smooth'});A.toast('Design applied')};
   $('b-prev').onclick=showPreview;$('pvx').onclick=()=>{$('pvm').hidden=true};$('pvm').addEventListener('click',e=>{if(e.target===$('pvm'))$('pvm').hidden=true});
-  $('cap_cp').onclick=()=>{const c=$('cap');if(!c.value)makeCap();c.select();try{navigator.clipboard.writeText(c.value);A.toast('কপি হয়েছে')}catch(e){document.execCommand('copy');A.toast('কপি হয়েছে')}};
-  $('sv_new').onclick=()=>{const n=prompt('ডিজাইনের নাম দিন','আমার ডিজাইন');if(!n)return;const a=getSaved();a.unshift({name:n.slice(0,30),state:getState()});putSaved(a.slice(0,12));showSaved();A.toast('সেভ হয়েছে')};
+  $('cap_cp').onclick=()=>{const c=$('cap');if(!c.value)makeCap();c.select();try{navigator.clipboard.writeText(c.value);A.toast('Copied')}catch(e){document.execCommand('copy');A.toast('Copied')}};
+  $('sv_new').onclick=()=>{const n=prompt('Design name','My design');if(!n)return;const a=getSaved();a.unshift({name:n.slice(0,30),state:getState()});putSaved(a.slice(0,12));showSaved();A.toast('Saved')};
   $('saved').onclick=e=>{
     const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]'),a=getSaved();
     if(l&&a[+l.dataset.load]){setState(a[+l.dataset.load].state);loadFonts()}

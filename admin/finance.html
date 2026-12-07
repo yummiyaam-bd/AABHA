@@ -71,73 +71,73 @@
 <div id="page">
 
   <section class="panel" style="margin-bottom:18px">
-    <div class="ph"><div><h2>Finance &amp; Accounting<span class="live" title="লাইভ"></span></h2><small id="plabel"></small></div></div>
+    <div class="ph"><div><h2>Finance &amp; Accounting<span class="live" title="Live"></span></h2><small id="plabel"></small></div></div>
     <div class="fx-ctl">
-      <select class="in" id="pm"><option value="month">মাসিক</option><option value="year">বাৎসরিক</option></select>
+      <select class="in" id="pm"><option value="month">Monthly</option><option value="year">Yearly</option></select>
       <input class="in" id="mo" type="month">
       <input class="in" id="yr" type="number" min="2020" max="2100" hidden>
       <select class="in" id="basis" style="max-width:240px">
-        <option value="all">আয়: বাতিল বাদে সব অর্ডার</option>
-        <option value="done">আয়: শুধু ডেলিভারড অর্ডার</option>
+        <option value="all">Revenue: all orders except cancelled</option>
+        <option value="done">Revenue: delivered orders only</option>
       </select>
       <button class="btn sm" id="csv" type="button">CSV</button>
     </div>
   </section>
 
   <section class="cards">
-    <div class="stat"><div class="top"><label>মোট আয়</label><div class="ic"><svg class="i"><use href="#i-trend"/></svg></div></div><b id="c_inc">৳0</b><span class="fx-d" id="d_inc"></span></div>
-    <div class="stat"><div class="top"><label>মোট ব্যয়</label><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div></div><b id="c_exp">৳0</b><span class="fx-d" id="d_exp"></span></div>
-    <div class="stat"><div class="top"><label>নিট লাভ / ক্ষতি</label><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div></div><b id="c_pro">৳0</b><span class="fx-d" id="d_pro"></span></div>
-    <div class="stat"><div class="top"><label>লাভের হার</label><div class="ic"><svg class="i"><use href="#i-check"/></svg></div></div><b id="c_mar">0%</b><div class="mbar"><i id="c_mbar"></i></div></div>
-    <div class="stat"><div class="top"><label>অর্ডার (আয়ে ধরা)</label><div class="ic"><svg class="i"><use href="#i-bag"/></svg></div></div><b id="c_n">0</b></div>
-    <div class="stat"><div class="top"><label>গড় অর্ডার মূল্য</label><div class="ic"><svg class="i"><use href="#i-doc"/></svg></div></div><b id="c_avg">৳0</b></div>
+    <div class="stat"><div class="top"><label>Total revenue</label><div class="ic"><svg class="i"><use href="#i-trend"/></svg></div></div><b id="c_inc">৳0</b><span class="fx-d" id="d_inc"></span></div>
+    <div class="stat"><div class="top"><label>Total expenses</label><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div></div><b id="c_exp">৳0</b><span class="fx-d" id="d_exp"></span></div>
+    <div class="stat"><div class="top"><label>Net profit / loss</label><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div></div><b id="c_pro">৳0</b><span class="fx-d" id="d_pro"></span></div>
+    <div class="stat"><div class="top"><label>Profit margin</label><div class="ic"><svg class="i"><use href="#i-check"/></svg></div></div><b id="c_mar">0%</b><div class="mbar"><i id="c_mbar"></i></div></div>
+    <div class="stat"><div class="top"><label>Orders (counted)</label><div class="ic"><svg class="i"><use href="#i-bag"/></svg></div></div><b id="c_n">0</b></div>
+    <div class="stat"><div class="top"><label>Avg order value</label><div class="ic"><svg class="i"><use href="#i-doc"/></svg></div></div><b id="c_avg">৳0</b></div>
   </section>
 
   <section class="panel" style="margin-bottom:18px">
-    <div class="ph"><div><h2>আয় বনাম ব্যয়</h2><small id="chsub"></small></div></div>
+    <div class="ph"><div><h2>Revenue vs expenses</h2><small id="chsub"></small></div></div>
     <div class="fx-ch" id="chart"></div>
-    <div class="fx-lg"><span><i class="g1"></i>আয়</span><span><i class="g2"></i>ব্যয়</span></div>
+    <div class="fx-lg"><span><i class="g1"></i>Revenue</span><span><i class="g2"></i>Expenses</span></div>
   </section>
 
   <div class="gx">
     <div>
       <section class="panel">
-        <div class="ph"><div><h2>আয়-ব্যয় বিবরণী</h2><small>Income Statement</small></div></div>
+        <div class="ph"><div><h2>Income statement</h2><small>Income Statement</small></div></div>
         <div class="fx-st" id="stmt"></div>
         <div class="fx-note" id="stnote"></div>
       </section>
 
       <section class="panel">
-        <div class="ph"><div><h2>নতুন ব্যয়</h2><small>যা খরচ হলো লিখে রাখুন</small></div></div>
+        <div class="ph"><div><h2>New expense</h2><small>যা খরচ হলো লিখে রাখুন</small></div></div>
         <form class="f" id="ef" style="padding:20px 24px" autocomplete="off">
-          <div><label>খাত</label><select class="in" id="e_kind"></select></div>
-          <div><label>টাকা (৳) *</label><input class="in" id="e_amt" type="number" min="1" step="1" required></div>
-          <div><label>তারিখ</label><input class="in" id="e_date" type="date"></div>
-          <div><label>নোট</label><input class="in" id="e_note" maxlength="120" placeholder="যেমন: Steadfast কুরিয়ার"></div>
-          <button class="btn" type="submit" id="esv"><svg class="i"><use href="#i-plus"/></svg>যোগ করুন</button>
+          <div><label>Category</label><select class="in" id="e_kind"></select></div>
+          <div><label>Amount (৳) *</label><input class="in" id="e_amt" type="number" min="1" step="1" required></div>
+          <div><label>Date</label><input class="in" id="e_date" type="date"></div>
+          <div><label>Note</label><input class="in" id="e_note" maxlength="120" placeholder="e.g. Steadfast courier"></div>
+          <button class="btn" type="submit" id="esv"><svg class="i"><use href="#i-plus"/></svg>Add</button>
         </form>
       </section>
     </div>
 
     <div>
       <section class="panel">
-        <div class="ph"><div><h2>ব্যয়ের খাত</h2><small>কোথায় কত খরচ</small></div></div>
+        <div class="ph"><div><h2>Expense categories</h2><small>কোথায় কত খরচ</small></div></div>
         <div id="bkd" style="padding:18px 24px 4px"></div>
       </section>
 
       <section class="panel">
-        <div class="ph"><div><h2 id="ledt">দৈনিক হিসাব</h2><small>আয়, ব্যয় ও লাভ</small></div></div>
+        <div class="ph"><div><h2 id="ledt">Daily ledger</h2><small>আয়, ব্যয় ও লাভ</small></div></div>
         <div class="tw"><table style="min-width:520px">
-          <thead><tr><th id="lh">তারিখ</th><th>আয়</th><th>ব্যয়</th><th>লাভ</th></tr></thead>
-          <tbody id="led"><tr><td colspan="4" class="empty">লোড হচ্ছে...</td></tr></tbody>
+          <thead><tr><th id="lh">Date</th><th>Revenue</th><th>Expenses</th><th>Profit</th></tr></thead>
+          <tbody id="led"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody>
         </table></div>
       </section>
 
       <section class="panel">
-        <div class="ph"><div><h2>ব্যয়ের তালিকা</h2><small>প্রতিটি এন্ট্রি</small></div></div>
+        <div class="ph"><div><h2>Expense list</h2><small>প্রতিটি এন্ট্রি</small></div></div>
         <div class="tw"><table style="min-width:520px">
-          <thead><tr><th>তারিখ</th><th>খাত</th><th>টাকা</th><th></th></tr></thead>
-          <tbody id="rows"><tr><td colspan="4" class="empty">লোড হচ্ছে...</td></tr></tbody>
+          <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="rows"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody>
         </table></div>
       </section>
     </div>
@@ -146,7 +146,7 @@
 
 <script>
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc, ic=A.ic;
-const KINDS=[['Courier','কুরিয়ার'],['Packaging','প্যাকেজিং'],['Marketing','বিজ্ঞাপন'],['Rent','ভাড়া'],['Salary','বেতন'],['Utilities','বিল'],['Purchase','মাল কেনা'],['Other','অন্যান্য']];
+const KINDS=[['Courier','Courier'],['Packaging','Packaging'],['Marketing','Marketing'],['Rent','Rent'],['Salary','Salary'],['Utilities','Utilities'],['Purchase','Purchases'],['Other','Other']];
 const KL={};KINDS.forEach(k=>KL[k[0]]=k[1]);
 const kl=k=>KL[k]||k;
 const DONE=['delivered','completed','paid','done'];
@@ -157,7 +157,7 @@ const cls=n=>n>=0?'pos':'neg';
 let CO=[],CE=[],PO=[],PE=[],R=null,BK=[],SUM=null;
 
 const now=new Date();
-$('e_kind').innerHTML=KINDS.map(k=>`<option value="${k[0]}">${k[1]} (${k[0]})</option>`).join('');
+$('e_kind').innerHTML=KINDS.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('');
 $('e_date').value=ymd(now);
 $('mo').value=ymd(now).slice(0,7);
 $('yr').value=now.getFullYear();
@@ -187,8 +187,8 @@ async function load(){
     CE=E.filter(x=>x.spent_on>=ymd(R.from));PE=E.filter(x=>x.spent_on<ymd(R.from));
   }catch(err){
     const m=esc(err.message||err);
-    $('rows').innerHTML=`<tr><td colspan="4" class="empty" style="color:#b83b4a">ডেটা লোড হয়নি: ${m}</td></tr>`;
-    $('led').innerHTML=`<tr><td colspan="4" class="empty" style="color:#b83b4a">ডেটা লোড হয়নি: ${m}</td></tr>`;return;
+    $('rows').innerHTML=`<tr><td colspan="4" class="empty" style="color:#b83b4a">Failed to load: ${m}</td></tr>`;
+    $('led').innerHTML=`<tr><td colspan="4" class="empty" style="color:#b83b4a">Failed to load: ${m}</td></tr>`;return;
   }
   paint();
 }
@@ -202,7 +202,7 @@ function delta(el,cur,prev,goodUp){
   if(!prev){el.textContent='';return}
   const p=Math.round((cur-prev)/Math.abs(prev)*100),up=p>=0,good=goodUp?up:!up;
   el.className='fx-d '+(good?'fx-up':'fx-dn');
-  el.textContent=(up?'▲ ':'▼ ')+Math.abs(p)+'% '+(isYear()?'আগের বছরের তুলনায়':'আগের মাসের তুলনায়');
+  el.textContent=(up?'▲ ':'▼ ')+Math.abs(p)+'% '+(isYear()?'vs last year':'vs last month');
 }
 
 function buckets(io,E){
@@ -217,7 +217,7 @@ function buckets(io,E){
 function paint(){
   const yr=isYear();
   const c=calc(CO,CE),p=calc(PO,PE);SUM=c;
-  const label=yr?R.from.getFullYear()+' সাল':R.from.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  const label=yr?R.from.getFullYear():R.from.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
   $('plabel').textContent=label;
   $('c_inc').textContent=M(c.inc);$('c_exp').textContent=M(c.exp);
   $('c_pro').textContent=M(c.profit);$('c_pro').className=cls(c.profit);
@@ -229,30 +229,30 @@ function paint(){
   /* chart + daily ledger */
   BK=buckets(c.io,CE);
   const mx=Math.max(1,...BK.map(b=>Math.max(b.inc,b.exp)));
-  $('chsub').textContent=yr?'মাস অনুযায়ী':'দিন অনুযায়ী';
-  $('chart').innerHTML=BK.map(b=>`<div title="${esc(b.l)} — আয় ${M(b.inc)}, ব্যয় ${M(b.exp)}"><div class="pr"><i class="a" style="height:${b.inc?Math.max(3,b.inc/mx*100):0}%"></i><i class="b" style="height:${b.exp?Math.max(3,b.exp/mx*100):0}%"></i></div><span>${esc(b.l)}</span></div>`).join('');
-  $('ledt').textContent=yr?'মাসিক হিসাব':'দৈনিক হিসাব';$('lh').textContent=yr?'মাস':'তারিখ';
+  $('chsub').textContent=yr?'By month':'By day';
+  $('chart').innerHTML=BK.map(b=>`<div title="${esc(b.l)} — Revenue ${M(b.inc)}, Expenses ${M(b.exp)}"><div class="pr"><i class="a" style="height:${b.inc?Math.max(3,b.inc/mx*100):0}%"></i><i class="b" style="height:${b.exp?Math.max(3,b.exp/mx*100):0}%"></i></div><span>${esc(b.l)}</span></div>`).join('');
+  $('ledt').textContent=yr?'Monthly ledger':'Daily ledger';$('lh').textContent=yr?'Month':'Date';
   const act=BK.filter(b=>b.inc||b.exp);
-  $('led').innerHTML=act.length?act.map(b=>`<tr><td>${esc(b.l)}${yr?'':' '+esc(R.from.toLocaleDateString('en-GB',{month:'short'}))}</td><td>${M(b.inc)}${b.n?`<div class="sub">${b.n} অর্ডার</div>`:''}</td><td>${M(b.exp)}</td><td class="${cls(b.inc-b.exp)}"><b>${M(b.inc-b.exp)}</b></td></tr>`).join('')
-   +`<tr><td><b>মোট</b></td><td><b>${M(c.inc)}</b></td><td><b>${M(c.exp)}</b></td><td class="${cls(c.profit)}"><b>${M(c.profit)}</b></td></tr>`
-   :'<tr><td colspan="4" class="empty">এই সময়ে কোনো আয় বা ব্যয় নেই।</td></tr>';
+  $('led').innerHTML=act.length?act.map(b=>`<tr><td>${esc(b.l)}${yr?'':' '+esc(R.from.toLocaleDateString('en-GB',{month:'short'}))}</td><td>${M(b.inc)}${b.n?`<div class="sub">${b.n} orders</div>`:''}</td><td>${M(b.exp)}</td><td class="${cls(b.inc-b.exp)}"><b>${M(b.inc-b.exp)}</b></td></tr>`).join('')
+   +`<tr><td><b>Total</b></td><td><b>${M(c.inc)}</b></td><td><b>${M(c.exp)}</b></td><td class="${cls(c.profit)}"><b>${M(c.profit)}</b></td></tr>`
+   :'<tr><td colspan="4" class="empty">No revenue or expenses in this period.</td></tr>';
 
   /* expense breakdown */
   const by={};CE.forEach(x=>by[x.kind]=(by[x.kind]||0)+Number(x.amount));
   const ks=Object.keys(by).sort((a,b)=>by[b]-by[a]);
   $('bkd').innerHTML=ks.length?ks.map(k=>{const pc=c.exp?Math.round(by[k]/c.exp*100):0;
-    return `<div class="bk"><div class="bkh"><span>${esc(kl(k))}</span><span>${M(by[k])} · ${pc}%</span></div><div class="bkb"><i style="width:${pc}%"></i></div></div>`}).join(''):'<div class="empty">কোনো ব্যয় নেই।</div>';
+    return `<div class="bk"><div class="bkh"><span>${esc(kl(k))}</span><span>${M(by[k])} · ${pc}%</span></div><div class="bkb"><i style="width:${pc}%"></i></div></div>`}).join(''):'<div class="empty">No expenses.</div>';
 
   /* income statement */
   const canc=CO.filter(o=>o.status==='cancelled').length,skip=CO.length-canc-c.n;
   $('stmt').innerHTML=
-   `<div class="h">আয় (Revenue)</div>`+
-   `<div><span>বিক্রয় (${c.n} অর্ডার)</span><b>${M(c.inc)}</b></div>`+
-   `<div class="t"><span>মোট আয়</span><b>${M(c.inc)}</b></div>`+
-   `<div class="h">ব্যয় (Expenses)</div>`+
-   (ks.length?ks.map(k=>`<div><span>${esc(kl(k))}</span><b>${M(by[k])}</b></div>`).join(''):'<div><span>কোনো ব্যয় নেই</span><b>৳0</b></div>')+
-   `<div class="t"><span>মোট ব্যয়</span><b>${M(c.exp)}</b></div>`+
-   `<div class="big"><span>${c.profit>=0?'নিট লাভ':'নিট ক্ষতি'}</span><b class="${cls(c.profit)}">${M(c.profit)}</b></div>`;
+   `<div class="h">Revenue</div>`+
+   `<div><span>Sales (${c.n} orders)</span><b>${M(c.inc)}</b></div>`+
+   `<div class="t"><span>Total revenue</span><b>${M(c.inc)}</b></div>`+
+   `<div class="h">Expenses</div>`+
+   (ks.length?ks.map(k=>`<div><span>${esc(kl(k))}</span><b>${M(by[k])}</b></div>`).join(''):'<div><span>No expenses</span><b>৳0</b></div>')+
+   `<div class="t"><span>Total expenses</span><b>${M(c.exp)}</b></div>`+
+   `<div class="big"><span>${c.profit>=0?'Net profit':'Net loss'}</span><b class="${cls(c.profit)}">${M(c.profit)}</b></div>`;
   $('stnote').textContent='বাতিল অর্ডার '+canc+' টা হিসাবে ধরা হয়নি'+(skip>0?'; ডেলিভারড হয়নি এমন '+skip+' টা অর্ডার আয়ে ধরা হয়নি।':'।');
 
   /* expense list */
@@ -261,13 +261,13 @@ function paint(){
     <td><b>${esc(kl(x.kind))}</b>${x.note?`<div class="sub">${esc(x.note)}</div>`:''}</td>
     <td><b>${A.money(x.amount)}</b></td>
     <td><button class="btn d sm" data-d="${esc(x.id)}">${ic('trash')}</button></td></tr>`).join('')
-    :'<tr><td colspan="4" class="empty">এই সময়ে কোনো ব্যয় নেই।</td></tr>';
+    :'<tr><td colspan="4" class="empty">No expenses in this period.</td></tr>';
 }
 
 function csv(){
   if(!BK.length)return;
-  const rows=[[isYear()?'মাস':'তারিখ','আয়','ব্যয়','লাভ']].concat(BK.filter(b=>b.inc||b.exp).map(b=>[b.l,b.inc,b.exp,b.inc-b.exp]));
-  if(SUM)rows.push(['মোট',SUM.inc,SUM.exp,SUM.profit]);
+  const rows=[[isYear()?'Month':'Date','Revenue','Expenses','Profit']].concat(BK.filter(b=>b.inc||b.exp).map(b=>[b.l,b.inc,b.exp,b.inc-b.exp]));
+  if(SUM)rows.push(['Total',SUM.inc,SUM.exp,SUM.profit]);
   const t='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='finance-'+(isYear()?$('yr').value:$('mo').value)+'.csv';a.click();
 }
@@ -280,13 +280,13 @@ $('csv').onclick=csv;
 $('ef').onsubmit=async e=>{
   e.preventDefault();
   const amt=+$('e_amt').value;
-  if(!(amt>0)){A.toast('সঠিক টাকা দিন');return}
+  if(!(amt>0)){A.toast('Enter a valid amount');return}
   const date=$('e_date').value||ymd(new Date());
   const btn=$('esv');btn.disabled=true;
   const r=await sb.from('expenses').insert({kind:$('e_kind').value,amount:amt,note:$('e_note').value.trim(),spent_on:date,by:A.user.id});
   btn.disabled=false;
-  if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}
-  A.toast('ব্যয় যোগ হয়েছে');
+  if(r.error){A.toast('Save failed: '+r.error.message);return}
+  A.toast('Expense added');
   $('e_amt').value='';$('e_note').value='';
   if(isYear())$('yr').value=date.slice(0,4);else $('mo').value=date.slice(0,7);
   load();
@@ -294,10 +294,10 @@ $('ef').onsubmit=async e=>{
 
 $('rows').onclick=async e=>{
   const b=e.target.closest('[data-d]');if(!b)return;
-  if(!confirm('এই ব্যয় মুছে ফেলবেন?'))return;
+  if(!confirm('Delete this expense?'))return;
   const r=await sb.from('expenses').delete().eq('id',b.dataset.d);
-  if(r.error){A.toast('মোছা যায়নি: '+r.error.message);return}
-  A.toast('মুছে ফেলা হয়েছে');load();
+  if(r.error){A.toast('Delete failed: '+r.error.message);return}
+  A.toast('Deleted');load();
 };
 
 Admin.boot({key:'finance',title:'Finance & Accounting',perm:'expenses',ready:async()=>{A.onRefresh=load;await load()}});

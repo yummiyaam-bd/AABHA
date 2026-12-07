@@ -70,14 +70,14 @@
 </head>
 <body>
 <div id="page">
-  <div class="banner" id="rb" hidden><b>নতুন পাসওয়ার্ড সেট করুন।</b> রিসেট লিংক থেকে এসেছেন, তাই পুরনো পাসওয়ার্ড লাগবে না।</div>
+  <div class="banner" id="rb" hidden><b>Set a new password.</b> রিসেট লিংক থেকে এসেছেন, তাই পুরনো পাসওয়ার্ড লাগবে না।</div>
   <div class="tabs2" id="tabs"></div>
 
   <!-- ===== প্রোফাইল ===== -->
   <section class="sec" id="s-profile">
     <div class="g3">
       <div class="panel">
-        <div class="ph"><div><h2>আমার প্রোফাইল</h2><small>এই ইমেইল দিয়েই লগইন করেন</small></div></div>
+        <div class="ph"><div><h2>My profile</h2><small>এই ইমেইল দিয়েই লগইন করেন</small></div></div>
         <div class="pad">
           <div class="who"><div class="av" id="av">A</div><div><b id="em">—</b><div class="sub" id="ls"></div></div></div>
           <div id="bdg"></div>
@@ -85,24 +85,24 @@
       </div>
 
       <div class="panel">
-        <div class="ph"><div><h2>পাসওয়ার্ড বদলান</h2><small>যতবার ইচ্ছা বদলাতে পারবেন</small></div></div>
+        <div class="ph"><div><h2>Change password</h2><small>যতবার ইচ্ছা বদলাতে পারবেন</small></div></div>
         <form class="pad" id="pf" autocomplete="off">
           <div class="msg" id="pm" role="alert"></div>
-          <div class="fld" id="curw"><label for="cur">বর্তমান পাসওয়ার্ড</label><input class="in" type="password" id="cur" autocomplete="current-password"><button type="button" class="eye" data-t="cur" aria-label="দেখান">👁</button></div>
-          <div class="fld"><label for="n1">নতুন পাসওয়ার্ড</label><input class="in" type="password" id="n1" autocomplete="new-password"><button type="button" class="eye" data-t="n1" aria-label="দেখান">👁</button></div>
+          <div class="fld" id="curw"><label for="cur">Current password</label><input class="in" type="password" id="cur" autocomplete="current-password"><button type="button" class="eye" data-t="cur" aria-label="Show">👁</button></div>
+          <div class="fld"><label for="n1">New password</label><input class="in" type="password" id="n1" autocomplete="new-password"><button type="button" class="eye" data-t="n1" aria-label="Show">👁</button></div>
           <div class="meter"><i id="mt"></i></div>
           <p class="hint" id="mh">কমপক্ষে ১০ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশান। ইন্টারনেটে ফাঁস হওয়া পাসওয়ার্ড আমরা নিজে থেকেই আটকে দেব।</p>
-          <div class="fld"><label for="n2">নতুন পাসওয়ার্ড আবার</label><input class="in" type="password" id="n2" autocomplete="new-password"></div>
-          <button class="btn" id="pb" type="submit">পাসওয়ার্ড বদলান</button>
+          <div class="fld"><label for="n2">Confirm new password</label><input class="in" type="password" id="n2" autocomplete="new-password"></div>
+          <button class="btn" id="pb" type="submit">Change password</button>
         </form>
       </div>
 
       <div class="panel">
-        <div class="ph"><div><h2>ইমেইল বদলান</h2><small>নতুন ইমেইলে কনফার্মেশন লিংক যাবে</small></div></div>
+        <div class="ph"><div><h2>Change email</h2><small>নতুন ইমেইলে কনফার্মেশন লিংক যাবে</small></div></div>
         <form class="pad" id="ef" autocomplete="off">
           <div class="msg" id="mm" role="alert"></div>
-          <div class="fld"><label for="ne">নতুন ইমেইল</label><input class="in" type="email" id="ne" placeholder="new@example.com" required></div>
-          <button class="btn" id="eb" type="submit">ইমেইল বদলান</button>
+          <div class="fld"><label for="ne">New email</label><input class="in" type="email" id="ne" placeholder="new@example.com" required></div>
+          <button class="btn" id="eb" type="submit">Change email</button>
           <p class="hint" style="margin-top:10px">লিংকে ক্লিক না করা পর্যন্ত পুরনো ইমেইলই চলবে।</p>
         </form>
       </div>
@@ -112,66 +112,66 @@
   <!-- ===== সিকিউরিটি ===== -->
   <section class="sec" id="s-security">
     <div class="panel">
-      <div class="ph"><div><h2>সিকিউরিটি স্কোর</h2><small>আপনার অ্যাকাউন্ট কতটা সুরক্ষিত</small></div><button class="txtbtn" id="sc-r">↻ আবার দেখুন</button></div>
+      <div class="ph"><div><h2>Security score</h2><small>আপনার অ্যাকাউন্ট কতটা সুরক্ষিত</small></div><button class="txtbtn" id="sc-r">↻ Recheck</button></div>
       <div class="pad"><div class="score"><div class="ring" id="ring"><b id="rv">0</b></div><ul class="chk2" id="chk"></ul></div></div>
     </div>
     <div class="g3">
       <div class="panel">
-        <div class="ph"><div><h2>টু-ফ্যাক্টর (2FA)</h2><small>পাসওয়ার্ডের পরে মোবাইল অ্যাপের ৬ ডিজিট কোড</small></div><span class="bdg" id="mfa-b">বন্ধ</span></div>
+        <div class="ph"><div><h2>Two-factor (2FA)</h2><small>পাসওয়ার্ডের পরে মোবাইল অ্যাপের ৬ ডিজিট কোড</small></div><span class="bdg" id="mfa-b">Off</span></div>
         <div class="pad" id="mfa-box"></div>
       </div>
       <div class="panel">
-        <div class="ph"><div><h2>অটো লগআউট</h2><small>কিছু না করে বসে থাকলে নিজে থেকে বের হয়ে যাবে</small></div></div>
+        <div class="ph"><div><h2>Auto logout</h2><small>কিছু না করে বসে থাকলে নিজে থেকে বের হয়ে যাবে</small></div></div>
         <div class="pad">
-          <label class="lb" for="idle">এই ডিভাইসে নিষ্ক্রিয় থাকলে লগআউট</label>
-          <select class="in" id="idle"><option value="15">১৫ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">১ ঘণ্টা (ডিফল্ট)</option><option value="120">২ ঘণ্টা</option><option value="480">৮ ঘণ্টা</option><option value="0">কখনো না (নিরাপদ নয়)</option></select>
+          <label class="lb" for="idle">Logout when idle on this device</label>
+          <select class="in" id="idle"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour (default)</option><option value="120">2 hours</option><option value="480">8 hours</option><option value="0">Never (not safe)</option></select>
           <p class="hint" style="margin-top:10px">ফোন বা কম্পিউটার হারিয়ে গেলে বা কেউ হাতে পেলে এটা বাঁচাবে। প্রতিটা ডিভাইসে আলাদা করে ঠিক করতে হয়।</p>
         </div>
       </div>
       <div class="panel">
-        <div class="ph"><div><h2>সব ডিভাইস থেকে লগআউট</h2><small>সন্দেহ হলে এটা চাপুন</small></div></div>
+        <div class="ph"><div><h2>Logout from all devices</h2><small>সন্দেহ হলে এটা চাপুন</small></div></div>
         <div class="pad">
           <p class="hint">কেউ আপনার পাসওয়ার্ড জেনে গেছে মনে হলে আগে এটা চাপুন, তারপর পাসওয়ার্ড বদলান।</p>
-          <button class="btn d" id="lo2">সব ডিভাইস থেকে লগআউট</button>
+          <button class="btn d" id="lo2">Logout from all devices</button>
         </div>
       </div>
     </div>
     <div class="panel">
-      <div class="ph"><div><h2>লগইন ও সিকিউরিটি অ্যাক্টিভিটি</h2><small id="lg-s">সাম্প্রতিক ৩০টা ঘটনা</small></div><button class="txtbtn" id="lg-r">↻</button></div>
-      <div id="lg-box"><div class="empty">লোড হচ্ছে...</div></div>
+      <div class="ph"><div><h2>Login & security activity</h2><small id="lg-s">Latest 30 events</small></div><button class="txtbtn" id="lg-r">↻</button></div>
+      <div id="lg-box"><div class="empty">Loading...</div></div>
     </div>
   </section>
 
   <!-- ===== স্টাফ ===== -->
   <section class="sec" id="s-staff">
-    <div class="panel" id="st-no" hidden><div class="empty">স্টাফ ম্যানেজ করার অনুমতি শুধু অ্যাডমিনের আছে।</div></div>
+    <div class="panel" id="st-no" hidden><div class="empty">Only admins can manage staff.</div></div>
     <div id="st-wrap" hidden><iframe class="fr2" id="stf" title="Staff" loading="lazy"></iframe></div>
   </section>
 
   <!-- ===== ডাটাবেস ও ব্যাকআপ ===== -->
   <section class="sec" id="s-db">
-    <div class="panel" id="db-no" hidden><div class="empty">এই অংশ শুধু অ্যাডমিনের জন্য।</div></div>
+    <div class="panel" id="db-no" hidden><div class="empty">This section is admin only.</div></div>
     <div id="db-wrap" hidden>
       <div class="panel">
-        <div class="ph"><div><h2>সিকিউরিটি অডিট</h2><small>ডাটাবেস, কী আর সেটিং এর ঝুঁকি খুঁজে দেয়</small></div><button class="btn sm" id="au-go">▶ অডিট চালান</button></div>
-        <div class="pad" id="au-out"><p class="hint">"অডিট চালান" চাপুন। ডাটাবেসের কোন টেবিলে RLS বন্ধ, কোন নিয়ম সবাইকে লেখার সুযোগ দিচ্ছে আর সাইটের কোডে ভুল করে গোপন কী আছে কিনা, সব দেখাবে।</p></div>
+        <div class="ph"><div><h2>Security audit</h2><small>ডাটাবেস, কী আর সেটিং এর ঝুঁকি খুঁজে দেয়</small></div><button class="btn sm" id="au-go">▶ Run audit</button></div>
+        <div class="pad" id="au-out"><p class="hint">"Run audit" চাপুন। ডাটাবেসের কোন টেবিলে RLS বন্ধ, কোন নিয়ম সবাইকে লেখার সুযোগ দিচ্ছে আর সাইটের কোডে ভুল করে গোপন কী আছে কিনা, সব দেখাবে।</p></div>
       </div>
       <div class="g3">
         <div class="panel">
-          <div class="ph"><div><h2>ডাটা ব্যাকআপ</h2><small>সব তথ্য একটা ফাইলে নামান</small></div></div>
+          <div class="ph"><div><h2>Data backup</h2><small>সব তথ্য একটা ফাইলে নামান</small></div></div>
           <div class="pad">
-            <label class="lb" for="bk-t">টেবিলের নাম (কমা দিয়ে)</label>
+            <label class="lb" for="bk-t">Table names (comma separated)</label>
             <textarea class="in" id="bk-t" rows="3">orders,order_items,products,customers,expenses,site_banners,crm_notes,support_messages,mk_coupons,notifications,staff</textarea>
-            <div class="row" style="margin-top:10px"><button class="btn" id="bk-go">⬇ ব্যাকআপ নামান (JSON)</button></div>
+            <div class="row" style="margin-top:10px"><button class="btn" id="bk-go">⬇ Download backup (JSON)</button></div>
             <div class="msg" id="bk-m" style="margin-top:10px"></div>
             <p class="hint">যে টেবিল পাওয়া যায় না বা অনুমতি নেই সেটা বাদ যাবে। সপ্তাহে একবার নামিয়ে নিরাপদ জায়গায় রাখুন।</p>
           </div>
         </div>
         <div class="panel">
-          <div class="ph"><div><h2>ডাটাবেস সেটআপ (একবার)</h2><small>লগ আর অডিট চালু করতে</small></div></div>
+          <div class="ph"><div><h2>Database setup (one time)</h2><small>লগ আর অডিট চালু করতে</small></div></div>
           <div class="pad">
             <p class="hint">Supabase → SQL Editor এ এই কোডটা একবার Run করুন। এরপর লগইন অ্যাক্টিভিটি আর সিকিউরিটি অডিট কাজ করবে।</p>
-            <div class="row"><button class="btn sm g" id="sq-cp">📋 SQL কপি</button></div>
+            <div class="row"><button class="btn sm g" id="sq-cp">📋 Copy SQL</button></div>
             <div class="sqlb" id="sq-box"></div>
           </div>
         </div>
@@ -182,11 +182,11 @@
   <!-- ===== চেহারা ===== -->
   <section class="sec" id="s-look">
     <div class="panel">
-      <div class="ph"><div><h2>থিম (২০টা)</h2><small>পুরো প্যানেলের রং: ব্যাকগ্রাউন্ড, বাটন আর হাইলাইট</small></div><button class="txtbtn" id="th-reset">↺ ডিফল্ট</button></div>
+      <div class="ph"><div><h2>Theme (20)</h2><small>পুরো প্যানেলের রং: ব্যাকগ্রাউন্ড, বাটন আর হাইলাইট</small></div><button class="txtbtn" id="th-reset">↺ Default</button></div>
       <div class="pad"><div class="acc" id="acc"></div></div>
     </div>
     <div class="panel">
-      <div class="ph"><div><h2>সাইডবার রং (২০টা)</h2><small>বাম পাশের মেনুর রং আলাদা করে বাছুন। থিমের সাথে মিলতে হবে না</small></div><button class="txtbtn" id="sb-reset">↺ ডিফল্ট</button></div>
+      <div class="ph"><div><h2>Sidebar color (20)</h2><small>বাম পাশের মেনুর রং আলাদা করে বাছুন। থিমের সাথে মিলতে হবে না</small></div><button class="txtbtn" id="sb-reset">↺ Default</button></div>
       <div class="pad"><div class="acc" id="sbacc"></div></div>
     </div>
   </section>
@@ -237,7 +237,7 @@ function human(e){const t=String(e&&e.message||e);
   if(/not enabled|disabled|MFA/i.test(t))return'Supabase এ MFA চালু নেই: Authentication → Multi-Factor এ TOTP চালু করুন।';
   return'হয়নি: '+t}
 async function slog(event,detail){try{await sb.from('security_events').insert({event,detail:detail||null,email:A.user.email,ua:navigator.userAgent.slice(0,200)})}catch(e){}}
-function copy(txt,ok){try{navigator.clipboard.writeText(txt).then(()=>A.toast(ok||'কপি হয়েছে'))}catch(e){A.toast('কপি করা যায়নি')}}
+function copy(txt,ok){try{navigator.clipboard.writeText(txt).then(()=>A.toast(ok||'Copied'))}catch(e){A.toast('Copy failed')}}
 async function pwned(p){ /* ফাঁস হওয়া পাসওয়ার্ডের তালিকা (k-anonymity: পুরো পাসওয়ার্ড কোথাও যায় না) */
   try{
     const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p));
@@ -247,11 +247,11 @@ async function pwned(p){ /* ফাঁস হওয়া পাসওয়া�
     for(const l of t.split('\n')){const [s,c]=l.trim().split(':');if(s===suf)return +c||0}return 0;
   }catch(e){return -1}
 }
-const EV={login:'লগইন',mfa_ok:'২FA কোড দিয়ে লগইন',password_change:'পাসওয়ার্ড বদলানো',email_change:'ইমেইল বদলের অনুরোধ',mfa_on:'২FA চালু',mfa_off:'২FA বন্ধ',logout_all:'সব ডিভাইস থেকে লগআউট',backup:'ব্যাকআপ নামানো',audit:'সিকিউরিটি অডিট চালানো'};
+const EV={login:'Login',mfa_ok:'Login with 2FA code',password_change:'Password changed',email_change:'Email change requested',mfa_on:'2FA enabled',mfa_off:'2FA disabled',logout_all:'Logout from all devices',backup:'Backup downloaded',audit:'Security audit run'};
 function dev(ua){ua=ua||'';const os=/Android/i.test(ua)?'Android':/iPhone|iPad/i.test(ua)?'iPhone/iPad':/Windows/i.test(ua)?'Windows':/Mac/i.test(ua)?'Mac':/Linux/i.test(ua)?'Linux':'?';const br=/Edg\//.test(ua)?'Edge':/Firefox/i.test(ua)?'Firefox':/Chrome/i.test(ua)?'Chrome':/Safari/i.test(ua)?'Safari':'';return os+(br?' · '+br:'')}
 
 /* ---------- ট্যাব ---------- */
-const TABS=[['profile','👤 প্রোফাইল'],['security','🔐 সিকিউরিটি'],['staff','👥 স্টাফ'],['db','🛡 ডাটাবেস ও ব্যাকআপ'],['look','🎨 চেহারা']];
+const TABS=[['profile','👤 Profile'],['security','🔐 Security'],['staff','👥 Staff'],['db','🛡 Database & Backup'],['look','🎨 Appearance']];
 function openTab(k){
   if(!TABS.some(t=>t[0]===k))k='profile';
   document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+k));
@@ -277,17 +277,17 @@ async function mfaLoad(){
 }
 function mfaRender(all){
   const b=$('mfa-b'),box=$('mfa-box');
-  b.textContent=MFA?'চালু':'বন্ধ';b.className='bdg'+(MFA?' ok':'');
+  b.textContent=MFA?'On':'Off';b.className='bdg'+(MFA?' ok':'');
   if(MFA){
-    box.innerHTML='<p class="hint">২FA চালু আছে। এখন থেকে লগইনের সময় অথেনটিকেটর অ্যাপের কোড লাগবে।</p><div class="msg" id="mf-m"></div><button class="btn d" id="mf-off">২FA বন্ধ করুন</button>';
+    box.innerHTML='<p class="hint">২FA চালু আছে। এখন থেকে লগইনের সময় অথেনটিকেটর অ্যাপের কোড লাগবে।</p><div class="msg" id="mf-m"></div><button class="btn d" id="mf-off">Turn off 2FA</button>';
     $('mf-off').onclick=async()=>{
       if(!confirm('২FA বন্ধ করলে অ্যাকাউন্ট কম সুরক্ষিত হবে। বন্ধ করবেন?'))return;
       const r=await sb.auth.mfa.unenroll({factorId:MFA.id});
       if(r.error)return say('mf-m',human(r.error));
-      slog('mfa_off');A.toast('২FA বন্ধ হয়েছে');mfaLoad();secScore();
+      slog('mfa_off');A.toast('2FA turned off');mfaLoad();secScore();
     };
   }else{
-    box.innerHTML='<p class="hint">Google Authenticator, Microsoft Authenticator বা Authy ইনস্টল করুন, তারপর নিচের বাটন চেপে QR স্ক্যান করুন।</p><div class="msg" id="mf-m"></div><button class="btn" id="mf-on">২FA চালু করুন</button>';
+    box.innerHTML='<p class="hint">Google Authenticator, Microsoft Authenticator বা Authy ইনস্টল করুন, তারপর নিচের বাটন চেপে QR স্ক্যান করুন।</p><div class="msg" id="mf-m"></div><button class="btn" id="mf-on">Turn on 2FA</button>';
     $('mf-on').onclick=()=>mfaEnroll(all);
   }
 }
@@ -298,13 +298,13 @@ async function mfaEnroll(all){
     const e=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'AABHA '+Date.now()});
     if(e.error)throw e.error;
     const id=e.data.id,qr=e.data.totp.qr_code,sec=e.data.totp.secret;
-    box.innerHTML='<p class="hint"><b>ধাপ ১:</b> অ্যাপ দিয়ে QR স্ক্যান করুন।</p><div class="qr"><img alt="QR" src="'+esc(qr)+'"></div><p class="hint">স্ক্যান না হলে এই কোড অ্যাপে হাতে লিখুন:</p><div class="code">'+esc(sec)+'</div><p class="hint" style="margin-top:12px"><b>ধাপ ২:</b> অ্যাপে যে ৬ ডিজিট দেখাচ্ছে সেটা দিন।</p><div class="msg" id="mf-m"></div><input class="in" id="mf-c" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"><div class="row" style="margin-top:10px"><button class="btn" id="mf-v">নিশ্চিত করুন</button><button class="btn g" id="mf-x">বাতিল</button></div>';
+    box.innerHTML='<p class="hint"><b>ধাপ ১:</b> অ্যাপ দিয়ে QR স্ক্যান করুন।</p><div class="qr"><img alt="QR" src="'+esc(qr)+'"></div><p class="hint">স্ক্যান না হলে এই কোড অ্যাপে হাতে লিখুন:</p><div class="code">'+esc(sec)+'</div><p class="hint" style="margin-top:12px"><b>ধাপ ২:</b> অ্যাপে যে ৬ ডিজিট দেখাচ্ছে সেটা দিন।</p><div class="msg" id="mf-m"></div><input class="in" id="mf-c" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"><div class="row" style="margin-top:10px"><button class="btn" id="mf-v">Confirm</button><button class="btn g" id="mf-x">Cancel</button></div>';
     $('mf-x').onclick=async()=>{await sb.auth.mfa.unenroll({factorId:id});mfaLoad()};
     $('mf-v').onclick=async()=>{
       const code=$('mf-c').value.trim();if(!/^\d{6}$/.test(code))return say('mf-m','৬ ডিজিটের কোড দিন।');
       const v=await sb.auth.mfa.challengeAndVerify({factorId:id,code});
       if(v.error)return say('mf-m','কোড মেলেনি, আবার চেষ্টা করুন।');
-      slog('mfa_on');A.toast('২FA চালু হয়েছে');mfaLoad();secScore();
+      slog('mfa_on');A.toast('2FA turned on');mfaLoad();secScore();
     };
   }catch(err){say('mf-m',human(err))}
 }
@@ -316,18 +316,18 @@ async function logLoad(){
     box.innerHTML='<div class="pad"><div class="msg warn" style="display:block">লগ এখনো চালু হয়নি। "ডাটাবেস ও ব্যাকআপ" ট্যাবের SQL টা Supabase এ একবার Run করুন।</div></div>';return;
   }
   LOGOK=true;
-  if(!r.data.length){box.innerHTML='<div class="empty">এখনো কোনো ঘটনা নেই।</div>';return}
-  box.innerHTML='<div class="tw"><table style="min-width:520px"><thead><tr><th>সময়</th><th>ঘটনা</th><th>কে</th><th>ডিভাইস</th></tr></thead><tbody>'+r.data.map(x=>'<tr><td>'+esc(A.fmtDate(x.created_at))+'</td><td>'+esc(EV[x.event]||x.event)+(x.detail?'<div class="sub">'+esc(x.detail)+'</div>':'')+'</td><td>'+esc(x.email||'')+'</td><td>'+esc(dev(x.ua))+'</td></tr>').join('')+'</tbody></table></div>';
+  if(!r.data.length){box.innerHTML='<div class="empty">No events yet.</div>';return}
+  box.innerHTML='<div class="tw"><table style="min-width:520px"><thead><tr><th>Time</th><th>Event</th><th>User</th><th>Device</th></tr></thead><tbody>'+r.data.map(x=>'<tr><td>'+esc(A.fmtDate(x.created_at))+'</td><td>'+esc(EV[x.event]||x.event)+(x.detail?'<div class="sub">'+esc(x.detail)+'</div>':'')+'</td><td>'+esc(x.email||'')+'</td><td>'+esc(dev(x.ua))+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function secScore(){
   const u=A.user,items=[];let pts=0;
   const add=(ok,w,good,bad)=>{items.push([ok,ok?good:bad]);if(ok)pts+=w};
-  add(!!MFA,40,'টু-ফ্যাক্টর (2FA) চালু আছে','২FA চালু নেই। এটাই সবচেয়ে জরুরি, উপরে চালু করুন');
-  add(!!u.email_confirmed_at,10,'ইমেইল কনফার্ম করা আছে','ইমেইল কনফার্ম করা নেই');
+  add(!!MFA,40,'Two-factor (2FA) is on','2FA চালু নেই। এটাই সবচেয়ে জরুরি, উপরে চালু করুন');
+  add(!!u.email_confirmed_at,10,'Email is confirmed','Email is not confirmed');
   const im=localStorage.getItem('aabha_idle');const mins=im===null?60:+im;
-  add(mins>0&&mins<=120,15,'অটো লগআউট ঠিক আছে','অটো লগআউট ২ ঘণ্টার বেশি বা বন্ধ');
-  add(LOGOK===true,15,'সিকিউরিটি লগ চালু আছে','সিকিউরিটি লগ চালু নেই (SQL Run করুন)');
-  if(A.perm.admin)add(AUDIT&&AUDIT.no_rls&&AUDIT.no_rls.length===0,20,'সব টেবিলে RLS চালু (অডিটে দেখা)',AUDIT?'কিছু টেবিলে RLS বন্ধ। "ডাটাবেস" ট্যাবে দেখুন':'ডাটাবেস অডিট এখনো চালানো হয়নি');
+  add(mins>0&&mins<=120,15,'Auto logout is set','Auto logout is over 2 hours or off');
+  add(LOGOK===true,15,'Security log is on','Security log is off (SQL Run করুন)');
+  if(A.perm.admin)add(AUDIT&&AUDIT.no_rls&&AUDIT.no_rls.length===0,20,'RLS is on for all tables (per audit)',AUDIT?'কিছু টেবিলে RLS বন্ধ। "ডাটাবেস" ট্যাবে দেখুন':'Database audit not run yet');
   else pts+=20;
   pts=Math.min(100,pts);
   const c=pts>=80?'#2f9e6d':pts>=50?'#d98a1c':'#e0455a';
@@ -349,83 +349,83 @@ async function scanKeys(){
   return bad;
 }
 async function audit(){
-  const out=$('au-out'),btn=$('au-go');btn.disabled=true;out.innerHTML='<p class="hint">চেক হচ্ছে...</p>';
+  const out=$('au-out'),btn=$('au-go');btn.disabled=true;out.innerHTML='<p class="hint">Checking...</p>';
   const parts=[];
   const keys=await scanKeys();
-  parts.push(keys.length?'<div class="msg err" style="display:block"><b>🚨 জরুরি:</b> '+keys.map(esc).join('<br>')+'<br>এই কী সাথে সাথে Supabase থেকে বদলে (rotate) ফেলুন আর সাইট থেকে সরান। এটা থাকলে যে কেউ পুরো ডাটাবেস দখল করতে পারে।</div>':'<div class="msg ok" style="display:block">✅ সাইটের কোডে কোনো গোপন (service_role/secret) কী পাওয়া যায়নি।</div>');
+  parts.push(keys.length?'<div class="msg err" style="display:block"><b>🚨 Urgent:</b> '+keys.map(esc).join('<br>')+'<br>এই কী সাথে সাথে Supabase থেকে বদলে (rotate) ফেলুন আর সাইট থেকে সরান। এটা থাকলে যে কেউ পুরো ডাটাবেস দখল করতে পারে।</div>':'<div class="msg ok" style="display:block">✅ সাইটের কোডে কোনো গোপন (service_role/secret) কী পাওয়া যায়নি।</div>');
   const r=await sb.rpc('security_audit');
   if(r.error){
     AUDIT=null;
     parts.push('<div class="msg warn" style="display:block">ডাটাবেস অডিট এখনো সেটআপ হয়নি ('+esc(r.error.message)+')। পাশের "ডাটাবেস সেটআপ" এর SQL একবার Run করে আবার চেষ্টা করুন।</div>');
   }else{
     AUDIT=r.data;const d=r.data;
-    parts.push(d.no_rls.length?'<div class="msg err" style="display:block"><b>❌ RLS বন্ধ আছে</b> (যে কেউ ডাটা পড়তে বা বদলাতে পারে):</div><ul class="lst">'+d.no_rls.map(t=>'<li>'+esc(t)+' <span class="sub">→ Supabase এ: alter table '+esc(t)+' enable row level security;</span></li>').join('')+'</ul>':'<div class="msg ok" style="display:block">✅ সব টেবিলে RLS চালু আছে।</div>');
-    parts.push('<p class="lb" style="margin-top:14px">যে নিয়মে লগইন ছাড়া (anon) লেখা যায়</p>'+(d.open_write.length?'<ul class="lst">'+d.open_write.map(x=>'<li><b>'+esc(x.t)+'</b> · '+esc(x.c)+' <span class="sub">'+esc(x.p)+'</span></li>').join('')+'</ul><p class="hint" style="margin-top:6px">গ্রাহক অর্ডার দিতে orders এ INSERT লাগে, সেটা ঠিক আছে। কিন্তু UPDATE/DELETE এখানে থাকলে বিপদ, দেখে নিন।</p>':'<p class="hint">নেই ✅</p>'));
-    parts.push('<p class="lb" style="margin-top:14px">যে টেবিল লগইন ছাড়া (anon) পড়া যায়</p>'+(d.open_read.length?'<ul class="lst">'+d.open_read.map(x=>'<li><b>'+esc(x.t)+'</b> <span class="sub">'+esc(x.p)+'</span></li>').join('')+'</ul><p class="hint" style="margin-top:6px">products, site_banners এর মত দোকানের পাবলিক জিনিস থাকলে ঠিক আছে। গ্রাহকের নাম/ফোন/অর্ডার এখানে থাকলে সেটা বন্ধ করুন।</p>':'<p class="hint">নেই ✅</p>'));
+    parts.push(d.no_rls.length?'<div class="msg err" style="display:block"><b>❌ RLS is off</b> (যে কেউ ডাটা পড়তে বা বদলাতে পারে):</div><ul class="lst">'+d.no_rls.map(t=>'<li>'+esc(t)+' <span class="sub">→ Supabase এ: alter table '+esc(t)+' enable row level security;</span></li>').join('')+'</ul>':'<div class="msg ok" style="display:block">✅ সব টেবিলে RLS চালু আছে।</div>');
+    parts.push('<p class="lb" style="margin-top:14px">Policies allowing anon writes</p>'+(d.open_write.length?'<ul class="lst">'+d.open_write.map(x=>'<li><b>'+esc(x.t)+'</b> · '+esc(x.c)+' <span class="sub">'+esc(x.p)+'</span></li>').join('')+'</ul><p class="hint" style="margin-top:6px">গ্রাহক অর্ডার দিতে orders এ INSERT লাগে, সেটা ঠিক আছে। কিন্তু UPDATE/DELETE এখানে থাকলে বিপদ, দেখে নিন।</p>':'<p class="hint">None ✅</p>'));
+    parts.push('<p class="lb" style="margin-top:14px">Tables readable by anon</p>'+(d.open_read.length?'<ul class="lst">'+d.open_read.map(x=>'<li><b>'+esc(x.t)+'</b> <span class="sub">'+esc(x.p)+'</span></li>').join('')+'</ul><p class="hint" style="margin-top:6px">products, site_banners এর মত দোকানের পাবলিক জিনিস থাকলে ঠিক আছে। গ্রাহকের নাম/ফোন/অর্ডার এখানে থাকলে সেটা বন্ধ করুন।</p>':'<p class="hint">None ✅</p>'));
     slog('audit');
   }
-  parts.push('<p class="lb" style="margin-top:16px">Supabase ড্যাশবোর্ডে নিজে দেখে নিন</p><ul class="lst"><li>Authentication → Sign In / Providers: <b>"Allow new users to sign up" বন্ধ</b> রাখুন (শুধু আপনি স্টাফ যোগ করবেন)</li><li>Authentication → URL Configuration: Redirect URLs এ শুধু নিজের সাইটের লিংক রাখুন</li><li>Authentication → Multi-Factor: TOTP চালু আছে কিনা দেখুন</li><li>Authentication → Rate Limits ডিফল্টের চেয়ে বাড়াবেন না</li><li>Project Settings → API: <b>service_role / secret কী কখনো কাউকে বা কোনো ফাইলে দেবেন না</b></li></ul>');
+  parts.push('<p class="lb" style="margin-top:16px">Check in the Supabase dashboard yourself</p><ul class="lst"><li>Authentication → Sign In / Providers: <b>"Allow new users to sign up" বন্ধ</b> রাখুন (শুধু আপনি স্টাফ যোগ করবেন)</li><li>Authentication → URL Configuration: Redirect URLs এ শুধু নিজের সাইটের লিংক রাখুন</li><li>Authentication → Multi-Factor: TOTP চালু আছে কিনা দেখুন</li><li>Authentication → Rate Limits ডিফল্টের চেয়ে বাড়াবেন না</li><li>Project Settings → API: <b>service_role / secret কী কখনো কাউকে বা কোনো ফাইলে দেবেন না</b></li></ul>');
   out.innerHTML=parts.join('');btn.disabled=false;secScore();
 }
 async function backup(){
-  const btn=$('bk-go');btn.disabled=true;say('bk-m','ব্যাকআপ হচ্ছে...','warn');
+  const btn=$('bk-go');btn.disabled=true;say('bk-m','Backing up...','warn');
   const names=$('bk-t').value.split(',').map(s=>s.trim()).filter(s=>/^[a-z0-9_]+$/i.test(s)),data={},rep=[];
   for(const t of names){
     try{
       let rows=[],from=0;
       for(;;){const r=await sb.from(t).select('*').range(from,from+999);if(r.error)throw r.error;rows=rows.concat(r.data);if(r.data.length<1000||rows.length>=20000)break;from+=1000}
-      data[t]=rows;rep.push(t+': '+rows.length+' টা');
-    }catch(e){rep.push(t+': বাদ ('+(e.code==='42P01'?'টেবিল নেই':'অনুমতি নেই')+')')}
+      data[t]=rows;rep.push(t+': '+rows.length+' rows');
+    }catch(e){rep.push(t+': skipped ('+(e.code==='42P01'?'no such table':'no permission')+')')}
   }
   const b=new Blob([JSON.stringify({exported_at:new Date().toISOString(),by:A.user.email,data},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aabha-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
-  say('bk-m','ব্যাকআপ নেমেছে:\n'+rep.join('\n'),'ok');slog('backup',Object.keys(data).join(','));btn.disabled=false;
+  say('bk-m','Backup downloaded:\n'+rep.join('\n'),'ok');slog('backup',Object.keys(data).join(','));btn.disabled=false;
 }
 /* ---------- চেহারা ---------- */
 const ACC=[
-['সানসেট অরেঞ্জ','ক্লাসিক (ডিফল্ট)','#e8edea','#f08a24','240,138,36','#7b4df0','123,77,240','#16191c'],
-['এমারেল্ড মিস্ট','সিম্পল','#e6eeea','#1fa37a','31,163,122','#2f6fe0','47,111,224','#16191c'],
-['রোজ কোয়ার্টজ','লাক্সারি','#f1e6e8','#d9577f','217,87,127','#8a4df0','138,77,240','#2a1a20'],
-['রয়্যাল গোল্ড','লাক্সারি','#efe9dc','#c8923a','200,146,58','#7a5a2b','122,90,43','#1f1a10'],
-['মিডনাইট ইন্ডিগো','প্রিমিয়াম','#e4e6f1','#4f46e5','79,70,229','#0ea5c6','14,165,198','#14162b'],
-['ক্রিমসন ফ্লেম','বোল্ড','#f0e6e6','#e0455a','224,69,90','#f08a24','240,138,36','#241416'],
-['ওশান ব্রিজ','সিম্পল','#e3edf1','#0ea5c6','14,165,198','#2f6fe0','47,111,224','#10202a'],
-['ল্যাভেন্ডার ড্রিম','সফট','#ece8f3','#8a4df0','138,77,240','#e24d8f','226,77,143','#1f1830'],
-['মোকা ক্রিম','ক্লাসি','#eee7e0','#8a5a3b','138,90,59','#c8923a','200,146,58','#2a1d14'],
-['ফরেস্ট ডিপ','ইউনিক','#e2ebe4','#2f7d4f','47,125,79','#9aa83a','154,168,58','#13241a'],
-['পিচ ব্লাশ','সফট','#f4e9e2','#f08a6a','240,138,106','#e24d8f','226,77,143','#2b1b16'],
-['স্লেট মিনিমাল','সিম্পল','#e9ebee','#475569','71,85,105','#0ea5c6','14,165,198','#111827'],
-['টিল লাক্স','লাক্সারি','#e0eeee','#0f8f94','15,143,148','#c8923a','200,146,58','#0f2224'],
-['বার্গান্ডি ওয়াইন','লাক্সারি','#efe3e6','#8e2a47','142,42,71','#c8923a','200,146,58','#2a1018'],
-['মিন্ট ফ্রেশ','ফ্রেশ','#e4f1ea','#2fbf8a','47,191,138','#4f9be8','79,155,232','#12261d'],
-['স্যান্ড ডিউন','ক্লাসি','#f0ebe0','#c07a3a','192,122,58','#6b7a4a','107,122,74','#2a2316'],
-['নিয়ন সাইবার','ইউনিক','#e6e8f4','#7b4df0','123,77,240','#00c2a8','0,194,168','#12122b'],
-['চেরি ব্লসম','সফট','#f5e8ee','#e86a9a','232,106,154','#f2a65a','242,166,90','#2a1520'],
-['স্টিল ব্লু','কর্পোরেট','#e4eaf2','#2f6fe0','47,111,224','#475569','71,85,105','#101c2e'],
-['অরোরা','ইউনিক','#e6eef0','#14b8a6','20,184,166','#a855f7','168,85,247','#10222a']];
+['Sunset Orange','Classic (default)','#e8edea','#f08a24','240,138,36','#7b4df0','123,77,240','#16191c'],
+['Emerald Mist','Simple','#e6eeea','#1fa37a','31,163,122','#2f6fe0','47,111,224','#16191c'],
+['Rose Quartz','Luxury','#f1e6e8','#d9577f','217,87,127','#8a4df0','138,77,240','#2a1a20'],
+['Royal Gold','Luxury','#efe9dc','#c8923a','200,146,58','#7a5a2b','122,90,43','#1f1a10'],
+['Midnight Indigo','Premium','#e4e6f1','#4f46e5','79,70,229','#0ea5c6','14,165,198','#14162b'],
+['Crimson Flame','Bold','#f0e6e6','#e0455a','224,69,90','#f08a24','240,138,36','#241416'],
+['Ocean Breeze','Simple','#e3edf1','#0ea5c6','14,165,198','#2f6fe0','47,111,224','#10202a'],
+['Lavender Dream','Soft','#ece8f3','#8a4df0','138,77,240','#e24d8f','226,77,143','#1f1830'],
+['Mocha Cream','Classy','#eee7e0','#8a5a3b','138,90,59','#c8923a','200,146,58','#2a1d14'],
+['Forest Deep','Unique','#e2ebe4','#2f7d4f','47,125,79','#9aa83a','154,168,58','#13241a'],
+['Peach Blush','Soft','#f4e9e2','#f08a6a','240,138,106','#e24d8f','226,77,143','#2b1b16'],
+['Slate Minimal','Simple','#e9ebee','#475569','71,85,105','#0ea5c6','14,165,198','#111827'],
+['Teal Lux','Luxury','#e0eeee','#0f8f94','15,143,148','#c8923a','200,146,58','#0f2224'],
+['Burgundy Wine','Luxury','#efe3e6','#8e2a47','142,42,71','#c8923a','200,146,58','#2a1018'],
+['Mint Fresh','Fresh','#e4f1ea','#2fbf8a','47,191,138','#4f9be8','79,155,232','#12261d'],
+['Sand Dune','Classy','#f0ebe0','#c07a3a','192,122,58','#6b7a4a','107,122,74','#2a2316'],
+['Neon Cyber','Unique','#e6e8f4','#7b4df0','123,77,240','#00c2a8','0,194,168','#12122b'],
+['Cherry Blossom','Soft','#f5e8ee','#e86a9a','232,106,154','#f2a65a','242,166,90','#2a1520'],
+['Steel Blue','Corporate','#e4eaf2','#2f6fe0','47,111,224','#475569','71,85,105','#101c2e'],
+['Aurora','Unique','#e6eef0','#14b8a6','20,184,166','#a855f7','168,85,247','#10222a']];
 const LINE_L='rgba(22,40,40,.09)',LINE_D='rgba(255,255,255,.14)';
 function SP(n,t,bg,ink,mut,hov,act,actInk,dark,rim){return [n,t,{'--sb-bg':bg,'--sb-ink':ink,'--sb-mut':mut,'--sb-line':dark?LINE_D:LINE_L,'--sb-hover':hov,'--sb-act':act,'--sb-act-ink':actInk,'--sb-rim':rim||(dark?'rgba(255,255,255,.12)':'rgba(255,255,255,.9)')}]}
 const SBS=[
-['গ্লাস (ডিফল্ট)','ক্লাসিক',null],
-SP('পিওর হোয়াইট','সিম্পল','#ffffff','#16191c','#6c777d','#f1f4f3','#16191c','#fff'),
-SP('সেজ সফট','সিম্পল','#dfe9e3','#16191c','#5d6d66','rgba(255,255,255,.6)','#16191c','#fff'),
-SP('ক্রিম আইভরি','ক্লাসি','#f6efe2','#2a2116','#8a7a62','rgba(255,255,255,.55)','#2a2116','#f6efe2'),
-SP('ব্লাশ পিংক','সফট','#f8e4e9','#2a1520','#8a6672','rgba(255,255,255,.55)','#d9577f','#fff'),
-SP('স্কাই মিস্ট','সফট','#dcecf5','#10202a','#5b7787','rgba(255,255,255,.55)','#2f6fe0','#fff'),
-SP('ল্যাভেন্ডার','সফট','#e9e2f6','#1f1830','#7a6b99','rgba(255,255,255,.55)','#7b4df0','#fff'),
-SP('পিচ ক্রিম','সফট','#fbe6da','#2b1b16','#957565','rgba(255,255,255,.55)','#f08a24','#fff'),
-SP('ইঙ্ক ব্ল্যাক','প্রিমিয়াম','#16191c','#ffffff','#9aa3a8','rgba(255,255,255,.08)','var(--ac)','#fff',1),
-SP('মিডনাইট নেভি','প্রিমিয়াম','#101a33','#ffffff','#93a3c9','rgba(255,255,255,.08)','#4f7cff','#fff',1),
-SP('ডিপ ফরেস্ট','ক্লাসি','#12281e','#ffffff','#8fb3a0','rgba(255,255,255,.08)','#2fbf8a','#08241a',1),
-SP('ওয়াইন বার্গান্ডি','লাক্সারি','#3a1220','#ffffff','#c9a0ad','rgba(255,255,255,.08)','#c8923a','#2a1018',1),
-SP('রয়্যাল পার্পল','লাক্সারি','#2a1650','#ffffff','#b5a3dc','rgba(255,255,255,.08)','#a855f7','#fff',1),
-SP('চারকোল গোল্ড','লাক্সারি','#1f1d1a','#f3ead8','#a79a82','rgba(255,255,255,.07)','#c8923a','#1f1a10',1),
-SP('টিল ডিপ','ইউনিক','#0e3436','#ffffff','#8ec6c7','rgba(255,255,255,.09)','#14b8a6','#06292a',1),
-SP('এসপ্রেসো','ক্লাসি','#2b1d15','#f6e9db','#b39a85','rgba(255,255,255,.07)','#c8923a','#2b1d15',1),
-SP('সানসেট গ্রেডিয়েন্ট','ইউনিক','linear-gradient(160deg,#f08a24,#e24d8f)','#ffffff','rgba(255,255,255,.82)','rgba(255,255,255,.18)','#ffffff','#b23a6a',1,'rgba(255,255,255,.35)'),
-SP('ওশান গ্রেডিয়েন্ট','ইউনিক','linear-gradient(160deg,#2f6fe0,#0ea5c6)','#ffffff','rgba(255,255,255,.82)','rgba(255,255,255,.18)','#ffffff','#1d56b8',1,'rgba(255,255,255,.35)'),
-SP('অরোরা নাইট','ইউনিক','linear-gradient(160deg,#1b1340,#0f6b6e)','#ffffff','rgba(255,255,255,.75)','rgba(255,255,255,.1)','#14b8a6','#06292a',1),
-SP('রোজ গোল্ড','লাক্সারি','linear-gradient(160deg,#ecc3b4,#c98a8a)','#2a1520','rgba(42,21,32,.68)','rgba(255,255,255,.3)','#2a1520','#fff',0,'rgba(255,255,255,.6)')];
+['Glass (default)','Classic',null],
+SP('Pure White','Simple','#ffffff','#16191c','#6c777d','#f1f4f3','#16191c','#fff'),
+SP('Sage Soft','Simple','#dfe9e3','#16191c','#5d6d66','rgba(255,255,255,.6)','#16191c','#fff'),
+SP('Cream Ivory','Classy','#f6efe2','#2a2116','#8a7a62','rgba(255,255,255,.55)','#2a2116','#f6efe2'),
+SP('Blush Pink','Soft','#f8e4e9','#2a1520','#8a6672','rgba(255,255,255,.55)','#d9577f','#fff'),
+SP('Sky Mist','Soft','#dcecf5','#10202a','#5b7787','rgba(255,255,255,.55)','#2f6fe0','#fff'),
+SP('Lavender','Soft','#e9e2f6','#1f1830','#7a6b99','rgba(255,255,255,.55)','#7b4df0','#fff'),
+SP('Peach Cream','Soft','#fbe6da','#2b1b16','#957565','rgba(255,255,255,.55)','#f08a24','#fff'),
+SP('Ink Black','Premium','#16191c','#ffffff','#9aa3a8','rgba(255,255,255,.08)','var(--ac)','#fff',1),
+SP('Midnight Navy','Premium','#101a33','#ffffff','#93a3c9','rgba(255,255,255,.08)','#4f7cff','#fff',1),
+SP('Deep Forest','Classy','#12281e','#ffffff','#8fb3a0','rgba(255,255,255,.08)','#2fbf8a','#08241a',1),
+SP('Wine Burgundy','Luxury','#3a1220','#ffffff','#c9a0ad','rgba(255,255,255,.08)','#c8923a','#2a1018',1),
+SP('Royal Purple','Luxury','#2a1650','#ffffff','#b5a3dc','rgba(255,255,255,.08)','#a855f7','#fff',1),
+SP('Charcoal Gold','Luxury','#1f1d1a','#f3ead8','#a79a82','rgba(255,255,255,.07)','#c8923a','#1f1a10',1),
+SP('Teal Deep','Unique','#0e3436','#ffffff','#8ec6c7','rgba(255,255,255,.09)','#14b8a6','#06292a',1),
+SP('Espresso','Classy','#2b1d15','#f6e9db','#b39a85','rgba(255,255,255,.07)','#c8923a','#2b1d15',1),
+SP('Sunset Gradient','Unique','linear-gradient(160deg,#f08a24,#e24d8f)','#ffffff','rgba(255,255,255,.82)','rgba(255,255,255,.18)','#ffffff','#b23a6a',1,'rgba(255,255,255,.35)'),
+SP('Ocean Gradient','Unique','linear-gradient(160deg,#2f6fe0,#0ea5c6)','#ffffff','rgba(255,255,255,.82)','rgba(255,255,255,.18)','#ffffff','#1d56b8',1,'rgba(255,255,255,.35)'),
+SP('Aurora Night','Unique','linear-gradient(160deg,#1b1340,#0f6b6e)','#ffffff','rgba(255,255,255,.75)','rgba(255,255,255,.1)','#14b8a6','#06292a',1),
+SP('Rose Gold','Luxury','linear-gradient(160deg,#ecc3b4,#c98a8a)','#2a1520','rgba(42,21,32,.68)','rgba(255,255,255,.3)','#2a1520','#fff',0,'rgba(255,255,255,.6)')];
 function curAc(){try{return JSON.parse(localStorage.getItem('aabha_ac')||'null')}catch(e){return null}}
 function curSb(){try{return JSON.parse(localStorage.getItem('aabha_sb')||'null')}catch(e){return null}}
 function accRender(){
@@ -447,8 +447,8 @@ function applySb(v){
 
 Admin.boot({key:'settings',title:'Settings',perm:null,ready:async()=>{
   const u=A.user;$('em').textContent=u.email;$('av').textContent=(u.email||'A')[0].toUpperCase();
-  if(u.last_sign_in_at)$('ls').textContent='শেষ লগইন: '+A.fmtDate(u.last_sign_in_at);
-  $('bdg').innerHTML=(A.perm.admin?'<span class="bdg ad">অ্যাডমিন</span>':'<span class="bdg">স্টাফ</span>')+(u.email_confirmed_at?'<span class="bdg ok">ইমেইল কনফার্মড</span>':'')+['orders:অর্ডার','products:প্রোডাক্ট','expenses:হিসাব','reports:রিপোর্ট'].filter(x=>A.perm[x.split(':')[0]]).map(x=>'<span class="bdg">'+x.split(':')[1]+'</span>').join('');
+  if(u.last_sign_in_at)$('ls').textContent='Last login: '+A.fmtDate(u.last_sign_in_at);
+  $('bdg').innerHTML=(A.perm.admin?'<span class="bdg ad">Admin</span>':'<span class="bdg">Staff</span>')+(u.email_confirmed_at?'<span class="bdg ok">Email confirmed</span>':'')+['orders:Orders','products:Products','expenses:Expenses','reports:Reports'].filter(x=>A.perm[x.split(':')[0]]).map(x=>'<span class="bdg">'+x.split(':')[1]+'</span>').join('');
   if(RESET){$('rb').hidden=false;$('curw').hidden=true}
 
   const tabs=TABS.filter(t=>(t[0]!=='staff'&&t[0]!=='db')||A.perm.admin);
@@ -459,7 +459,7 @@ Admin.boot({key:'settings',title:'Settings',perm:null,ready:async()=>{
   $('n1').addEventListener('input',()=>{
     const s=score($('n1').value),c=['#e0455a','#e0455a','#d98a1c','#d98a1c','#2f9e6d','#2f9e6d'][s];
     $('mt').style.width=($('n1').value?(s/5*100):0)+'%';$('mt').style.background=c;
-    $('mh').textContent=!$('n1').value?'কমপক্ষে ১০ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশান। ইন্টারনেটে ফাঁস হওয়া পাসওয়ার্ড আমরা নিজে থেকেই আটকে দেব।':['খুব দুর্বল','দুর্বল','মোটামুটি','ভালো','শক্তিশালী','খুব শক্তিশালী'][s];
+    $('mh').textContent=!$('n1').value?'কমপক্ষে ১০ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশান। ইন্টারনেটে ফাঁস হওয়া পাসওয়ার্ড আমরা নিজে থেকেই আটকে দেব।':['Very weak','Weak','Fair','Good','Strong','Very strong'][s];
   });
   $('pf').addEventListener('submit',async e=>{
     e.preventDefault();say('pm','');
@@ -476,7 +476,7 @@ Admin.boot({key:'settings',title:'Settings',perm:null,ready:async()=>{
       if(!RESET){const v=await sb.auth.signInWithPassword({email:A.user.email,password:cur});if(v.error)throw new Error('বর্তমান পাসওয়ার্ড ভুল হয়েছে।')}
       const r=await sb.auth.updateUser({password:n1});if(r.error)throw r.error;
       say('pm','পাসওয়ার্ড বদলানো হয়েছে। এখন থেকে নতুন পাসওয়ার্ড দিয়ে লগইন করবেন।'+(pw<0?'\n(ফাঁস হওয়া তালিকা চেক করা যায়নি, ইন্টারনেট সমস্যা)':''),'ok');
-      ['cur','n1','n2'].forEach(i=>$(i).value='');$('mt').style.width='0';A.toast('পাসওয়ার্ড বদলানো হয়েছে');slog('password_change');
+      ['cur','n1','n2'].forEach(i=>$(i).value='');$('mt').style.width='0';A.toast('Password changed');slog('password_change');
     }catch(err){say('pm',err.message&&/[ঀ-৿]/.test(err.message)?err.message:human(err))}
     b.disabled=false;
   });
@@ -492,17 +492,17 @@ Admin.boot({key:'settings',title:'Settings',perm:null,ready:async()=>{
   });
 
   const im=localStorage.getItem('aabha_idle');$('idle').value=im===null?'60':im;if($('idle').value!==(im===null?'60':im))$('idle').value='60';
-  $('idle').onchange=()=>{try{localStorage.setItem('aabha_idle',$('idle').value)}catch(e){}A.toast('সেভ হয়েছে। পরের পেজ থেকে কাজ করবে');secScore()};
+  $('idle').onchange=()=>{try{localStorage.setItem('aabha_idle',$('idle').value)}catch(e){}A.toast('Saved. Applies from the next page');secScore()};
   $('lo2').onclick=async()=>{
     if(!confirm('সব ডিভাইস থেকে লগআউট হবে, এই ডিভাইসসহ। ঠিক আছে?'))return;
     await slog('logout_all');await sb.auth.signOut({scope:'global'});location.replace('login.html');
   };
   $('sc-r').onclick=secLoad;$('lg-r').onclick=logLoad;
-  $('au-go').onclick=audit;$('bk-go').onclick=backup;$('sq-cp').onclick=()=>copy(SQL,'SQL কপি হয়েছে');
-  $('acc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;applyAc(ACC[+b.dataset.i]);accRender();A.toast('থিম বদলেছে')};
-  $('sbacc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;applySb(SBS[+b.dataset.i][2]);accRender();A.toast('সাইডবারের রং বদলেছে')};
+  $('au-go').onclick=audit;$('bk-go').onclick=backup;$('sq-cp').onclick=()=>copy(SQL,'SQL copied');
+  $('acc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;applyAc(ACC[+b.dataset.i]);accRender();A.toast('Theme changed')};
+  $('sbacc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;applySb(SBS[+b.dataset.i][2]);accRender();A.toast('Sidebar color changed')};
   $('th-reset').onclick=()=>{try{localStorage.removeItem('aabha_ac')}catch(x){}location.reload()};
-  $('sb-reset').onclick=()=>{applySb(null);accRender();A.toast('সাইডবার ডিফল্টে ফিরেছে')};
+  $('sb-reset').onclick=()=>{applySb(null);accRender();A.toast('Sidebar reset to default')};
   accRender();
 
   if(!A.perm.admin){$('s-staff').remove();$('s-db').remove()}else{$('db-wrap').hidden=false}

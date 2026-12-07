@@ -29,16 +29,16 @@
 <body>
 <div id="page">
   <section class="panel dg">
-    <label>পণ্যের নাম</label>
-    <input id="nm" placeholder="যেমন: Mint Brocade Panjabi">
-    <label>অতিরিক্ত তথ্য (ঐচ্ছিক): কাপড়, রং, কোন অনুষ্ঠানে</label>
-    <textarea id="dt" placeholder="যেমন: জ্যাকার্ড কাপড়, হাতের কাজ, ঈদ ও বিয়ের জন্য"></textarea>
-    <label>ছবি (ঐচ্ছিক)</label>
+    <label>Product name</label>
+    <input id="nm" placeholder="e.g. Mint Brocade Panjabi">
+    <label>Extra details (optional): fabric, color, occasion</label>
+    <textarea id="dt" placeholder="e.g. jacquard fabric, handwork, for Eid and weddings"></textarea>
+    <label>Image (optional)</label>
     <input id="im" type="file" accept="image/*">
     <img id="pv" alt="">
-    <label>ভাষা</label>
-    <select id="lg"><option value="bn">বাংলা</option><option value="en">English</option><option value="both">দুটোই</option></select>
-    <button class="dgb" id="go" type="button">বর্ণনা লিখে দাও</button>
+    <label>Language</label>
+    <select id="lg"><option value="bn">Bangla</option><option value="en">English</option><option value="both">Both</option></select>
+    <button class="dgb" id="go" type="button">Generate description</button>
     <div id="out"></div>
     <button class="dgb g" id="cp" type="button" style="display:none">Copy</button>
   </section>
@@ -58,7 +58,7 @@ function shrink(file){
       const url=c.toDataURL('image/jpeg',0.8);
       URL.revokeObjectURL(u);ok({mime:'image/jpeg',data:url.split(',')[1],url});
     };
-    im.onerror=()=>no(new Error('ছবি পড়া যায়নি'));
+    im.onerror=()=>no(new Error('Could not read image'));
     im.src=u;
   });
 }
@@ -66,7 +66,7 @@ function shrink(file){
 async function gen(){
   if(busy)return;
   const name=$('nm').value.trim();
-  if(!name&&!IMG){A.toast('নাম বা ছবি দিন');return}
+  if(!name&&!IMG){A.toast('Enter a name or image');return}
   busy=true;$('go').disabled=true;
   const out=$('out');out.className='';out.style.display='block';out.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';$('cp').style.display='none';
   const L={bn:'বাংলায় লেখো।',en:'Write in English.',both:'আগে বাংলায়, তারপর ইংরেজিতে লেখো।'}[$('lg').value];
@@ -79,15 +79,15 @@ async function gen(){
     if(!res.ok){let m='';try{const tx=await res.text();try{const j=JSON.parse(tx);m=j.error||j.message||tx}catch(_){m=tx}}catch(_){}throw new Error((m||'error')+' (code '+res.status+')')}
     const rd=res.body.getReader(),dec=new TextDecoder();let ans='';
     while(true){const r=await rd.read();if(r.done)break;ans+=dec.decode(r.value,{stream:true});out.textContent=ans}
-    if(!ans.trim())throw new Error('খালি উত্তর এসেছে');
+    if(!ans.trim())throw new Error('Empty response');
     $('cp').style.display='inline-block';
-  }catch(e){out.className='er';out.textContent='সমস্যা হয়েছে: '+(e.message||e)}
+  }catch(e){out.className='er';out.textContent='Error: '+(e.message||e)}
   busy=false;$('go').disabled=false;
 }
 
 Admin.boot({key:'desc',title:'Description',perm:'products',ready:async()=>{
   $('go').onclick=gen;
-  $('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);A.toast('Copy হয়েছে')};
+  $('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);A.toast('Copied')};
   $('im').onchange=async e=>{
     const f=e.target.files[0];IMG=null;$('pv').style.display='none';
     if(!f)return;

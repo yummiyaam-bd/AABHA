@@ -46,16 +46,16 @@ h1{margin:0 0 4px;font:500 1.6rem/1.2 var(--serif);letter-spacing:-.01em}
   <div class="mark"><i>A</i><div><b>AABHA</b><small>Admin Studio</small></div></div>
 
   <form id="f" autocomplete="on">
-    <h1 id="h">স্বাগতম</h1>
+    <h1 id="h">Welcome</h1>
     <p class="lead" id="ld">অ্যাডমিন প্যানেলে ঢুকতে লগইন করুন।</p>
     <div class="msg" id="m" role="alert"></div>
-    <div class="fld"><label for="em">ইমেইল</label><input class="in" id="em" type="email" inputmode="email" autocomplete="username" placeholder="admin@example.com" required></div>
-    <div class="fld" id="pw"><label for="ps">পাসওয়ার্ড</label><input class="in" id="ps" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড" required>
-      <button type="button" class="eye" id="ey" aria-label="পাসওয়ার্ড দেখান"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-    <div class="fld" id="mf" hidden><label for="mc">অথেনটিকেটর অ্যাপের ৬ ডিজিট কোড</label><input class="in" id="mc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="letter-spacing:.3em;text-align:center"></div>
-    <button class="btn go" id="b" type="submit"><span id="bt">প্রবেশ করুন</span></button>
-    <button class="lnk" id="fg" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
-    <button class="lnk" id="bk" type="button" hidden>← লগইনে ফিরুন</button>
+    <div class="fld"><label for="em">Email</label><input class="in" id="em" type="email" inputmode="email" autocomplete="username" placeholder="admin@example.com" required></div>
+    <div class="fld" id="pw"><label for="ps">Password</label><input class="in" id="ps" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <button type="button" class="eye" id="ey" aria-label="Show password"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="fld" id="mf" hidden><label for="mc">6-digit authenticator code</label><input class="in" id="mc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" style="letter-spacing:.3em;text-align:center"></div>
+    <button class="btn go" id="b" type="submit"><span id="bt">Sign in</span></button>
+    <button class="lnk" id="fg" type="button">Forgot password?</button>
+    <button class="lnk" id="bk" type="button" hidden>← Back to sign in</button>
   </form>
   <div class="foot">© AABHA · শুধু অনুমোদিত অ্যাডমিনদের জন্য</div>
 </main>
@@ -65,12 +65,12 @@ const sb=supabase.createClient("https://xjwuozdfuflfoqiuucik.supabase.co","sb_pu
 const $=id=>document.getElementById(id);
 let mode='login';
 function say(t,ok){const m=$('m');m.className='msg '+(t?(ok?'ok':'err'):'');m.textContent=t||''}
-function busy(on){$('b').disabled=on;$('bt').innerHTML=on?'<span class="sp"></span>':(mode==='login'?'প্রবেশ করুন':mode==='mfa'?'কোড যাচাই করুন':'লিংক পাঠান')}
+function busy(on){$('b').disabled=on;$('bt').innerHTML=on?'<span class="sp"></span>':(mode==='login'?'Sign in':mode==='mfa'?'Verify code':'Send link')}
 function setMode(m){
   mode=m;say('');
   $('pw').hidden=m!=='login';$('ps').required=m==='login';
   $('mf').hidden=m!=='mfa';$('em').closest('.fld').hidden=m==='mfa';$('em').required=m!=='mfa';
-  $('h').textContent=m==='login'?'স্বাগতম':m==='mfa'?'দ্বিতীয় ধাপ':'পাসওয়ার্ড রিসেট';
+  $('h').textContent=m==='login'?'Welcome':m==='mfa'?'Step 2':'Reset password';
   $('ld').textContent=m==='login'?'অ্যাডমিন প্যানেলে ঢুকতে লগইন করুন।':m==='mfa'?'আপনার ফোনের অথেনটিকেটর অ্যাপ খুলে ৬ ডিজিট কোড দিন।':'আপনার ইমেইল দিন, নতুন পাসওয়ার্ড বানানোর লিংক পাঠাব।';
   $('fg').hidden=m!=='login';$('bk').hidden=m==='login';busy(false);if(m==='mfa')setTimeout(()=>$('mc').focus(),50);
 }

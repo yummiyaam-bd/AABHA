@@ -4,6 +4,9 @@
 - Tapping the photo opens a fullscreen viewer: pinch / wheel / double-tap zoom, drag to pan, swipe or arrows between photos, swipe down or Esc to close.
 - DB (additive): `products.images jsonb`, `products.colors jsonb` (`[{"n":"Rose","h":"#d98aa0","img":"https://..."}]`).
 - Limitation: cart/stock/orders are still per size, not per colour. No product has extra photos or colours yet.
+## 2026-12-07 — Admin panel English UI
+- Admin labels (titles, buttons, tabs, table headers, statuses, short toasts) switched to English; instructions, hints and help text stay in Bangla. Customer-facing text and AI prompts unchanged.
+
 ## 2026-12-06 — Integrations v3
 - Telegram alerts (edge function `alerts`, cron every minute): new order, low stock, SMS failed, morning report. Bot token via set_integration_secret; Chat ID auto-detect from admin page.
 - Marketing tab: Facebook Pixel, GA4, WhatsApp and call numbers stored in `site_integrations` (public read, admin write); `track.js` applies them on the storefront and fires add_to_cart / purchase.

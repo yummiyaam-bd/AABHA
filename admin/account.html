@@ -35,34 +35,34 @@
 
   <div class="ac-wrap">
     <section class="panel">
-      <div class="ph"><div><h2>আমার প্রোফাইল</h2><small>এই ইমেইল দিয়েই লগইন করেন</small></div></div>
+      <div class="ph"><div><h2>My profile</h2><small>এই ইমেইল দিয়েই লগইন করেন</small></div></div>
       <div class="pad">
         <div class="who"><div class="av" id="av">A</div><div><b id="em">—</b><div class="sub" id="ls"></div></div></div>
         <p class="hint" style="margin-top:14px">স্টাফ/অ্যাডমিন যোগ করতে বা অনুমতি দিতে "Staff" পেজ ব্যবহার করুন।</p>
-        <button class="btn g" id="lo2" style="margin-top:4px">সব ডিভাইস থেকে লগআউট</button>
+        <button class="btn g" id="lo2" style="margin-top:4px">Sign out of all devices</button>
         <div class="sub" style="margin-top:8px">কেউ আপনার পাসওয়ার্ড জেনে গেছে মনে হলে এটা চাপুন, তারপর পাসওয়ার্ড বদলান।</div>
       </div>
     </section>
 
     <section class="panel">
-      <div class="ph"><div><h2>পাসওয়ার্ড বদলান</h2><small>যতবার ইচ্ছা বদলাতে পারবেন</small></div></div>
+      <div class="ph"><div><h2>Change password</h2><small>যতবার ইচ্ছা বদলাতে পারবেন</small></div></div>
       <form class="pad" id="pf" autocomplete="off">
         <div class="msg" id="pm" role="alert"></div>
-        <div class="fld" id="curw"><label for="cur">বর্তমান পাসওয়ার্ড</label><input class="in" type="password" id="cur" autocomplete="current-password"><button type="button" class="eye" data-t="cur" aria-label="দেখান"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-        <div class="fld"><label for="n1">নতুন পাসওয়ার্ড</label><input class="in" type="password" id="n1" autocomplete="new-password"><button type="button" class="eye" data-t="n1" aria-label="দেখান"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="fld" id="curw"><label for="cur">Current password</label><input class="in" type="password" id="cur" autocomplete="current-password"><button type="button" class="eye" data-t="cur" aria-label="Show"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="fld"><label for="n1">New password</label><input class="in" type="password" id="n1" autocomplete="new-password"><button type="button" class="eye" data-t="n1" aria-label="Show"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         <div class="meter"><i id="mt"></i></div>
         <p class="hint" id="mh">কমপক্ষে ৮ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশালে ভালো।</p>
-        <div class="fld"><label for="n2">নতুন পাসওয়ার্ড আবার</label><input class="in" type="password" id="n2" autocomplete="new-password"></div>
-        <button class="btn" id="pb" type="submit">পাসওয়ার্ড বদলান</button>
+        <div class="fld"><label for="n2">Confirm new password</label><input class="in" type="password" id="n2" autocomplete="new-password"></div>
+        <button class="btn" id="pb" type="submit">Change password</button>
       </form>
     </section>
 
     <section class="panel">
-      <div class="ph"><div><h2>ইমেইল বদলান</h2><small>নতুন ইমেইলে কনফার্মেশন লিংক যাবে</small></div></div>
+      <div class="ph"><div><h2>Change email</h2><small>নতুন ইমেইলে কনফার্মেশন লিংক যাবে</small></div></div>
       <form class="pad" id="ef" autocomplete="off">
         <div class="msg" id="mm" role="alert"></div>
-        <div class="fld"><label for="ne">নতুন ইমেইল</label><input class="in" type="email" id="ne" placeholder="new@example.com" required></div>
-        <button class="btn" id="eb" type="submit">ইমেইল বদলান</button>
+        <div class="fld"><label for="ne">New email</label><input class="in" type="email" id="ne" placeholder="new@example.com" required></div>
+        <button class="btn" id="eb" type="submit">Change email</button>
         <p class="hint" style="margin-top:10px">লিংকে ক্লিক না করা পর্যন্ত পুরনো ইমেইলই চলবে। ইমেইল বদলালে স্টাফ লিস্টেও নতুন ইমেইল ঠিক আছে কিনা একবার দেখে নিন।</p>
       </form>
     </section>
@@ -83,14 +83,14 @@ function human(e){const t=String(e&&e.message||e);
 
 Admin.boot({key:'account',title:'My Account',perm:null,ready:async()=>{
   const u=A.user;$('em').textContent=u.email;$('av').textContent=(u.email||'A')[0].toUpperCase();
-  if(u.last_sign_in_at)$('ls').textContent='শেষ লগইন: '+new Date(u.last_sign_in_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  if(u.last_sign_in_at)$('ls').textContent='Last sign-in: '+new Date(u.last_sign_in_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   if(RESET){$('rb').hidden=false;$('curw').hidden=true}
 
   document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$(b.dataset.t);i.type=i.type==='password'?'text':'password'});
   $('n1').addEventListener('input',()=>{
     const s=score($('n1').value),c=['#e0455a','#e0455a','#d98a1c','#d98a1c','#2f9e6d','#2f9e6d'][s];
     $('mt').style.width=($('n1').value?(s/5*100):0)+'%';$('mt').style.background=c;
-    $('mh').textContent=!$('n1').value?'কমপক্ষে ৮ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশালে ভালো।':['খুব দুর্বল','দুর্বল','মোটামুটি','ভালো','শক্তিশালী','খুব শক্তিশালী'][s];
+    $('mh').textContent=!$('n1').value?'কমপক্ষে ৮ অক্ষর। বড়-ছোট হাতের অক্ষর, সংখ্যা আর চিহ্ন মেশালে ভালো।':['Very weak','Weak','Fair','Good','Strong','Very strong'][s];
   });
 
   $('pf').addEventListener('submit',async e=>{
@@ -110,7 +110,7 @@ Admin.boot({key:'account',title:'My Account',perm:null,ready:async()=>{
       if(r.error)throw r.error;
       say('pm','পাসওয়ার্ড বদলানো হয়েছে। এখন থেকে নতুন পাসওয়ার্ড দিয়ে লগইন করবেন।',true);
       ['cur','n1','n2'].forEach(i=>$(i).value='');$('mt').style.width='0';
-      A.toast('পাসওয়ার্ড বদলানো হয়েছে');
+      A.toast('Password changed');
     }catch(err){say('pm',err.message&&/[ঀ-৿]/.test(err.message)?err.message:human(err))}
     b.disabled=false;
   });

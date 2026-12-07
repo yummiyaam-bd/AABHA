@@ -19,21 +19,21 @@
 <body>
 <div id="page">
   <section class="cards">
-    <div class="stat"><div class="top"><label>মোট পিস</label><div class="ic"><svg class="i"><use href="#i-box"/></svg></div></div><b id="c_tot">0</b></div>
-    <div class="stat"><div class="top"><label>সাইজ লাইন</label><div class="ic"><svg class="i"><use href="#i-tag"/></svg></div></div><b id="c_var">0</b></div>
-    <div class="stat"><div class="top"><label>কম স্টক</label><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div></div><b id="c_low">0</b></div>
-    <div class="stat"><div class="top"><label>স্টক শেষ</label><div class="ic"><svg class="i"><use href="#i-x"/></svg></div></div><b id="c_out">0</b></div>
+    <div class="stat"><div class="top"><label>Total pieces</label><div class="ic"><svg class="i"><use href="#i-box"/></svg></div></div><b id="c_tot">0</b></div>
+    <div class="stat"><div class="top"><label>Size lines</label><div class="ic"><svg class="i"><use href="#i-tag"/></svg></div></div><b id="c_var">0</b></div>
+    <div class="stat"><div class="top"><label>Low stock</label><div class="ic"><svg class="i"><use href="#i-alert"/></svg></div></div><b id="c_low">0</b></div>
+    <div class="stat"><div class="top"><label>Out of stock</label><div class="ic"><svg class="i"><use href="#i-x"/></svg></div></div><b id="c_out">0</b></div>
   </section>
 
   <section class="panel">
-    <div class="ph"><div><h2>স্টক ব্যবস্থাপনা</h2><small>সংখ্যা বদলালে নিজে থেকে সেভ হয়</small></div></div>
+    <div class="ph"><div><h2>Stock Management</h2><small>সংখ্যা বদলালে নিজে থেকে সেভ হয়</small></div></div>
     <div class="bar">
-      <input class="in" id="q" placeholder="পণ্য খুঁজুন...">
-      <select class="in" id="fl" style="max-width:200px"><option value="all">সব</option><option value="low">কম স্টক</option><option value="out">স্টক শেষ</option></select>
+      <input class="in" id="q" placeholder="Search products...">
+      <select class="in" id="fl" style="max-width:200px"><option value="all">All</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
     </div>
     <div class="tw"><table>
-      <thead><tr><th>পণ্য</th><th>সাইজ</th><th>স্টক</th><th>সতর্কতা সীমা</th><th>অবস্থা</th></tr></thead>
-      <tbody id="rows"><tr><td colspan="5" class="empty">লোড হচ্ছে...</td></tr></tbody>
+      <thead><tr><th>Product</th><th>Size</th><th>Stock</th><th>Alert level</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
     </table></div>
   </section>
 </div>
@@ -42,7 +42,7 @@
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc;
 let PN={}, ST=[];
 
-const stat=r=>Number(r.qty)<=0?['s-cancelled','শেষ']:Number(r.qty)<=Number(r.low_at??3)?['s-pending','কম']:['s-delivered','ঠিক আছে'];
+const stat=r=>Number(r.qty)<=0?['s-cancelled','Out']:Number(r.qty)<=Number(r.low_at??3)?['s-pending','Low']:['s-delivered','OK'];
 
 function summary(){
   const tot=ST.reduce((a,r)=>a+Number(r.qty),0);
@@ -59,7 +59,7 @@ async function load(){
     sb.from('stock').select('product_id,size,color,qty,low_at')
   ]);
   if(s.error||p.error){
-    $('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">ডেটা লোড হয়নি: ${esc((s.error||p.error).message)}</td></tr>`;return;
+    $('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">Failed to load data: ${esc((s.error||p.error).message)}</td></tr>`;return;
   }
   PN={}; (p.data||[]).forEach(x=>PN[x.id]=x);
   ST=(s.data||[]).slice().sort((a,b)=>((PN[a.product_id]||{}).name||'').localeCompare((PN[b.product_id]||{}).name||'')||String(a.size).localeCompare(String(b.size)));
@@ -84,16 +84,16 @@ function render(){
       <td><div class="qc"><button data-d="-1" data-i="${i}" type="button">&minus;</button><input class="in" type="number" min="0" step="1" value="${esc(r.qty)}" data-i="${i}" data-f="qty"><button data-d="1" data-i="${i}" type="button">+</button></div></td>
       <td><input class="in lw" type="number" min="0" step="1" value="${esc(r.low_at??3)}" data-i="${i}" data-f="low_at"></td>
       <td><span class="pill ${s[0]}" id="st${i}">${s[1]}</span></td></tr>`;
-  }).join(''):'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি।</td></tr>';
+  }).join(''):'<tr><td colspan="5" class="empty">Nothing found.</td></tr>';
 }
 
 async function save(i,field,val){
   const r=ST[i]; const v=Math.max(0,parseInt(val,10)||0);
   const {error}=await sb.from('stock').update({[field]:v}).eq('product_id',r.product_id).eq('size',r.size).eq('color',r.color);
-  if(error){A.toast('সেভ হয়নি: '+error.message);return}
+  if(error){A.toast('Not saved: '+error.message);return}
   r[field]=v;
   const el=$('st'+i); if(el){const s=stat(r); el.className='pill '+s[0]; el.textContent=s[1]}
-  summary(); A.toast('সেভ হয়েছে');
+  summary(); A.toast('Saved');
 }
 
 $('rows').onclick=e=>{
