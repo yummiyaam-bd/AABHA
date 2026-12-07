@@ -152,19 +152,19 @@
   <section class="panel aichat">
     <div class="topbar">
       <div>
-        <div class="ttl">AI সহকারী</div>
+        <div class="ttl">AI Assistant</div>
         <div class="sub" id="today"></div>
       </div>
       <div class="tools">
-        <button class="iconbtn" id="newChat" type="button" title="নতুন চ্যাট" aria-label="নতুন চ্যাট"><span class="i" data-ic="plus"></span></button>
-        <button class="iconbtn" id="clearBtn" type="button" title="চ্যাট ইতিহাস মুছুন" aria-label="চ্যাট ইতিহাস মুছুন"><span class="i" data-ic="trash"></span></button>
-        <button class="iconbtn" id="exportBtn" type="button" title="চ্যাট ডাউনলোড" aria-label="চ্যাট ডাউনলোড"><span class="i" data-ic="doc"></span></button>
-        <button class="iconbtn" id="bell" type="button" title="নোটিফিকেশন" aria-label="নোটিফিকেশন"><span class="i" data-ic="bell"></span><span class="n" id="bellN">0</span></button>
+        <button class="iconbtn" id="newChat" type="button" title="New chat" aria-label="New chat"><span class="i" data-ic="plus"></span></button>
+        <button class="iconbtn" id="clearBtn" type="button" title="Clear chat history" aria-label="Clear chat history"><span class="i" data-ic="trash"></span></button>
+        <button class="iconbtn" id="exportBtn" type="button" title="Download chat" aria-label="Download chat"><span class="i" data-ic="doc"></span></button>
+        <button class="iconbtn" id="bell" type="button" title="Notifications" aria-label="Notifications"><span class="i" data-ic="bell"></span><span class="n" id="bellN">0</span></button>
       </div>
     </div>
 
     <div class="notes" id="notes">
-      <div class="nh">নোটিফিকেশন</div>
+      <div class="nh">Notifications</div>
       <div id="noteList"></div>
     </div>
 
@@ -172,7 +172,7 @@
       <div class="col" id="msgs">
         <div class="hero" id="hero">
           <div class="mark">✦</div>
-          <h2>আজ কী জানতে চান?</h2>
+          <h2>What would you like to know today?</h2>
           <p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p>
           <div class="cards" id="cards"></div>
         </div>
@@ -182,9 +182,9 @@
     <div class="dock">
       <div class="chips" id="chips"></div>
       <div class="composer">
-        <textarea id="q" rows="1" placeholder="এখানে প্রশ্ন লিখুন..."></textarea>
-        <button class="round mic" id="mic" type="button" aria-label="ভয়েস"><span class="i" data-ic="chat"></span></button>
-        <button class="round send" id="send" type="button" aria-label="পাঠান" disabled><span class="i" data-ic="check"></span></button>
+        <textarea id="q" rows="1" placeholder="Type your question here..."></textarea>
+        <button class="round mic" id="mic" type="button" aria-label="Voice"><span class="i" data-ic="chat"></span></button>
+        <button class="round send" id="send" type="button" aria-label="Send" disabled><span class="i" data-ic="check"></span></button>
       </div>
       <div class="hint">স্টক, দাম বা অর্ডার বদলানোর আগে সবসময় আপনার কনফার্মেশন চাওয়া হবে।</div>
     </div>
@@ -195,17 +195,17 @@
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc;
 
 const SUGGESTS=[
-  {k:'সকালের সামারি',t:'আজকের ডেইলি সামারি দাও'},
-  {k:'আজকের বিক্রি',t:'আজ কয়টা অর্ডার, কত টাকার বিক্রি?'},
-  {k:'স্টক',t:'কম স্টকের পণ্য কোনগুলো?'},
-  {k:'লাভ',t:'এই মাসে নিট লাভ কত?'},
-  {k:'বিশ্লেষণ',t:'বেস্টসেলার বিশ্লেষণ করো (টপ ৫)'},
-  {k:'পরিকল্পনা',t:'রিস্টক সাজেশন দাও'},
-  {k:'গ্রাহক',t:'বারবার কেনা গ্রাহক কারা?'},
-  {k:'মার্কেটিং',t:'একটা ডিসকাউন্ট আইডিয়া দাও'}
+  {k:'Morning summary',t:'আজকের ডেইলি সামারি দাও'},
+  {k:'Today\'s sales',t:'আজ কয়টা অর্ডার, কত টাকার বিক্রি?'},
+  {k:'Stock',t:'কম স্টকের পণ্য কোনগুলো?'},
+  {k:'Profit',t:'এই মাসে নিট লাভ কত?'},
+  {k:'Analysis',t:'বেস্টসেলার বিশ্লেষণ করো (টপ ৫)'},
+  {k:'Planning',t:'রিস্টক সাজেশন দাও'},
+  {k:'Customers',t:'বারবার কেনা গ্রাহক কারা?'},
+  {k:'Marketing',t:'একটা ডিসকাউন্ট আইডিয়া দাও'}
 ];
-const CHIP_LIST=['আজকের ডেইলি সামারি','কম স্টক','Pending অর্ডার','এই মাসে নিট লাভ','ডিসকাউন্ট আইডিয়া','দেরির জন্য ক্ষমা চাওয়া মেসেজ'];
-const CHIP_Q={'আজকের ডেইলি সামারি':'আজকের ডেইলি সামারি দাও','কম স্টক':'কম স্টকের পণ্য কোনগুলো?','Pending অর্ডার':'কোন অর্ডারগুলো Pending?','এই মাসে নিট লাভ':'এই মাসে নিট লাভ কত?','ডিসকাউন্ট আইডিয়া':'একটা ডিসকাউন্ট আইডিয়া দাও','দেরির জন্য ক্ষমা চাওয়া মেসেজ':'দেরির জন্য ক্ষমা চাওয়া মেসেজ লিখে দাও'};
+const CHIP_LIST=['Daily summary','Low stock','Pending orders','Net profit this month','Discount idea','Delay apology message'];
+const CHIP_Q={'Daily summary':'আজকের ডেইলি সামারি দাও','Low stock':'কম স্টকের পণ্য কোনগুলো?','Pending orders':'কোন অর্ডারগুলো Pending?','Net profit this month':'এই মাসে নিট লাভ কত?','Discount idea':'একটা ডিসকাউন্ট আইডিয়া দাও','Delay apology message':'দেরির জন্য ক্ষমা চাওয়া মেসেজ লিখে দাও'};
 const MEM=12, HISTORY_LOAD=40;
 let history=[], ctx=null, ctxAt=0, busy=false, started=false, lastQ=null;
 let stockRows=[], prodRows=[], orderRows=[], brief=null, uid=null;
@@ -259,11 +259,11 @@ function botMsg(html,opts={}){
 
 function addActions(body,text,opts={}){
   const row=document.createElement('div');row.className='actions-row';
-  const cp=document.createElement('button');cp.className='ghost';cp.type='button';cp.textContent='কপি';
-  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(text);A.toast('কপি হয়েছে')};
+  const cp=document.createElement('button');cp.className='ghost';cp.type='button';cp.textContent='Copy';
+  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(text);A.toast('Copied')};
   row.appendChild(cp);
   if(opts.retry){
-    const rt=document.createElement('button');rt.className='ghost';rt.type='button';rt.textContent='আবার চেষ্টা';
+    const rt=document.createElement('button');rt.className='ghost';rt.type='button';rt.textContent='Retry';
     rt.onclick=()=>{if(lastQ)ask(lastQ,{regen:true})};
     row.appendChild(rt);
   }
@@ -397,11 +397,11 @@ function resolveAction(a){
     if(rows.length>1)return{error:'একাধিক রো মিলেছে, রংসহ বলুন'};
     const row=rows[0], label=esc(p.name)+' · '+esc(row.size)+(row.color?' · '+esc(row.color):'');
     return{
-      title:'স্টক বদলাবো?<br><b>'+label+'</b><br>'+esc(row.qty)+' → <b>'+qty+'</b>',
+      title:'Change stock?<br><b>'+label+'</b><br>'+esc(row.qty)+' → <b>'+qty+'</b>',
       target:p.name+' '+row.size,
       apply:async()=>{
         await upd('stock',{qty},[['product_id',row.product_id],['size',row.size],['color',row.color==null?null:row.color]]);
-        row.qty=qty;return 'স্টক: '+label+' → '+qty;
+        row.qty=qty;return 'Stock: '+label+' → '+qty;
       },
       mem:p.name+' '+row.size+' এর স্টক এখন '+qty+'।'
     };
@@ -418,9 +418,9 @@ function resolveAction(a){
     const cc=findCol(p,COST_COLS), cost=cc?Number(p[cc]):0;
     const warn=(cost>0&&np<=cost)?'⚠️ নতুন দাম কেনা দামের ('+taka(cost)+') সমান বা কম, লস হবে!':'';
     return{
-      title:'দাম বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+taka(old)+' → <b>'+taka(np)+'</b>',
+      title:'Change price?<br><b>'+esc(p.name)+'</b><br>'+taka(old)+' → <b>'+taka(np)+'</b>',
       warn,target:p.name,
-      apply:async()=>{await upd('products',{[pc]:np},[['id',p.id]]);p[pc]=np;return 'দাম: '+esc(p.name)+' → '+taka(np)},
+      apply:async()=>{await upd('products',{[pc]:np},[['id',p.id]]);p[pc]=np;return 'Price: '+esc(p.name)+' → '+taka(np)},
       mem:p.name+' এর দাম এখন '+taka(np)+'।'
     };
   }
@@ -438,10 +438,10 @@ function resolveAction(a){
     else if(typeof cur==='string'&&/^[A-Z]/.test(cur))val=act?'Active':'Inactive';
     else val=act?'active':'inactive';
     return{
-      title:'পণ্যের স্ট্যাটাস বদলাবো?<br><b>'+esc(p.name)+'</b><br>'+esc(cur)+' → <b>'+esc(val)+'</b>',
+      title:'Change product status?<br><b>'+esc(p.name)+'</b><br>'+esc(cur)+' → <b>'+esc(val)+'</b>',
       warn:act?'':'⚠️ Inactive করলে পণ্যটা ওয়েবসাইটে আর দেখা নাও যেতে পারে।',
       target:p.name,
-      apply:async()=>{await upd('products',{[sc]:val},[['id',p.id]]);p[sc]=val;return 'স্ট্যাটাস: '+esc(p.name)+' → '+esc(val)},
+      apply:async()=>{await upd('products',{[sc]:val},[['id',p.id]]);p[sc]=val;return 'Status: '+esc(p.name)+' → '+esc(val)},
       mem:p.name+' এখন '+val+'।'
     };
   }
@@ -456,13 +456,13 @@ function resolveAction(a){
     if(from===to)return{error:'অর্ডারটা আগে থেকেই '+to+' আছে'};
     if(from in RANK&&RANK[to]<=RANK[from])return{error:'অর্ডার পেছনের ধাপে নেওয়া যায় না'};
     return{
-      title:'অর্ডারের স্ট্যাটাস বদলাবো?<br><b>'+esc(od.order_no)+'</b> ('+taka(od.total)+')<br>'+esc(from)+' → <b>'+esc(to)+'</b>',
+      title:'Change order status?<br><b>'+esc(od.order_no)+'</b> ('+taka(od.total)+')<br>'+esc(from)+' → <b>'+esc(to)+'</b>',
       warn:to==='delivered'?'⚠️ Delivered করলে আর ফেরানো যাবে না।':'',
       target:'#'+od.order_no,
       apply:async()=>{
         const {error}=await sb.rpc('set_order_status',{p_order:od.id,p_status:to,p_note:'AI সহকারী থেকে'});
         if(error)throw error;
-        od.status=to;return 'অর্ডার '+esc(od.order_no)+' → '+esc(to)
+        od.status=to;return 'Order '+esc(od.order_no)+' → '+esc(to)
       },
       mem:'অর্ডার '+od.order_no+' এখন '+to+'।'
     };
@@ -477,18 +477,18 @@ function actionCard(body,a){
   card.innerHTML='<div class="t">'+r.title+'</div>'+(r.warn?'<div class="w">'+r.warn+'</div>':'')+
     '<div class="r"><button class="ok" type="button">Confirm</button><button class="no" type="button">Cancel</button></div>';
   const ok=card.querySelector('.ok'), no=card.querySelector('.no');
-  no.onclick=()=>{logAction(a.type,r.target,a,'cancelled');card.innerHTML='<div class="s">বাতিল করা হয়েছে।</div>'};
+  no.onclick=()=>{logAction(a.type,r.target,a,'cancelled');card.innerHTML='<div class="s">Cancelled.</div>'};
   ok.onclick=async()=>{
     ok.disabled=no.disabled=true;
     try{
       const msg=await r.apply();
       ctx=null;
-      card.innerHTML='<div class="s">✅ হয়ে গেছে: '+msg+'</div>';
+      card.innerHTML='<div class="s">✅ Done: '+msg+'</div>';
       logAction(a.type,r.target,a,'done');
       history.push({role:'user',text:'(আমি কনফার্ম করেছি, আপডেট হয়েছে)'},{role:'model',text:r.mem});
-      A.toast('আপডেট হয়েছে');
+      A.toast('Updated');
     }catch(err){
-      card.innerHTML='<div class="s err">সমস্যা: '+esc(err.message||err)+'</div>';
+      card.innerHTML='<div class="s err">Error: '+esc(err.message||err)+'</div>';
       logAction(a.type,r.target,{...a,error:String(err.message||err)},'failed');
     }
   };
@@ -531,7 +531,7 @@ async function ask(text,opts={}){
     saveMsg('user',text);saveMsg('model',sp.text||ans);
   }catch(err){
     wrap.classList.add('err');
-    body.innerHTML='সমস্যা হয়েছে: '+esc(err.message||err)+'<br><small>নেটওয়ার্ক বা সার্ভার চেক করে আবার চেষ্টা করুন।</small>';
+    body.innerHTML='Error: '+esc(err.message||err)+'<br><small>নেটওয়ার্ক বা সার্ভার চেক করে আবার চেষ্টা করুন।</small>';
     addActions(body,'',{retry:true});
   }
   setBusy(false);
@@ -546,17 +546,17 @@ async function showBrief(){
     const msg=document.createElement('div');msg.className='msg b';
     msg.innerHTML='<div class="avatar">✦</div><div class="body" style="flex:1;min-width:0"></div>';
     const card=document.createElement('div');card.className='brief';
-    card.innerHTML='<div class="bh"><b>সকালের সামারি</b><span>'+esc(b.day)+'</span></div>'+
+    card.innerHTML='<div class="bh"><b>Morning summary</b><span>'+esc(b.day)+'</span></div>'+
       '<div class="kpis">'+
-      '<div class="kpi"><span>আজকের অর্ডার</span><b>'+b.orders_that_day+'</b></div>'+
-      '<div class="kpi"><span>আজকের বিক্রি</span><b>'+taka(b.sales_that_day)+'</b></div>'+
-      '<div class="kpi"><span>গত ৭ দিন</span><b>'+taka(b.sales_last_7_days)+'</b></div>'+
-      '<div class="kpi"><span>Open অর্ডার</span><b>'+b.open_orders+'</b></div>'+
-      '<div class="kpi '+(b.low_stock_items?'warn':'')+'"><span>কম স্টক</span><b>'+b.low_stock_items+'</b></div>'+
-      '<div class="kpi"><span>ছাড়া কার্ট</span><b>'+b.abandoned_carts+'</b></div>'+
+      '<div class="kpi"><span>Orders today</span><b>'+b.orders_that_day+'</b></div>'+
+      '<div class="kpi"><span>Sales today</span><b>'+taka(b.sales_that_day)+'</b></div>'+
+      '<div class="kpi"><span>Last 7 days</span><b>'+taka(b.sales_last_7_days)+'</b></div>'+
+      '<div class="kpi"><span>Open orders</span><b>'+b.open_orders+'</b></div>'+
+      '<div class="kpi '+(b.low_stock_items?'warn':'')+'"><span>Low stock</span><b>'+b.low_stock_items+'</b></div>'+
+      '<div class="kpi"><span>Abandoned carts</span><b>'+b.abandoned_carts+'</b></div>'+
       '</div>';
     const row=document.createElement('div');row.className='actions-row';
-    const btn=document.createElement('button');btn.className='ghost';btn.type='button';btn.textContent='বিস্তারিত বিশ্লেষণ করো';
+    const btn=document.createElement('button');btn.className='ghost';btn.type='button';btn.textContent='Detailed analysis';
     btn.onclick=()=>ask('আজকের ডেইলি সামারি বিস্তারিত দাও, কী করা উচিত তাও বলো');
     row.appendChild(btn);card.appendChild(row);
     msg.querySelector('.body').appendChild(card);
@@ -571,7 +571,7 @@ async function loadNotes(){
     const rows=data||[], unread=rows.filter(r=>!r.read);
     const n=$('bellN');n.textContent=unread.length;n.style.display=unread.length?'block':'none';
     const list=$('noteList');
-    list.innerHTML=rows.length?rows.map(r=>'<div class="ni'+(r.read?'':' unread')+'" data-id="'+r.id+'">'+esc(r.title_bn||r.title_en)+'<small>'+esc(r.body_bn||r.body_en||'')+' · '+new Date(r.at).toLocaleString('bn-BD')+'</small></div>').join(''):'<div class="empty">কোনো নোটিফিকেশন নেই।</div>';
+    list.innerHTML=rows.length?rows.map(r=>'<div class="ni'+(r.read?'':' unread')+'" data-id="'+r.id+'">'+esc(r.title_bn||r.title_en)+'<small>'+esc(r.body_bn||r.body_en||'')+' · '+new Date(r.at).toLocaleString('bn-BD')+'</small></div>').join(''):'<div class="empty">No notifications.</div>';
     list.querySelectorAll('.ni').forEach(el=>el.onclick=async()=>{
       try{await sb.from('notifications').update({read:true}).eq('id',el.dataset.id)}catch(_){}
       loadNotes();
@@ -597,7 +597,7 @@ function setupMic(){
   const make=(lang)=>{
     const r=new SR();
     r.lang=lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-    r.onstart=()=>{listening=true;m.classList.add('on');$('q').placeholder='শুনছি... বলুন'};
+    r.onstart=()=>{listening=true;m.classList.add('on');$('q').placeholder='Listening... speak now'};
     r.onresult=ev=>{
       let interim='',finalT='';
       for(const res of ev.results){
@@ -615,7 +615,7 @@ function setupMic(){
       if(e.error==='language-not-supported'&&lang!=='en-US'){recog=make('en-US');try{recog.start()}catch(_){}return}
       A.toast(ERR[e.error]||('ভয়েস ত্রুটি: '+e.error));
     };
-    r.onend=()=>{listening=false;m.classList.remove('on');$('q').placeholder='এখানে প্রশ্ন লিখুন...'};
+    r.onend=()=>{listening=false;m.classList.remove('on');$('q').placeholder='Type your question here...'};
     return r;
   };
   m.onclick=()=>{
@@ -628,28 +628,28 @@ function setupMic(){
 /* ---------- নতুন চ্যাট, এক্সপোর্ট ---------- */
 function newChat(){
   history=[];started=false;
-  $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>আজ কী জানতে চান?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
+  $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>What would you like to know today?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
   renderCards();
-  A.toast('নতুন চ্যাট শুরু হয়েছে');
+  A.toast('New chat started');
 }
 function exportChat(){
-  const lines=history.map(h=>(h.role==='user'?'আপনি: ':'AI: ')+h.text);
-  if(!lines.length){A.toast('এক্সপোর্ট করার কিছু নেই');return}
+  const lines=history.map(h=>(h.role==='user'?'You: ':'AI: ')+h.text);
+  if(!lines.length){A.toast('Nothing to export');return}
   const blob=new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aabha-ai-chat-'+dkey(Date.now())+'.txt';
   document.body.appendChild(a);a.click();a.remove();
 }
 async function clearHistory(){
-  if(!confirm('সব চ্যাট ইতিহাস মুছে ফেলবেন? এটা ফেরানো যাবে না।'))return;
+  if(!confirm('Delete all chat history? এটা ফেরানো যাবে না।'))return;
   try{
     const {error}=await sb.from('ai_chats').delete().eq('user_id',uid);
     if(error)throw error;
     history=[];started=false;
-    $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>আজ কী জানতে চান?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
+    $('msgs').innerHTML='<div class="hero" id="hero"><div class="mark">✦</div><h2>What would you like to know today?</h2><p>বিক্রি, স্টক, লাভ, অর্ডার, বা নতুন আইডিয়া — যেকোনো কিছু জিজ্ঞেস করুন।</p><div class="cards" id="cards"></div></div>';
     renderCards();
-    A.toast('চ্যাট ইতিহাস মুছে ফেলা হয়েছে');
+    A.toast('Chat history deleted');
   }catch(err){
-    A.toast('মুছতে পারেনি: '+(err.message||err));
+    A.toast('Could not delete: '+(err.message||err));
   }
 }
 function renderCards(){
@@ -677,7 +677,7 @@ Admin.boot({key:'ai',title:'AI Assistant',perm:'reports',ready:async()=>{
   showBrief();
   loadNotes();
   setInterval(loadNotes,60000);
-  A.onRefresh=()=>{ctx=null;A.toast('ডেটা রিফ্রেশ হচ্ছে');showBrief();loadNotes()};
+  A.onRefresh=()=>{ctx=null;A.toast('Refreshing data');showBrief();loadNotes()};
 }});
 </script>
 </body>

@@ -12,22 +12,22 @@
 <body>
 <div id="page">
   <section class="panel">
-    <div class="ph"><div><h2>অ্যাক্টিভিটি লগ</h2><small>কে, কখন, কী বদলেছে</small></div></div>
+    <div class="ph"><div><h2>Activity Log</h2><small>কে, কখন, কী বদলেছে</small></div></div>
     <div class="bar">
       <select class="in" id="ft" style="max-width:190px">
-        <option value="">সব টেবিল</option>
+        <option value="">All tables</option>
         <option>orders</option><option>order_items</option><option>order_events</option>
         <option>products</option><option>stock</option><option>profiles</option>
         <option>expenses</option><option>notifications</option><option>carts</option>
       </select>
       <select class="in" id="fa" style="max-width:170px">
-        <option value="">সব কাজ</option><option value="insert">নতুন</option><option value="update">বদল</option><option value="delete">মোছা</option>
+        <option value="">All actions</option><option value="insert">New</option><option value="update">Changed</option><option value="delete">Deleted</option>
       </select>
-      <input class="in" id="q" placeholder="ইমেইল / আইডি খুঁজুন..." style="max-width:260px">
+      <input class="in" id="q" placeholder="Search email / ID..." style="max-width:260px">
     </div>
     <div class="tw"><table style="min-width:860px">
-      <thead><tr><th>কখন</th><th>কে</th><th>কাজ</th><th>কী বদলেছে</th><th></th></tr></thead>
-      <tbody id="rows"><tr><td colspan="5" class="empty">লোড হচ্ছে...</td></tr></tbody>
+      <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Changes</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
     </table></div>
     <div id="more" style="padding:16px 24px;text-align:center"></div>
   </section>
@@ -66,12 +66,12 @@ async function load(){
   if($('ft').value) q=q.eq('tbl',$('ft').value);
   const r=await q;
   if(r.error){
-    $('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">ডেটা লোড হয়নি: ${esc(r.error.message)}</td></tr>`;
+    $('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">Failed to load data: ${esc(r.error.message)}</td></tr>`;
     return;
   }
   ROWS=r.data||[];
   render();
-  $('more').innerHTML=ROWS.length>=LIM?'<button class="btn g sm" id="mb" type="button">আরও দেখান</button>':'';
+  $('more').innerHTML=ROWS.length>=LIM?'<button class="btn g sm" id="mb" type="button">Load more</button>':'';
 }
 
 function render(){
@@ -83,23 +83,23 @@ function render(){
   });
   $('rows').innerHTML=L.length?L.map(([r,i])=>{
     const d=diff(r.old_data,r.new_data);
-    const sum=d.length?d.slice(0,2).map(x=>esc(x[0])+': '+(r.old_data?esc(fmt(x[1])).slice(0,24)+' → ':'')+esc(fmt(x[2])).slice(0,24)).join('<br>')+(d.length>2?`<div class="sub">+${d.length-2} টি ঘর</div>`:''):'<span class="sub">—</span>';
+    const sum=d.length?d.slice(0,2).map(x=>esc(x[0])+': '+(r.old_data?esc(fmt(x[1])).slice(0,24)+' → ':'')+esc(fmt(x[2])).slice(0,24)).join('<br>')+(d.length>2?`<div class="sub">+${d.length-2}  fields</div>`:''):'<span class="sub">—</span>';
     return `<tr>
       <td>${esc(A.fmtDate(r.at))}</td>
-      <td>${r.actor_email?esc(r.actor_email):'<span class="sub">সিস্টেম</span>'}</td>
+      <td>${r.actor_email?esc(r.actor_email):'<span class="sub">System</span>'}</td>
       <td><span class="pill ${actCls(r.action)}">${esc(r.action||'')}</span><div class="sub">${esc(r.tbl||'')} · ${esc(String(r.record_id||'').slice(0,12))}</div></td>
       <td class="sub" style="color:var(--ink)">${sum}</td>
-      <td><button class="btn g sm" data-i="${i}">দেখুন</button></td></tr>`;
-  }).join(''):'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি।</td></tr>';
+      <td><button class="btn g sm" data-i="${i}">View</button></td></tr>`;
+  }).join(''):'<tr><td colspan="5" class="empty">Nothing found.</td></tr>';
 }
 
 function show(i){
   const r=ROWS[i], d=diff(r.old_data,r.new_data);
   $('mt').textContent=(r.tbl||'')+' · '+(r.action||'');
-  $('mbody').innerHTML=`<p class="sub" style="margin:0 0 14px">${esc(A.fmtDate(r.at))} · ${esc(r.actor_email||'সিস্টেম')} · ID: ${esc(r.record_id)}</p>`
-    +(d.length?`<div class="tw"><table style="min-width:420px"><thead><tr><th>ঘর</th><th>আগে</th><th>পরে</th></tr></thead><tbody>${
+  $('mbody').innerHTML=`<p class="sub" style="margin:0 0 14px">${esc(A.fmtDate(r.at))} · ${esc(r.actor_email||'System')} · ID: ${esc(r.record_id)}</p>`
+    +(d.length?`<div class="tw"><table style="min-width:420px"><thead><tr><th>Field</th><th>Before</th><th>After</th></tr></thead><tbody>${
       d.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td class="sub">${esc(fmt(x[1]))}</td><td>${esc(fmt(x[2]))}</td></tr>`).join('')
-    }</tbody></table></div>`:'<div class="empty">কোনো পরিবর্তন নেই</div>');
+    }</tbody></table></div>`:'<div class="empty">No changes</div>');
   $('md').classList.add('open');
 }
 

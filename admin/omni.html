@@ -80,13 +80,13 @@
     <aside class="om-c om-ag"><h3>AI Agents</h3><div id="ags"></div></aside>
     <main class="om-c om-mid">
       <section class="vc" id="v-voice" hidden>
-        <div class="vt" id="vt">কথা বলতে মাইকে চাপুন</div><div class="vs">বাংলা, English বা মিশ্র ভাষায় বলুন</div>
+        <div class="vt" id="vt">Tap the mic to speak</div><div class="vs">বাংলা, English বা মিশ্র ভাষায় বলুন</div>
         <button class="mic" id="mic" aria-label="mic">🎙</button>
         <div class="wv" id="wv"></div>
-        <div class="tr" id="tr">লাইভ ট্রান্সক্রিপশন এখানে দেখাবে…</div>
-        <div class="vsay" id="vsay">OMNI-র উত্তর এখানে আসবে…</div>
+        <div class="tr" id="tr">Live transcript appears here…</div>
+        <div class="vsay" id="vsay">OMNI reply appears here…</div>
         <div class="vr">
-          <select id="vsel" style="max-width:190px"></select><button id="vtest">🔈 টেস্ট</button><label><input type="checkbox" id="spk" checked> 🔊 উত্তর শোনাও</label><button id="stopsp">⏹ থামাও</button></div>
+          <select id="vsel" style="max-width:190px"></select><button id="vtest">🔈 Test</button><label><input type="checkbox" id="spk" checked> 🔊 Read replies aloud</label><button id="stopsp">⏹ Stop</button></div>
       </section>
       <section class="ch" id="v-chat">
         <div class="orb"></div>
@@ -95,9 +95,9 @@
       </section>
       <section id="v-agent" hidden></section>
       <div class="qa" id="qa"></div>
-      <div class="inp" id="gin"><input id="ti" placeholder="যেকোনো কিছু জিজ্ঞেস করুন…" autocomplete="off"><button id="sd" aria-label="send">➤</button></div>
+      <div class="inp" id="gin"><input id="ti" placeholder="Ask anything…" autocomplete="off"><button id="sd" aria-label="send">➤</button></div>
     </main>
-    <aside class="om-c" id="wsc"><div class="wsh"><h3>Live Workspace</h3><button id="clr">মুছুন</button></div><div id="ws"><div class="empty2">প্রশ্ন করলে চার্ট, টেবিল ও কার্ড এখানে দেখাবে।</div></div></aside>
+    <aside class="om-c" id="wsc"><div class="wsh"><h3>Live Workspace</h3><button id="clr">Clear</button></div><div id="ws"><div class="empty2">প্রশ্ন করলে চার্ট, টেবিল ও কার্ড এখানে দেখাবে।</div></div></aside>
   </div>
 </div>
 </div>
@@ -123,12 +123,12 @@ function selAg(id){SEL=id;$('om').dataset.sel='1';drawAg();renderAgent()}
 function renderAgent(){const a=AG.find(x=>x[0]===SEL),box=$('v-agent');
  if(!a){box.innerHTML='<div class="empty2">বাঁ পাশ থেকে একটি এজেন্ট বেছে নিন।</div>';return}
  const soon=a[0]==='sup';
- box.innerHTML=`<button class="abk" id="abk">← সব এজেন্ট</button><div class="ah"><div class="ag-i" style="width:52px;height:52px;font-size:26px">${a[1]}</div><div><h3 style="margin:0">${a[2]}</h3><small class="sub">${a[3]} · ${soon?'শীঘ্রই আসছে':'প্রস্তুত'}</small></div></div>
+ box.innerHTML=`<button class="abk" id="abk">← All agents</button><div class="ah"><div class="ag-i" style="width:52px;height:52px;font-size:26px">${a[1]}</div><div><h3 style="margin:0">${a[2]}</h3><small class="sub">${a[3]} · ${soon?'Coming soon':'Ready'}</small></div></div>
  <p class="ad">${a[4]}</p>
  <div class="qa" id="aqa">${a[5].map(q=>'<button>'+esc(q)+'</button>').join('')}</div>
  <div class="msgs" id="amsgs"></div>
- <div class="inp"><input id="ati" placeholder="${soon?'এই এজেন্ট শীঘ্রই আসছে':esc(a[2])+'-কে জিজ্ঞেস করুন…'}" ${soon?'disabled':''} autocomplete="off"><button id="asd" ${soon?'disabled':''}>➤</button></div>
- <h4 class="hh">সর্বশেষ কাজ</h4><div class="lg">${LOG[a[0]].length?LOG[a[0]].slice(0,6).map(x=>'<p>• '+esc(x)+'</p>').join(''):'<p class="sub">এখনো কোনো কাজ নেই</p>'}</div>`;
+ <div class="inp"><input id="ati" placeholder="${soon?'This agent is coming soon':'Ask '+esc(a[2])+'…'}" ${soon?'disabled':''} autocomplete="off"><button id="asd" ${soon?'disabled':''}>➤</button></div>
+ <h4 class="hh">Recent activity</h4><div class="lg">${LOG[a[0]].length?LOG[a[0]].slice(0,6).map(x=>'<p>• '+esc(x)+'</p>').join(''):'<p class="sub">No activity yet</p>'}</div>`;
  gH(a[0]).forEach(m=>addMsg(m.role==='user'?'u':'a',m.content,$('amsgs')));
  $('abk').onclick=()=>{SEL=null;$('om').dataset.sel='0';drawAg();renderAgent()};
  $('aqa').onclick=e=>{const b=e.target.closest('button');if(b)send(b.textContent,a[0])};
@@ -144,7 +144,7 @@ function addMsg(c,t,box){box=box||$('msgs');const d=document.createElement('div'
 function blk(b){let h='<div class="wb"><h4>'+esc(b.title||'')+'</h4>';
  if(b.type==='stats')h+='<div class="st">'+b.items.map(i=>`<div><small>${esc(i.l)}</small><b>${esc(i.v)}</b>${i.d?`<em class="${i.d[0]==='-'?'dn':'up'}">${esc(i.d)}</em>`:''}</div>`).join('')+'</div>';
  else if(b.type==='chart'){const mx=Math.max(1,...b.values);h+='<div class="ct">'+b.values.map((v,i)=>`<div title="${esc(b.labels[i])}: ${A.money(v)}"><i class="${b.fc!=null&&i>=b.fc?'f':''}" style="height:${v?Math.max(3,v/mx*100):0}%"></i><span>${esc(b.labels[i])}</span></div>`).join('')+'</div>'}
- else if(b.type==='table')h+=b.rows.length?'<div class="wt"><table><thead><tr>'+b.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty2">কোনো তথ্য নেই।</div>';
+ else if(b.type==='table')h+=b.rows.length?'<div class="wt"><table><thead><tr>'+b.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<div class="empty2">No data.</div>';
  return h+'</div>'}
 function showBlocks(bs){const w=$('ws');if(w.querySelector('.empty2'))w.innerHTML='';w.insertAdjacentHTML('afterbegin',bs.slice().reverse().map(blk).join(''));w.scrollTop=0}
 $('clr').onclick=()=>{$('ws').innerHTML='<div class="empty2">প্রশ্ন করলে চার্ট, টেবিল ও কার্ড এখানে দেখাবে।</div>'};
@@ -162,22 +162,22 @@ function bsay(t){if(!window.speechSynthesis)return;
 async function ttsGet(t){
  const r=await sb.functions.invoke('omni-ai',{body:{tts:t,voice:$('vsel').value}});
  if(r.error){let m=r.error.message;try{const x=await r.error.context.text();try{m=JSON.parse(x).error||x}catch(_){m=x||m}}catch(_){}throw new Error(m)}
- if(!r.data||r.data.error||!r.data.audio)throw new Error((r.data&&r.data.error)||'অডিও আসেনি');
+ if(!r.data||r.data.error||!r.data.audio)throw new Error((r.data&&r.data.error)||'No audio received');
  const bin=atob(r.data.audio),n=bin.length,buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n,true);
  const u8=new Uint8Array(buf,44);for(let i=0;i<n;i++)u8[i]=bin.charCodeAt(i);
  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-function playUrl(url){return new Promise((res,rej)=>{const a=new Audio(url);a.playbackRate=1.1;a._r=res;AUD=a;a.onended=()=>res();a.onerror=()=>rej(new Error('অডিও চলেনি'));a.play().catch(rej)})}
+function playUrl(url){return new Promise((res,rej)=>{const a=new Audio(url);a.playbackRate=1.1;a._r=res;AUD=a;a.onended=()=>res();a.onerror=()=>rej(new Error('Audio failed to play'));a.play().catch(rej)})}
 async function say(t){stopAudio();t=clean(t);if(!t)return;const tok=SAYTOK;
  const sn=(t.match(/[^।.!?]+[।.!?]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
  const parts=sn.length>1?[sn[0],sn.slice(1).join(' ')]:[t];
  const ps=parts.map(p=>ttsGet(p.slice(0,800)));ps.forEach(p=>p.catch(()=>{}));
  let i=0;
  try{for(;i<ps.length;i++){const url=await ps[i];if(tok!==SAYTOK)return;await playUrl(url);if(tok!==SAYTOK)return}}
- catch(e){if(tok!==SAYTOK)return;console.log('tts',e);A.toast('উন্নত কণ্ঠ চলেনি ('+String(e.message).slice(0,70)+'), সাধারণ কণ্ঠে বলছি');bsay(parts.slice(i).join(' '))}}
+ catch(e){if(tok!==SAYTOK)return;console.log('tts',e);A.toast('Premium voice failed ('+String(e.message).slice(0,70)+'), using standard voice');bsay(parts.slice(i).join(' '))}}
 function speak(t){if($('spk').checked)say(t)}
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=loadV;loadV()}
-$('vsel').innerHTML=[['Kore','মেয়ের কণ্ঠ: কোর (স্পষ্ট)'],['Zephyr','মেয়ের কণ্ঠ: জেফির (উজ্জ্বল)'],['Leda','মেয়ের কণ্ঠ: লেডা (কোমল)'],['Aoede','মেয়ের কণ্ঠ: আয়োডি (হালকা)']].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+$('vsel').innerHTML=[['Kore','Female voice: Kore (clear)'],['Zephyr','Female voice: Zephyr (bright)'],['Leda','Female voice: Leda (soft)'],['Aoede','Female voice: Aoede (light)']].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
 try{const g=localStorage.getItem('omni_gv');if(g)$('vsel').value=g}catch(e){}
 $('vsel').onchange=()=>{try{localStorage.setItem('omni_gv',$('vsel').value)}catch(e){}};
 $('vtest').onclick=()=>say('আসসালামু আলাইকুম, আমি ওমনি। আজকের বিক্রি দেখাবো?');
@@ -185,14 +185,14 @@ $('vtest').onclick=()=>say('আসসালামু আলাইকুম, আ�
 async function send(t,ag){ag=ag||'ceo';t=String(t||'').trim();if(!t||busy)return;busy=true;
  const agentUI=$('om').dataset.m==='agent'&&SEL===ag&&ag!=='sup',box=agentUI?$('amsgs'):$('msgs');
  if(agentUI)$('ati').value='';else $('ti').value='';
- const H=gH(ag);addMsg('u',t,box);H.push({role:'user',content:t});const th=addMsg('a t','ভাবছি…',box);
- if(!agentUI)$('vsay').textContent='ভাবছি…';setAg([ag],'w');let ok=false;
+ const H=gH(ag);addMsg('u',t,box);H.push({role:'user',content:t});const th=addMsg('a t','Thinking…',box);
+ if(!agentUI)$('vsay').textContent='Thinking…';setAg([ag],'w');let ok=false;
  try{const r=await Promise.race([sb.functions.invoke('omni-ai',{body:{messages:H.slice(-12),agent:ag,mode:$('om').dataset.m}}),new Promise((_,rj)=>setTimeout(()=>rj(new Error('৭০ সেকেন্ডে উত্তর আসেনি। Supabase → Edge Functions → omni-ai → Logs দেখুন।')),70000))]);
-  if(r.error){let m=r.error.message||'অজানা সমস্যা';try{const x=await r.error.context.text();try{const j=JSON.parse(x);m=j.error||j.message||x}catch(_){m=x||m}}catch(_){}throw new Error(m)}
-  if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'খালি উত্তর এসেছে');
-  const d=r.data;th.className='mg a';th.textContent=d.reply||'(উত্তর নেই)';if(!agentUI)$('vsay').textContent=d.reply||'';H.push({role:'assistant',content:d.reply||''});
+  if(r.error){let m=r.error.message||'Unknown error';try{const x=await r.error.context.text();try{const j=JSON.parse(x);m=j.error||j.message||x}catch(_){m=x||m}}catch(_){}throw new Error(m)}
+  if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Empty reply received');
+  const d=r.data;th.className='mg a';th.textContent=d.reply||'(No reply)';if(!agentUI)$('vsay').textContent=d.reply||'';H.push({role:'assistant',content:d.reply||''});
   const ags=[...new Set((d.used||[]).map(u=>TA[u]).filter(Boolean))],ent=t.slice(0,60)+' — '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  if(ag==='ceo'){ags.forEach(i=>LOG[i].unshift(ent));if(ags.length>1)LOG.ceo.unshift('সমন্বয়: '+ags.length+' এজেন্ট — '+t.slice(0,40))}else LOG[ag].unshift(ent);
+  if(ag==='ceo'){ags.forEach(i=>LOG[i].unshift(ent));if(ags.length>1)LOG.ceo.unshift('Coordination: '+ags.length+' agents — '+t.slice(0,40))}else LOG[ag].unshift(ent);
   if(d.blocks&&d.blocks.length)showBlocks(d.blocks);
   if(d.reply&&$('om').dataset.m==='voice')speak(d.reply);ok=true;
  }catch(e){th.className='mg a';th.textContent='⚠️ '+e.message;if(!agentUI)$('vsay').textContent=th.textContent;H.pop()}
@@ -202,7 +202,7 @@ $('qa').innerHTML=QA.map(q=>'<button>'+esc(q)+'</button>').join('');$('qa').oncl
 
 /* ভয়েস ইনপুট: মাইকে রেকর্ড করে Gemini দিয়ে লেখায় রূপান্তর (সব ব্রাউজারে চলে) */
 $('wv').innerHTML=Array.from({length:30},(_,i)=>`<i style="--d:${(i*0.07).toFixed(2)}s"></i>`).join('');
-function setL(on){listening=on;$('mic').classList.toggle('on',on);$('wv').classList.toggle('on',on);$('vt').textContent=on?'শুনছি… বলুন':'কথা বলতে মাইকে চাপুন'}
+function setL(on){listening=on;$('mic').classList.toggle('on',on);$('wv').classList.toggle('on',on);$('vt').textContent=on?'Listening… speak':'Tap the mic to speak'}
 const vmsg=t=>{$('tr').textContent=t};
 let MR=null,ST=null,AC=null,chunks=[];
 function stopRec(){try{MR&&MR.state!=='inactive'&&MR.stop()}catch(e){}}
@@ -210,13 +210,13 @@ async function stt(blob){
  const b64=await new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
  const r=await sb.functions.invoke('omni-ai',{body:{stt:b64,mime:(blob.type||'audio/webm').split(';')[0]}});
  if(r.error){let m=r.error.message;try{const x=await r.error.context.text();try{m=JSON.parse(x).error||x}catch(_){m=x||m}}catch(_){}throw new Error(m)}
- if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'লেখায় রূপান্তর হয়নি');
+ if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Transcription failed');
  return String(r.data.text||'').trim()}
 $('mic').onclick=async()=>{
  if(listening){stopRec();return}
  if(busy)return;
  if(!navigator.mediaDevices||!window.MediaRecorder){vmsg('⚠️ এই ব্রাউজারে মাইক রেকর্ডিং চলে না। নিচের বক্সে লিখুন।');return}
- stopAudio();vmsg('মাইক চালু হচ্ছে…');sb.functions.invoke('omni-ai',{body:{ping:1}}).catch(()=>{});
+ stopAudio();vmsg('Starting mic…');sb.functions.invoke('omni-ai',{body:{ping:1}}).catch(()=>{});
  try{ST=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
  catch(e){vmsg('⚠️ মাইকের অনুমতি পাওয়া যায়নি। ব্রাউজারের সাইট সেটিংসে মাইক Allow করুন।');return}
  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(x=>MediaRecorder.isTypeSupported(x))||'';
@@ -230,10 +230,10 @@ $('mic').onclick=async()=>{
  MR.onstop=async()=>{clearInterval(timer);ST.getTracks().forEach(x=>x.stop());try{AC&&AC.close()}catch(e){}setL(false);
   const blob=new Blob(chunks,{type:MR.mimeType||mt||'audio/webm'});
   if(!spoke&&blob.size<4000){vmsg('কিছু শুনতে পাইনি। আবার মাইক চেপে বলুন।');return}
-  vmsg('বুঝে নিচ্ছি…');
+  vmsg('Processing…');
   try{const text=await stt(blob);if(!text){vmsg('কিছু বুঝতে পারিনি। আবার বলুন।');return}vmsg(text);send(text)}
   catch(e){vmsg('⚠️ '+e.message)}};
- MR.start();setL(true);vmsg('শুনছি… এখন বলুন (থামলে নিজেই শেষ হবে)')};
+ MR.start();setL(true);vmsg('Listening… speak now (stops automatically when you pause)')};
 $('stopsp').onclick=stopAudio;
 
 Admin.boot({key:'omni',title:'OMNI AI',ready:async()=>{

@@ -121,139 +121,139 @@ table.ct{width:100%;border-collapse:collapse;font-size:13px}
   <div class="qs" id="stats"></div>
 
   <div class="cx-row" id="tabs">
-    <button class="cb on" data-t="cus">👥 গ্রাহক</button>
-    <button class="cb" data-t="seg">🎯 সেগমেন্ট</button>
-    <button class="cb" data-t="loy">⭐ লয়্যালটি</button>
-    <button class="cb" data-t="ref">🤝 রেফারেল</button>
-    <button class="cb" data-t="sup">💬 সাপোর্ট <span class="cr-un" id="unc" hidden></span></button>
-    <button class="cb" data-t="off">🎁 অফার</button>
-    <button class="cb" data-t="add">+ নতুন</button>
+    <button class="cb on" data-t="cus">👥 Customers</button>
+    <button class="cb" data-t="seg">🎯 Segments</button>
+    <button class="cb" data-t="loy">⭐ Loyalty</button>
+    <button class="cb" data-t="ref">🤝 Referrals</button>
+    <button class="cb" data-t="sup">💬 Support <span class="cr-un" id="unc" hidden></span></button>
+    <button class="cb" data-t="off">🎁 Offers</button>
+    <button class="cb" data-t="add">+ New</button>
   </div>
 
   <div class="ws" id="ws" data-tab="cus">
 
-    <!-- ===== গ্রাহক ===== -->
+    <!-- ===== customers ===== -->
     <section id="t-cus">
       <div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-        <div class="cx-card"><h4>নতুন গ্রাহক (গত ১৪ দিন)</h4><div class="bars" id="ch-new"></div></div>
-        <div class="cx-card"><h4>VIP টিয়ার বিভাজন</h4><div class="hb" id="ch-tier"></div></div>
-        <div class="cx-card"><h4>সেরা ৫ গ্রাহক (LTV)</h4><div class="lb" id="ch-top"></div></div>
+        <div class="cx-card"><h4>New customers (last 14 days)</h4><div class="bars" id="ch-new"></div></div>
+        <div class="cx-card"><h4>VIP tier breakdown</h4><div class="hb" id="ch-tier"></div></div>
+        <div class="cx-card"><h4>Top 5 customers (LTV)</h4><div class="lb" id="ch-top"></div></div>
       </div>
-      <input class="cr-in" id="q" placeholder="🔍 নাম, ফোন বা রেফারেল কোড খুঁজুন...">
+      <input class="cr-in" id="q" placeholder="🔍 Search name, phone or referral code...">
       <div class="cx-row" id="segs">
-        <button class="cb on" data-s="all">সব</button><button class="cb" data-s="new">নতুন</button><button class="cb" data-s="regular">নিয়মিত</button><button class="cb" data-s="vip">VIP</button><button class="cb" data-s="risk">ঝুঁকিতে</button><button class="cb" data-s="inactive">নিষ্ক্রিয়</button><button class="cb" data-s="lead">অর্ডার নেই</button>
+        <button class="cb on" data-s="all">All</button><button class="cb" data-s="new">New</button><button class="cb" data-s="regular">Regular</button><button class="cb" data-s="vip">VIP</button><button class="cb" data-s="risk">At risk</button><button class="cb" data-s="inactive">Inactive</button><button class="cb" data-s="lead">No orders</button>
       </div>
       <div class="cx-row">
         <select class="cr-in" id="tierf" style="margin:0;max-width:160px">
-          <option value="">সব টিয়ার</option><option value="vip">VIP</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option>
+          <option value="">All tiers</option><option value="vip">VIP</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option>
         </select>
         <select class="cr-in" id="sort" style="margin:0;max-width:200px">
-          <option value="recent">সাম্প্রতিক অর্ডার</option><option value="orders">বেশি অর্ডার</option><option value="spent">বেশি কেনাকাটা</option><option value="ltv">বেশি প্রেডিক্টেড LTV</option><option value="pts">বেশি পয়েন্ট</option>
+          <option value="recent">Recent order</option><option value="orders">Most orders</option><option value="spent">Highest spend</option><option value="ltv">Highest predicted LTV</option><option value="pts">Most points</option>
         </select>
         <button class="cb" id="csv">⬇ CSV</button>
       </div>
-      <div id="list"><div class="empty">লোড হচ্ছে...</div></div>
+      <div id="list"><div class="empty">Loading...</div></div>
     </section>
 
-    <!-- ===== সেগমেন্ট ===== -->
+    <!-- ===== segments ===== -->
     <section id="t-seg">
       <div class="cx-card" style="margin-bottom:12px">
-        <h4>🎯 স্মার্ট সেগমেন্ট (অটো)</h4>
+        <h4>🎯 Smart segments (auto)</h4>
         <div class="cx-row" id="autoseg" style="flex-wrap:wrap;overflow:visible"></div>
       </div>
       <div class="cx-card" style="margin-bottom:12px">
-        <h4>নিজের সেগমেন্ট বানান</h4>
+        <h4>Create your own segment</h4>
         <div class="fg">
-          <div><label>সেগমেন্টের নাম</label><input class="cr-in" id="sg-name" placeholder="যেমন: ঈদ VIP"></div>
-          <div><label>টিয়ার</label><select class="cr-in" id="sg-tier"><option value="">যেকোনো</option><option value="vip">VIP</option><option value="gold">Gold+</option><option value="silver">Silver+</option><option value="bronze">শুধু Bronze</option></select></div>
-          <div><label>কমপক্ষে অর্ডার</label><input class="cr-in" id="sg-mino" type="number" min="0" placeholder="0"></div>
-          <div><label>কমপক্ষে কেনা (৳)</label><input class="cr-in" id="sg-mins" type="number" min="0" placeholder="0"></div>
-          <div><label>সর্বোচ্চ কেনা (৳)</label><input class="cr-in" id="sg-maxs" type="number" min="0" placeholder="∞"></div>
-          <div><label>কতদিন অর্ডার নেই (≥)</label><input class="cr-in" id="sg-idmin" type="number" min="0" placeholder="0"></div>
-          <div><label>শেষ অর্ডার (≤ দিন আগে)</label><input class="cr-in" id="sg-idmax" type="number" min="0" placeholder="∞"></div>
-          <div><label>অর্ডার আছে?</label><select class="cr-in" id="sg-buy"><option value="">যেকোনো</option><option value="yes">হ্যাঁ</option><option value="no">না (শুধু লিড)</option></select></div>
+          <div><label>Segment name</label><input class="cr-in" id="sg-name" placeholder="e.g. Eid VIP"></div>
+          <div><label>Tier</label><select class="cr-in" id="sg-tier"><option value="">Any</option><option value="vip">VIP</option><option value="gold">Gold+</option><option value="silver">Silver+</option><option value="bronze">Bronze only</option></select></div>
+          <div><label>Min orders</label><input class="cr-in" id="sg-mino" type="number" min="0" placeholder="0"></div>
+          <div><label>Min spent (৳)</label><input class="cr-in" id="sg-mins" type="number" min="0" placeholder="0"></div>
+          <div><label>Max spent (৳)</label><input class="cr-in" id="sg-maxs" type="number" min="0" placeholder="∞"></div>
+          <div><label>Days since last order (≥)</label><input class="cr-in" id="sg-idmin" type="number" min="0" placeholder="0"></div>
+          <div><label>Last order (≤ days ago)</label><input class="cr-in" id="sg-idmax" type="number" min="0" placeholder="∞"></div>
+          <div><label>Has orders?</label><select class="cr-in" id="sg-buy"><option value="">Any</option><option value="yes">Yes</option><option value="no">No (leads only)</option></select></div>
         </div>
         <p class="sub" id="sg-prev" style="margin:10px 0"></p>
         <div class="cx-row" style="margin:0">
-          <button class="cb pr" id="sg-save">💾 সেভ</button>
-          <button class="cb" id="sg-offer">🎁 অফার পাঠান</button>
+          <button class="cb pr" id="sg-save">💾 Save</button>
+          <button class="cb" id="sg-offer">🎁 Send offer</button>
           <button class="cb" id="sg-csv">⬇ CSV</button>
         </div>
       </div>
-      <div class="cx-card"><h4>সেভ করা সেগমেন্ট</h4><div id="sg-list"></div></div>
+      <div class="cx-card"><h4>Saved segments</h4><div id="sg-list"></div></div>
     </section>
 
-    <!-- ===== লয়্যালটি ===== -->
+    <!-- ===== loyalty ===== -->
     <section id="t-loy">
       <div class="qs" id="loy-stats"></div>
       <div class="g2">
-        <div class="cx-card"><h4>⚙️ লয়্যালটি নিয়ম</h4><div id="loy-cfg"></div></div>
-        <div class="cx-card"><h4>🏆 সবচেয়ে বেশি পয়েন্ট</h4><div class="lb" id="loy-top"></div></div>
+        <div class="cx-card"><h4>⚙️ Loyalty rules</h4><div id="loy-cfg"></div></div>
+        <div class="cx-card"><h4>🏆 Top points</h4><div class="lb" id="loy-top"></div></div>
       </div>
-      <div class="cx-card"><h4>সাম্প্রতিক পয়েন্ট লেনদেন</h4><div id="loy-recent"></div></div>
+      <div class="cx-card"><h4>Recent point transactions</h4><div id="loy-recent"></div></div>
     </section>
 
-    <!-- ===== রেফারেল ===== -->
+    <!-- ===== referrals ===== -->
     <section id="t-ref">
       <div class="qs" id="ref-stats"></div>
       <div class="cx-card" style="margin-bottom:12px">
-        <h4>কীভাবে কাজ করে</h4>
+        <h4>How it works</h4>
         <p class="sub" style="margin:0" id="ref-how"></p>
       </div>
       <div class="g2">
-        <div class="cx-card"><h4>🥇 সেরা রেফারার</h4><div class="lb" id="ref-top"></div></div>
-        <div class="cx-card"><h4>সব রেফারেল</h4><div id="ref-list" style="max-height:420px;overflow-y:auto"></div></div>
+        <div class="cx-card"><h4>🥇 Top referrers</h4><div class="lb" id="ref-top"></div></div>
+        <div class="cx-card"><h4>All referrals</h4><div id="ref-list" style="max-height:420px;overflow-y:auto"></div></div>
       </div>
     </section>
 
-    <!-- ===== সাপোর্ট ===== -->
+    <!-- ===== support ===== -->
     <section id="t-sup">
       <div class="cx-card">
-        <h4>💬 কাস্টমার সাপোর্ট চ্যাট</h4>
+        <h4>💬 Customer support chat</h4>
         <div id="supnote"></div>
         <div id="sup-list"></div>
         <div id="sup-th" hidden>
-          <button class="cb" id="sup-back">← সব চ্যাট</button>
+          <button class="cb" id="sup-back">← All chats</button>
           <h3 id="sup-name" style="margin:12px 0"></h3>
           <div id="sup-msgs"></div>
-          <textarea class="cr-in" id="sup-in" rows="2" placeholder="উত্তর লিখুন..." style="margin-top:8px"></textarea>
-          <button class="cb pr" id="sup-send">পাঠান</button>
+          <textarea class="cr-in" id="sup-in" rows="2" placeholder="Write a reply..." style="margin-top:8px"></textarea>
+          <button class="cb pr" id="sup-send">Send</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== অফার ===== -->
+    <!-- ===== offers ===== -->
     <section id="t-off">
       <div class="cx-card">
-        <h4>🎁 গ্রাহককে অফার পাঠান</h4>
+        <h4>🎁 Send offer to customers</h4>
         <p class="sub" style="margin:0 0 12px">গ্রাহকের অ্যাকাউন্টের "মেসেজ" অংশে অফারটা দেখা যাবে।</p>
         <select class="cr-in" id="o-aud"></select>
         <p class="sub" id="o-cnt" style="margin:-4px 0 10px"></p>
         <div class="tpl" id="tpl">
-          <button class="cb sm" data-tp="0">আবার ফিরে আসুন</button>
-          <button class="cb sm" data-tp="1">VIP ছাড়</button>
-          <button class="cb sm" data-tp="2">প্রথম অর্ডারে ছাড়</button>
-          <button class="cb sm" data-tp="3">বোনাস পয়েন্ট</button>
+          <button class="cb sm" data-tp="0">Win-back</button>
+          <button class="cb sm" data-tp="1">VIP discount</button>
+          <button class="cb sm" data-tp="2">First-order discount</button>
+          <button class="cb sm" data-tp="3">Bonus points</button>
         </div>
         <input class="cr-in" id="o-t" placeholder="শিরোনাম (যেমন: আপনার জন্য ১৫% ছাড়!)">
         <textarea class="cr-in" id="o-b" rows="4" placeholder="মেসেজ (যেমন: কোড WELCOME15 দিয়ে এই সপ্তাহে ১৫% ছাড় পাবেন)"></textarea>
         <div class="fg" style="margin-bottom:10px">
-          <div><label>🎁 সাথে বোনাস পয়েন্ট দিন (ঐচ্ছিক)</label><input class="cr-in" id="o-pts" type="number" min="0" placeholder="0"></div>
+          <div><label>🎁 Add bonus points (optional)</label><input class="cr-in" id="o-pts" type="number" min="0" placeholder="0"></div>
         </div>
-        <button class="cb pr" id="o-send">অফার পাঠান</button>
+        <button class="cb pr" id="o-send">Send offer</button>
       </div>
     </section>
 
-    <!-- ===== নতুন গ্রাহক ===== -->
+    <!-- ===== new customer ===== -->
     <section id="t-add">
       <div class="cx-card">
-        <h4>নতুন গ্রাহক যোগ করুন</h4>
+        <h4>Add new customer</h4>
         <p class="sub" style="margin:0 0 12px">ফোন বা Facebook/WhatsApp এ পাওয়া গ্রাহকের তথ্য এখানে সেভ রাখুন।</p>
-        <input class="cr-in" id="a-n" placeholder="নাম">
-        <input class="cr-in" id="a-p" placeholder="ফোন নম্বর" inputmode="tel">
-        <input class="cr-in" id="a-a" placeholder="ঠিকানা">
-        <textarea class="cr-in" id="a-note" rows="2" placeholder="নোট / পছন্দ (ঐচ্ছিক)"></textarea>
-        <button class="cb pr" id="a-save">সেভ করুন</button>
+        <input class="cr-in" id="a-n" placeholder="Name">
+        <input class="cr-in" id="a-p" placeholder="Phone number" inputmode="tel">
+        <input class="cr-in" id="a-a" placeholder="Address">
+        <textarea class="cr-in" id="a-note" rows="2" placeholder="Note / preferences (optional)"></textarea>
+        <button class="cb pr" id="a-save">Save</button>
       </div>
     </section>
 
@@ -265,7 +265,7 @@ table.ct{width:100%;border-collapse:collapse;font-size:13px}
 
 <script>
 const A=Admin, sb=A.sb, $=A.$, esc=A.esc, DAY=864e5;
-const SEGN={vip:'VIP',new:'নতুন',regular:'নিয়মিত',inactive:'নিষ্ক্রিয়',lead:'অর্ডার নেই'};
+const SEGN={vip:'VIP',new:'New',regular:'Regular',inactive:'Inactive',lead:'No orders'};
 const TIERN={bronze:'Bronze',silver:'Silver',gold:'Gold',vip:'VIP'};
 const TIERC={bronze:'#b08968',silver:'#8d9aab',gold:'#d9a02f',vip:'#7b4df0'};
 const TIERI={bronze:'🥉',silver:'🥈',gold:'🥇',vip:'👑'};
@@ -287,13 +287,13 @@ const ini=n=>esc((n||'?').trim().charAt(0).toUpperCase());
 const num=n=>Number(n||0).toLocaleString('en-US');
 const tierOf=sp=>sp>=CFG.vip_at?'vip':sp>=CFG.gold_at?'gold':sp>=CFG.silver_at?'silver':'bronze';
 const tierPill=t=>`<span class="tr ${t}">${TIERI[t]} ${TIERN[t]}</span>`;
-const nameOf=uid=>{const c=CUS.find(x=>x.uid===uid);return c?c.name:'গ্রাহক'};
+const nameOf=uid=>{const c=CUS.find(x=>x.uid===uid);return c?c.name:'Customer'};
 const pct=(a,b)=>b?Math.round(a*100/b):0;
 
 /* ---------- data ---------- */
 async function load(){
   const o=await sb.from('orders').select('id,order_no,user_id,customer_name,phone,address,total,status,created_at').order('created_at',{ascending:false}).limit(2000);
-  if(o.error){$('list').innerHTML='<div class="empty" style="color:#b83b4a">ডেটা লোড হয়নি: '+esc(o.error.message)+'</div>';return}
+  if(o.error){$('list').innerHTML='<div class="empty" style="color:#b83b4a">Failed to load data: '+esc(o.error.message)+'</div>';return}
   const ords=o.data||[];OBY={};ords.forEach(x=>OBY[x.id]=x);
   const ids=ords.map(x=>x.id),ch=[];for(let i=0;i<ids.length;i+=100)ch.push(ids.slice(i,i+100));
   const [ir,nr,cr,pr,cf,lg,mm,rf,sg]=await Promise.all([
@@ -329,7 +329,7 @@ async function load(){
   const phones={};Object.values(M).forEach(c=>{if(c.phone)phones[wa(c.phone)]=1});
   if(!pr.error)(pr.data||[]).forEach(p=>{
     const id=p.id||p.user_id;if(!id||M[id])return;
-    M[id]={key:id,uid:id,name:p.full_name||p.name||p.display_name||p.email||'গ্রাহক',phone:p.phone||'',addr:p.address||'',orders:[],n:0,spent:0,last:p.created_at,first:p.created_at,items:{},sizes:{},joined:p.created_at,manual:false};
+    M[id]={key:id,uid:id,name:p.full_name||p.name||p.display_name||p.email||'Customer',phone:p.phone||'',addr:p.address||'',orders:[],n:0,spent:0,last:p.created_at,first:p.created_at,items:{},sizes:{},joined:p.created_at,manual:false};
     if(p.phone)phones[wa(p.phone)]=1;
   });
   if(!cr.error)(cr.data||[]).forEach(p=>{
@@ -363,12 +363,12 @@ function paint(){
   const un=SUP.filter(m=>m.sender==='customer'&&!m.read).length;
   const out=Object.values(PTS).reduce((s,v)=>s+v,0);
   $('stats').innerHTML=
-   qsCard('👥','মোট গ্রাহক',num(CUS.length),`<i>+${mo}</i> এই মাসে`)+
-   qsCard('📈','গড় LTV',A.money(avgLtv),`${buyers.length} জন ক্রেতার গড়`)+
-   qsCard('🔁','রিপিট রেট',pct(rep,buyers.length)+'%',`<i>${rep}</i> জন আবার কিনেছেন`)+
-   qsCard('👑','VIP গ্রাহক',vips,`<i class="v">${pct(vips,CUS.length)}%</i> মোটের`)+
-   qsCard('⚠️','ঝুঁকিতে',risk,`<i class="w">অ্যাকশন দরকার</i>`)+
-   qsCard('⭐','বকেয়া পয়েন্ট',num(out),`≈ ${A.money(Math.round(out*CFG.point_value))} দায়`);
+   qsCard('👥','Total customers',num(CUS.length),`<i>+${mo}</i> this month`)+
+   qsCard('📈','Avg LTV',A.money(avgLtv),`avg of ${buyers.length} buyers`)+
+   qsCard('🔁','Repeat rate',pct(rep,buyers.length)+'%',`<i>${rep}</i> bought again`)+
+   qsCard('👑','VIP customers',vips,`<i class="v">${pct(vips,CUS.length)}%</i> of total`)+
+   qsCard('⚠️','At risk',risk,`<i class="w">Needs action</i>`)+
+   qsCard('⭐','Outstanding points',num(out),`≈ ${A.money(Math.round(out*CFG.point_value))} liability`);
 
   const days=[],lab=[],cnt={};CUS.forEach(c=>{const k=dkey(c.first);cnt[k]=(cnt[k]||0)+1});
   for(let i=13;i>=0;i--){const d=now-i*DAY;days.push(cnt[dkey(d)]||0);lab.push(new Date(d).getDate())}
@@ -379,7 +379,7 @@ function paint(){
   $('ch-tier').innerHTML=['vip','gold','silver','bronze'].map(k=>`<div class="r"><span>${TIERI[k]} ${TIERN[k]}</span><div class="t"><i style="width:${pct(tc[k]||0,CUS.length)}%;background:${TIERC[k]}"></i></div><b>${tc[k]||0}</b></div>`).join('');
 
   const tp=buyers.slice().sort((a,b)=>b.spent-a.spent).slice(0,5);
-  $('ch-top').innerHTML=tp.length?tp.map((c,i)=>`<div class="r"><span>${i+1}. ${esc(c.name)} <small class="sub">(${c.n})</small></span><b>${A.money(c.spent)}</b></div>`).join(''):'<span class="sub">এখনো তথ্য নেই</span>';
+  $('ch-top').innerHTML=tp.length?tp.map((c,i)=>`<div class="r"><span>${i+1}. ${esc(c.name)} <small class="sub">(${c.n})</small></span><b>${A.money(c.spent)}</b></div>`).join(''):'<span class="sub">No data yet</span>';
 
   const L=CUS.filter(c=>{
     const sm=seg==='all'||(seg==='risk'?c.risk:c.seg===seg);
@@ -387,9 +387,9 @@ function paint(){
   });
   const S={orders:(a,b)=>b.n-a.n,spent:(a,b)=>b.spent-a.spent,ltv:(a,b)=>b.ltvP-a.ltvP,pts:(a,b)=>b.pts-a.pts};
   L.sort(S[sort]||((a,b)=>new Date(b.last)-new Date(a.last)));
-  $('list').innerHTML=L.length?`<div class="tw"><table class="ct"><thead><tr><th>গ্রাহক</th><th>টিয়ার</th><th class="hm">ধরন</th><th class="num">অর্ডার</th><th class="num">খরচ (LTV)</th><th class="num hm">১২ মাস LTV</th><th class="num hm">গড় অর্ডার</th><th class="num">পয়েন্ট</th><th class="hm">শেষ অর্ডার</th></tr></thead><tbody>`+
-   L.slice(0,200).map(c=>`<tr data-c="${esc(c.key)}"><td><div class="who"><div class="cr-av">${ini(c.name)}</div><div><b>${esc(c.name)}</b><small>${esc(c.phone)||'ফোন নেই'}</small></div></div></td><td>${tierPill(c.tier)}</td><td class="hm"><span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'ঝুঁকিতে':SEGN[c.seg]}</span></td><td class="num">${c.n}</td><td class="num"><b>${A.money(c.spent)}</b></td><td class="num hm">${c.n>=2?A.money(c.ltvP):'<span class="sub">—</span>'}</td><td class="num hm">${c.n?A.money(Math.round(c.aov)):'—'}</td><td class="num">${c.uid?`<span class="pts">${num(c.pts)}</span>`:'<span class="sub">—</span>'}</td><td class="hm">${c.n?dshort(c.last):'—'}</td></tr>`).join('')+
-   `</tbody></table></div><p class="sub s" style="margin:8px 4px">${L.length} জন গ্রাহক${L.length>200?' (প্রথম ২০০ জন দেখাচ্ছে)':''}</p>`:'<div class="empty">কোনো গ্রাহক নেই।</div>';
+  $('list').innerHTML=L.length?`<div class="tw"><table class="ct"><thead><tr><th>Customer</th><th>Tier</th><th class="hm">Type</th><th class="num">Orders</th><th class="num">Spent (LTV)</th><th class="num hm">12-mo LTV</th><th class="num hm">Avg order</th><th class="num">Points</th><th class="hm">Last order</th></tr></thead><tbody>`+
+   L.slice(0,200).map(c=>`<tr data-c="${esc(c.key)}"><td><div class="who"><div class="cr-av">${ini(c.name)}</div><div><b>${esc(c.name)}</b><small>${esc(c.phone)||'No phone'}</small></div></div></td><td>${tierPill(c.tier)}</td><td class="hm"><span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'At risk':SEGN[c.seg]}</span></td><td class="num">${c.n}</td><td class="num"><b>${A.money(c.spent)}</b></td><td class="num hm">${c.n>=2?A.money(c.ltvP):'<span class="sub">—</span>'}</td><td class="num hm">${c.n?A.money(Math.round(c.aov)):'—'}</td><td class="num">${c.uid?`<span class="pts">${num(c.pts)}</span>`:'<span class="sub">—</span>'}</td><td class="hm">${c.n?dshort(c.last):'—'}</td></tr>`).join('')+
+   `</tbody></table></div><p class="sub s" style="margin:8px 4px">${L.length} customers${L.length>200?' (showing first 200)':''}</p>`:'<div class="empty">No customers.</div>';
   offCount();
 }
 
@@ -404,43 +404,43 @@ function openCus(key){
   const refBy=c.uid&&MEM[c.uid]&&MEM[c.uid].referred_by;
   const myRefs=c.uid?REF.filter(r=>r.referrer_id===c.uid):[];
   const canLoy=!!c.uid&&!LOYERR;
-  $('dr').innerHTML=`<button class="cb" data-x="1">✕ বন্ধ করুন</button>
-  <div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="cr-av" style="width:56px;height:56px;font-size:1.4rem">${ini(c.name)}</div><div><h2 style="margin:0 0 4px">${esc(c.name)}</h2>${tierPill(c.tier)}${c.seg==='vip'&&!c.risk?'':` <span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'ঝুঁকিতে':SEGN[c.seg]}</span>`}</div></div>
-  <div class="cx-row">${c.phone?`<a class="cb pr" href="tel:${esc(c.phone)}">📞 কল</a><a class="cb" target="_blank" rel="noopener" href="https://wa.me/${wa(c.phone)}">WhatsApp</a>`:''}${c.uid?`<button class="cb" data-chat="${esc(c.uid)}">💬 চ্যাট</button><button class="cb" data-offer="${esc(c.uid)}">🎁 অফার</button>`:''}</div>
+  $('dr').innerHTML=`<button class="cb" data-x="1">✕ Close</button>
+  <div style="display:flex;gap:12px;align-items:center;margin:14px 0"><div class="cr-av" style="width:56px;height:56px;font-size:1.4rem">${ini(c.name)}</div><div><h2 style="margin:0 0 4px">${esc(c.name)}</h2>${tierPill(c.tier)}${c.seg==='vip'&&!c.risk?'':` <span class="cr-p ${c.risk?'risk':c.seg}">${c.risk?'At risk':SEGN[c.seg]}</span>`}</div></div>
+  <div class="cx-row">${c.phone?`<a class="cb pr" href="tel:${esc(c.phone)}">📞 Call</a><a class="cb" target="_blank" rel="noopener" href="https://wa.me/${wa(c.phone)}">WhatsApp</a>`:''}${c.uid?`<button class="cb" data-chat="${esc(c.uid)}">💬 Chat</button><button class="cb" data-offer="${esc(c.uid)}">🎁 Offer</button>`:''}</div>
 
   <div class="cr-h">Customer Lifetime Value</div>
-  <div class="cr-g"><div><b>${A.money(c.spent)}</b><small>এ পর্যন্ত LTV</small></div><div><b>${c.n>=2?A.money(c.ltvP):'—'}</b><small>১২ মাস প্রেডিক্টেড</small></div><div><b>${c.n?A.money(Math.round(c.aov)):'—'}</b><small>গড় অর্ডার</small></div></div>
-  <div class="cr-g"><div><b>${c.n}</b><small>অর্ডার</small></div><div><b>${c.freq?c.freq.toFixed(1):'—'}</b><small>অর্ডার/মাস</small></div><div><b>${c.n?Math.round(c.idle)+' দিন':'—'}</b><small>শেষ অর্ডার আগে</small></div></div>
+  <div class="cr-g"><div><b>${A.money(c.spent)}</b><small>LTV to date</small></div><div><b>${c.n>=2?A.money(c.ltvP):'—'}</b><small>12-mo predicted</small></div><div><b>${c.n?A.money(Math.round(c.aov)):'—'}</b><small>Avg order</small></div></div>
+  <div class="cr-g"><div><b>${c.n}</b><small>Orders</small></div><div><b>${c.freq?c.freq.toFixed(1):'—'}</b><small>Orders/month</small></div><div><b>${c.n?Math.round(c.idle)+' days':'—'}</b><small>Days since last order</small></div></div>
 
-  <div class="cr-h">VIP টিয়ার</div>
-  <div class="box">${tierPill(c.tier)} ${nxt?`<span class="sub" style="margin-left:6px">পরের লেভেল ${TIERI[nxt[0]]} ${TIERN[nxt[0]]} — আর ${A.money(Math.max(0,nxt[1]-c.spent))} বাকি</span>`:'<span class="sub" style="margin-left:6px">সর্বোচ্চ লেভেলে আছেন 🎉</span>'}
+  <div class="cr-h">VIP tier</div>
+  <div class="box">${tierPill(c.tier)} ${nxt?`<span class="sub" style="margin-left:6px">Next level ${TIERI[nxt[0]]} ${TIERN[nxt[0]]} — ${A.money(Math.max(0,nxt[1]-c.spent))} to go</span>`:'<span class="sub" style="margin-left:6px">Top level reached 🎉</span>'}
     <div class="pg"><i style="width:${prog}%"></i></div></div>
 
-  ${canLoy?`<div class="cr-h">লয়্যালটি পয়েন্ট</div>
-  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:1.5rem" class="pts">${num(c.pts)}</b> <span class="sub">পয়েন্ট ≈ ${A.money(Math.round(c.pts*CFG.point_value))}</span></div></div>
+  ${canLoy?`<div class="cr-h">Loyalty points</div>
+  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:1.5rem" class="pts">${num(c.pts)}</b> <span class="sub">points ≈ ${A.money(Math.round(c.pts*CFG.point_value))}</span></div></div>
     <div class="cx-row" style="margin:10px 0 0;flex-wrap:wrap;overflow:visible">
-      <input class="cr-in" id="pt-n" type="number" placeholder="পয়েন্ট (+/−)" style="width:120px;margin:0">
-      <input class="cr-in" id="pt-note" placeholder="কারণ" style="flex:1;min-width:110px;margin:0">
-      <button class="cb pr" data-padj="${esc(c.uid)}">দিন/কাটুন</button>
+      <input class="cr-in" id="pt-n" type="number" placeholder="Points (+/−)" style="width:120px;margin:0">
+      <input class="cr-in" id="pt-note" placeholder="Reason" style="flex:1;min-width:110px;margin:0">
+      <button class="cb pr" data-padj="${esc(c.uid)}">Add/Deduct</button>
     </div>
     <div class="cx-row" style="margin:8px 0 0;flex-wrap:wrap;overflow:visible">
-      <input class="cr-in" id="pt-r" type="number" placeholder="কুপনে রূপান্তর (min ${CFG.min_redeem})" style="width:200px;margin:0">
-      <button class="cb" data-pred="${esc(c.uid)}">🎟 কুপন বানান ও পাঠান</button>
+      <input class="cr-in" id="pt-r" type="number" placeholder="Convert to coupon (min ${CFG.min_redeem})" style="width:200px;margin:0">
+      <button class="cb" data-pred="${esc(c.uid)}">🎟 Create and send coupon</button>
     </div></div>
   ${led.length?led.map(l=>`<div class="cr-o"><span>${esc(l.note||l.kind)}<br><small class="sub">${dshort(l.created_at)}</small></span><span class="${l.points>0?'plus':'minus'}">${l.points>0?'+':''}${l.points}</span></div>`).join(''):'<p class="sub">এখনো পয়েন্ট লেনদেন নেই। অর্ডার ডেলিভারি হলে অটো পয়েন্ট যোগ হবে।</p>'}
 
-  <div class="cr-h">রেফারেল</div>
-  <div class="box">কোড: <span class="code">${esc(c.code)||'—'}</span><br>
-    <span class="sub">${myRefs.length} জনকে রেফার করেছেন (${myRefs.filter(r=>r.status==='rewarded').length} জন প্রথম অর্ডার করেছেন)</span>
-    ${refBy?`<br><span class="sub">রেফার করেছেন: <b>${esc(nameOf(refBy))}</b></span>`:''}</div>`:''}
+  <div class="cr-h">Referral</div>
+  <div class="box">Code: <span class="code">${esc(c.code)||'—'}</span><br>
+    <span class="sub">Referred ${myRefs.length} (${myRefs.filter(r=>r.status==='rewarded').length} placed a first order)</span>
+    ${refBy?`<br><span class="sub">Referred by: <b>${esc(nameOf(refBy))}</b></span>`:''}</div>`:''}
 
-  <div class="cr-h">যোগাযোগ</div><p style="margin:0">${esc(c.phone)||'ফোন নেই'}<br>${esc(c.addr)||'ঠিকানা নেই'}</p>
-  <div class="cr-h">পছন্দ</div>
-  <p style="margin:0">${fav.length?fav.map(f=>esc(f[0])+' ×'+f[1]).join('<br>'):'এখনো তথ্য নেই'}${sz?'<br>সাধারণত সাইজ: <b>'+esc(sz[0])+'</b>':''}</p>
-  <div class="cr-h">নোট</div>
-  ${c.uid?`<textarea class="cr-in" id="nt" rows="3" placeholder="যেমন: ঈদের আগে পাঞ্জাবি কেনে, ফোন করলে ভালো সাড়া দেয়">${esc(NOTE[c.uid]||'')}</textarea><button class="cb pr" data-note="${esc(c.uid)}">নোট সেভ করুন</button>`:(c.manual?`<p style="margin:0">${esc(c.cnote)||'নোট নেই'}</p><div style="margin-top:10px"><button class="cb red" data-del="${esc(c.cid)}">এই গ্রাহক মুছুন</button></div>`:'<p class="sub">এই গ্রাহকের অ্যাকাউন্ট নেই, তাই নোট/পয়েন্ট রাখা যায় না।</p>')}
-  <div class="cr-h">অর্ডার ইতিহাস</div>
-  ${c.orders.length?c.orders.slice(0,15).map(o=>`<div class="cr-o"><span>#${esc(o.order_no)} · ${dshort(o.created_at)}</span><span>${A.money(o.total)} · ${esc(o.status)}</span></div>`).join(''):'<p class="sub">এখনো কোনো অর্ডার নেই।</p>'}`;
+  <div class="cr-h">Contact</div><p style="margin:0">${esc(c.phone)||'No phone'}<br>${esc(c.addr)||'No address'}</p>
+  <div class="cr-h">Preferences</div>
+  <p style="margin:0">${fav.length?fav.map(f=>esc(f[0])+' ×'+f[1]).join('<br>'):'No data yet'}${sz?'<br>Usual size: <b>'+esc(sz[0])+'</b>':''}</p>
+  <div class="cr-h">Note</div>
+  ${c.uid?`<textarea class="cr-in" id="nt" rows="3" placeholder="e.g. buys Panjabi before Eid, responds well to calls">${esc(NOTE[c.uid]||'')}</textarea><button class="cb pr" data-note="${esc(c.uid)}">Save note</button>`:(c.manual?`<p style="margin:0">${esc(c.cnote)||'No note'}</p><div style="margin-top:10px"><button class="cb red" data-del="${esc(c.cid)}">Delete this customer</button></div>`:'<p class="sub">এই গ্রাহকের অ্যাকাউন্ট নেই, তাই নোট/পয়েন্ট রাখা যায় না।</p>')}
+  <div class="cr-h">Order history</div>
+  ${c.orders.length?c.orders.slice(0,15).map(o=>`<div class="cr-o"><span>#${esc(o.order_no)} · ${dshort(o.created_at)}</span><span>${A.money(o.total)} · ${esc(o.status)}</span></div>`).join(''):'<p class="sub">No orders yet.</p>'}`;
   $('dr').classList.add('on');$('bd').classList.add('on');
 }
 function closeDr(){$('dr').classList.remove('on');$('bd').classList.remove('on')}
@@ -450,12 +450,12 @@ const AUTO=[
  ['vip','👑 VIP',c=>c.tier==='vip'],
  ['gold','🥇 Gold',c=>c.tier==='gold'],
  ['silver','🥈 Silver',c=>c.tier==='silver'],
- ['new','🌱 নতুন (১৪ দিন)',c=>c.seg==='new'],
- ['risk','⚠️ ঝুঁকিতে (রিপিট ক্রেতা, ৩০+ দিন নেই)',c=>c.risk],
- ['inactive','😴 নিষ্ক্রিয় (৩০+ দিন)',c=>c.seg==='inactive'],
- ['lead','🧲 অর্ডার নেই',c=>c.seg==='lead'],
- ['big','💎 বড় খরচ (৳১০,০০০+)',c=>c.spent>=10000],
- ['rep','🔁 ৩+ অর্ডার',c=>c.n>=3]
+ ['new','🌱 New (14 days)',c=>c.seg==='new'],
+ ['risk','⚠️ At risk (repeat buyers, 30+ days inactive)',c=>c.risk],
+ ['inactive','😴 Inactive (30+ days)',c=>c.seg==='inactive'],
+ ['lead','🧲 No orders',c=>c.seg==='lead'],
+ ['big','💎 Big spenders (৳10,000+)',c=>c.spent>=10000],
+ ['rep','🔁 3+ orders',c=>c.n>=3]
 ];
 function readRules(){
   const v=i=>$(i).value.trim();
@@ -483,22 +483,22 @@ function match(c,r){
   return true;
 }
 function rulesText(r){
-  const p=[];if(r.tier)p.push('টিয়ার '+TIERN[r.tier]+(r.tier==='bronze'?'':'+'));
-  if(r.minO!=null)p.push('অর্ডার ≥ '+r.minO);if(r.minS!=null)p.push('কেনা ≥ ৳'+num(r.minS));if(r.maxS!=null)p.push('কেনা ≤ ৳'+num(r.maxS));
-  if(r.idMin!=null)p.push(r.idMin+'+ দিন অর্ডার নেই');if(r.idMax!=null)p.push('শেষ অর্ডার ≤ '+r.idMax+' দিন');
-  if(r.buy)p.push(r.buy==='yes'?'অর্ডার আছে':'অর্ডার নেই');return p.join(' · ')||'সব গ্রাহক';
+  const p=[];if(r.tier)p.push('Tier '+TIERN[r.tier]+(r.tier==='bronze'?'':'+'));
+  if(r.minO!=null)p.push('Orders ≥ '+r.minO);if(r.minS!=null)p.push('Spent ≥ ৳'+num(r.minS));if(r.maxS!=null)p.push('Spent ≤ ৳'+num(r.maxS));
+  if(r.idMin!=null)p.push(r.idMin+'+ days no order');if(r.idMax!=null)p.push('Last order ≤ '+r.idMax+' days');
+  if(r.buy)p.push(r.buy==='yes'?'Has orders':'No orders');return p.join(' · ')||'All customers';
 }
 function paintSeg(){
   $('autoseg').innerHTML=AUTO.map(a=>`<button class="cb" data-auto="${a[0]}">${a[1]} <span class="n">${CUS.filter(a[2]).length}</span></button>`).join('');
   prevSeg();
-  $('sg-list').innerHTML=SEGS.length?SEGS.map(s=>`<div class="box" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="min-width:0"><b>${esc(s.name)}</b> <span class="n cb sm" style="padding:1px 8px">${CUS.filter(c=>match(c,s.rules)).length} জন</span><br><span class="sub s">${esc(rulesText(s.rules||{}))}</span></div><div class="cx-row" style="margin:0"><button class="cb sm" data-sgview="${s.id}">দেখুন</button><button class="cb sm" data-sgoffer="${s.id}">🎁 অফার</button><button class="cb sm red" data-sgdel="${s.id}">মুছুন</button></div></div>`).join(''):'<p class="sub">এখনো কোনো সেগমেন্ট সেভ করা হয়নি।</p>';
+  $('sg-list').innerHTML=SEGS.length?SEGS.map(s=>`<div class="box" style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="min-width:0"><b>${esc(s.name)}</b> <span class="n cb sm" style="padding:1px 8px">${CUS.filter(c=>match(c,s.rules)).length}</span><br><span class="sub s">${esc(rulesText(s.rules||{}))}</span></div><div class="cx-row" style="margin:0"><button class="cb sm" data-sgview="${s.id}">View</button><button class="cb sm" data-sgoffer="${s.id}">🎁 Offer</button><button class="cb sm red" data-sgdel="${s.id}">Delete</button></div></div>`).join(''):'<p class="sub">No saved segments yet.</p>';
 }
 function prevSeg(){
   const m=CUS.filter(c=>match(c,readRules()));
-  $('sg-prev').innerHTML='এই নিয়মে <b>'+m.length+' জন</b> গ্রাহক মিলছে'+(m.length?': '+m.slice(0,6).map(c=>esc(c.name)).join(', ')+(m.length>6?'...':''):'');
+  $('sg-prev').innerHTML='<b>'+m.length+'</b> customers match this rule'+(m.length?': '+m.slice(0,6).map(c=>esc(c.name)).join(', ')+(m.length>6?'...':''):'');
 }
 function segCsv(list,fn){
-  const rows=[['নাম','ফোন','ঠিকানা','টিয়ার','অর্ডার','মোট কেনা','পয়েন্ট']].concat(list.map(c=>[c.name,c.phone,c.addr,TIERN[c.tier],c.n,c.spent,c.pts]));
+  const rows=[['Name','Phone','Address','Tier','Orders','Total spent','Points']].concat(list.map(c=>[c.name,c.phone,c.addr,TIERN[c.tier],c.n,c.spent,c.pts]));
   const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=fn;a.click();
 }
@@ -509,22 +509,22 @@ function paintLoy(){
   const earned=LED.filter(l=>l.points>0).reduce((s,l)=>s+l.points,0),spent=-LED.filter(l=>l.points<0).reduce((s,l)=>s+l.points,0),bal=earned-spent;
   const holders=Object.values(PTS).filter(v=>v>0).length;
   $('loy-stats').innerHTML=
-   qsCard('⭐','মোট দেওয়া পয়েন্ট',num(earned),'')+
-   qsCard('🎟','খরচ হয়েছে',num(spent),`<i>${pct(spent,earned)}%</i> রিডিম`)+
-   qsCard('🏦','বকেয়া পয়েন্ট',num(bal),`≈ ${A.money(Math.round(bal*CFG.point_value))} দায়`)+
-   qsCard('👤','পয়েন্ট আছে এমন গ্রাহক',holders,'');
+   qsCard('⭐','Total points issued',num(earned),'')+
+   qsCard('🎟','Redeemed',num(spent),`<i>${pct(spent,earned)}%</i> redeemed`)+
+   qsCard('🏦','Outstanding points',num(bal),`≈ ${A.money(Math.round(bal*CFG.point_value))} liability`)+
+   qsCard('👤','Customers with points',holders,'');
   const adm=A.perm&&A.perm.admin;
   const f=(id,l,v,st)=>`<div><label>${l}</label><input class="cr-in" id="${id}" type="number" step="${st||1}" value="${v}" ${adm?'':'disabled'}></div>`;
   $('loy-cfg').innerHTML=`<div class="fg">`+
-   f('cf-earn','৳১০০ কিনলে পয়েন্ট',CFG.earn_per_100,0.5)+f('cf-val','১ পয়েন্ট = ৳',CFG.point_value,0.1)+f('cf-min','সর্বনিম্ন রিডিম',CFG.min_redeem)+
-   f('cf-sil','Silver শুরু (৳)',CFG.silver_at)+f('cf-gol','Gold শুরু (৳)',CFG.gold_at)+f('cf-vip','VIP শুরু (৳)',CFG.vip_at)+
-   f('cf-ms','Silver গুণক',CFG.mult_silver,0.05)+f('cf-mg','Gold গুণক',CFG.mult_gold,0.05)+f('cf-mv','VIP গুণক',CFG.mult_vip,0.05)+
-   f('cf-rr','রেফারার বোনাস (পয়েন্ট)',CFG.ref_referrer)+f('cf-rf','বন্ধুর বোনাস (পয়েন্ট)',CFG.ref_friend)+
+   f('cf-earn','Points per ৳100 spent',CFG.earn_per_100,0.5)+f('cf-val','1 point = ৳',CFG.point_value,0.1)+f('cf-min','Min redeem',CFG.min_redeem)+
+   f('cf-sil','Silver starts at (৳)',CFG.silver_at)+f('cf-gol','Gold starts at (৳)',CFG.gold_at)+f('cf-vip','VIP starts at (৳)',CFG.vip_at)+
+   f('cf-ms','Silver multiplier',CFG.mult_silver,0.05)+f('cf-mg','Gold multiplier',CFG.mult_gold,0.05)+f('cf-mv','VIP multiplier',CFG.mult_vip,0.05)+
+   f('cf-rr','Referrer bonus (points)',CFG.ref_referrer)+f('cf-rf','Friend bonus (points)',CFG.ref_friend)+
    `</div><p class="sub s" style="margin:10px 0">অর্ডার <b>Delivered</b> হলে অটো পয়েন্ট যোগ হয়। উচ্চ টিয়ারে বেশি গুণক।</p>`+
-   (adm?'<button class="cb pr" id="cf-save">💾 নিয়ম সেভ করুন</button>':'<p class="sub s">নিয়ম বদলাতে শুধু Admin পারবেন।</p>');
+   (adm?'<button class="cb pr" id="cf-save">💾 Save rules</button>':'<p class="sub s">নিয়ম বদলাতে শুধু Admin পারবেন।</p>');
   const top=Object.entries(PTS).sort((a,b)=>b[1]-a[1]).slice(0,10).filter(x=>x[1]>0);
-  $('loy-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b class="pts">${num(x[1])}</b></div>`).join(''):'<span class="sub">এখনো কেউ পয়েন্ট পায়নি</span>';
-  $('loy-recent').innerHTML=LED.length?LED.slice(0,15).map(l=>`<div class="cr-o"><span><b>${esc(nameOf(l.user_id))}</b> · ${esc(l.note||l.kind)}<br><small class="sub">${A.fmtDate(l.created_at)}</small></span><span class="${l.points>0?'plus':'minus'}">${l.points>0?'+':''}${l.points}</span></div>`).join(''):'<p class="sub">এখনো কোনো লেনদেন নেই।</p>';
+  $('loy-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b class="pts">${num(x[1])}</b></div>`).join(''):'<span class="sub">No one has points yet</span>';
+  $('loy-recent').innerHTML=LED.length?LED.slice(0,15).map(l=>`<div class="cr-o"><span><b>${esc(nameOf(l.user_id))}</b> · ${esc(l.note||l.kind)}<br><small class="sub">${A.fmtDate(l.created_at)}</small></span><span class="${l.points>0?'plus':'minus'}">${l.points>0?'+':''}${l.points}</span></div>`).join(''):'<p class="sub">No transactions yet.</p>';
 }
 
 /* ---------- referral ---------- */
@@ -532,15 +532,15 @@ function paintRef(){
   const done=REF.filter(r=>r.status==='rewarded').length;
   const given=LED.filter(l=>l.kind==='referral').reduce((s,l)=>s+l.points,0);
   $('ref-stats').innerHTML=
-   qsCard('🤝','মোট রেফারেল',REF.length,'')+
-   qsCard('✅','সফল (প্রথম অর্ডার হয়েছে)',done,`<i>${pct(done,REF.length)}%</i> কনভার্সন`)+
-   qsCard('⏳','অপেক্ষায়',REF.length-done,'')+
-   qsCard('🎁','রেফারেল পয়েন্ট দেওয়া',num(given),`≈ ${A.money(Math.round(given*CFG.point_value))}`);
+   qsCard('🤝','Total referrals',REF.length,'')+
+   qsCard('✅','Successful (first order placed)',done,`<i>${pct(done,REF.length)}%</i> conversion`)+
+   qsCard('⏳','Pending',REF.length-done,'')+
+   qsCard('🎁','Referral points given',num(given),`≈ ${A.money(Math.round(given*CFG.point_value))}`);
   $('ref-how').innerHTML=`প্রতিটি গ্রাহকের নিজস্ব রেফারেল কোড আছে (অ্যাকাউন্ট পেজে দেখা যায়)। নতুন গ্রাহক প্রথম অর্ডারের আগে কোডটা বসালে, তার <b>প্রথম অর্ডার Delivered</b> হলে রেফারার পাবেন <b>${CFG.ref_referrer} পয়েন্ট</b> আর বন্ধু পাবেন <b>${CFG.ref_friend} পয়েন্ট</b>। নিজের কোড নিজে ব্যবহার করা যায় না।`;
   const c={};REF.forEach(r=>{const o=c[r.referrer_id]||(c[r.referrer_id]=[0,0]);o[0]++;if(r.status==='rewarded')o[1]++});
   const top=Object.entries(c).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,8);
-  $('ref-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b>${x[1][1]}/${x[1][0]}</b></div>`).join(''):'<span class="sub">এখনো কোনো রেফারেল নেই</span>';
-  $('ref-list').innerHTML=REF.length?REF.map(r=>`<div class="cr-o"><span>${esc(nameOf(r.referrer_id))} → <b>${esc(nameOf(r.referred_id))}</b><br><small class="sub">${dshort(r.created_at)}</small></span><span class="cr-p ${r.status==='rewarded'?'new':'risk'}">${r.status==='rewarded'?'পুরস্কৃত':'অপেক্ষায়'}</span></div>`).join(''):'<p class="sub">এখনো কোনো রেফারেল নেই।</p>';
+  $('ref-top').innerHTML=top.length?top.map((x,i)=>`<div class="r"><span>${i+1}. ${esc(nameOf(x[0]))}</span><b>${x[1][1]}/${x[1][0]}</b></div>`).join(''):'<span class="sub">No referrals yet</span>';
+  $('ref-list').innerHTML=REF.length?REF.map(r=>`<div class="cr-o"><span>${esc(nameOf(r.referrer_id))} → <b>${esc(nameOf(r.referred_id))}</b><br><small class="sub">${dshort(r.created_at)}</small></span><span class="cr-p ${r.status==='rewarded'?'new':'risk'}">${r.status==='rewarded'?'Rewarded':'Pending'}</span></div>`).join(''):'<p class="sub">No referrals yet.</p>';
 }
 
 /* ---------- support chat ---------- */
@@ -554,12 +554,12 @@ async function loadSup(){
 function drawSupList(){
   const G={};SUP.forEach(m=>{(G[m.user_id]||(G[m.user_id]={uid:m.user_id,last:m,un:0})).last=m;if(m.sender==='customer'&&!m.read)G[m.user_id].un++});
   const L=Object.values(G).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
-  $('sup-list').innerHTML=L.length?L.map(g=>`<div class="cr-c" data-th="${esc(g.uid)}"><div class="cr-av">${ini(nameOf(g.uid))}</div><div class="m"><b>${esc(nameOf(g.uid))}</b><small>${esc(g.last.body.slice(0,60))}</small></div>${g.un?`<span class="cr-un">${g.un}</span>`:''}</div>`).join(''):(SUPERR?'':'<div class="empty">এখনো কোনো মেসেজ আসেনি।</div>');
+  $('sup-list').innerHTML=L.length?L.map(g=>`<div class="cr-c" data-th="${esc(g.uid)}"><div class="cr-av">${ini(nameOf(g.uid))}</div><div class="m"><b>${esc(nameOf(g.uid))}</b><small>${esc(g.last.body.slice(0,60))}</small></div>${g.un?`<span class="cr-un">${g.un}</span>`:''}</div>`).join(''):(SUPERR?'':'<div class="empty">No messages yet.</div>');
 }
 function drawThread(){
   const L=SUP.filter(m=>m.user_id===TH);
   $('sup-name').textContent=nameOf(TH);
-  $('sup-msgs').innerHTML=L.map(m=>`<div class="cr-msg ${m.sender==='staff'?'s':'c'}">${esc(m.body)}<small>${A.fmtDate(m.created_at)}</small></div>`).join('')||'<div class="empty">মেসেজ নেই।</div>';
+  $('sup-msgs').innerHTML=L.map(m=>`<div class="cr-msg ${m.sender==='staff'?'s':'c'}">${esc(m.body)}<small>${A.fmtDate(m.created_at)}</small></div>`).join('')||'<div class="empty">No messages.</div>';
   const box=$('sup-msgs');box.scrollTop=box.scrollHeight;
 }
 async function openThread(uid){
@@ -573,11 +573,11 @@ function backList(){TH=null;$('sup-list').hidden=false;$('sup-th').hidden=true;d
 function fillAud(){
   const s=$('o-aud'),cur=s.value;
   s.innerHTML=
-   '<option value="inactive">নিষ্ক্রিয় গ্রাহক (৩০ দিনের বেশি অর্ডার নেই)</option><option value="risk">ঝুঁকিতে থাকা গ্রাহক</option><option value="all">সব গ্রাহক</option>'+
-   '<optgroup label="টিয়ার"><option value="tier:vip">👑 VIP</option><option value="tier:gold">🥇 Gold</option><option value="tier:silver">🥈 Silver</option><option value="tier:bronze">🥉 Bronze</option></optgroup>'+
-   '<optgroup label="ধরন"><option value="vip">VIP (ধরন)</option><option value="regular">নিয়মিত</option><option value="new">নতুন</option><option value="lead">যারা এখনো অর্ডার করেননি</option></optgroup>'+
-   (SEGS.length?'<optgroup label="আমার সেগমেন্ট">'+SEGS.map(g=>`<option value="seg:${g.id}">🎯 ${esc(g.name)}</option>`).join('')+'</optgroup>':'')+
-   '<option value="one" hidden>একজন গ্রাহক</option>';
+   '<option value="inactive">Inactive customers (no order in 30+ days)</option><option value="risk">At-risk customers</option><option value="all">All customers</option>'+
+   '<optgroup label="Tier"><option value="tier:vip">👑 VIP</option><option value="tier:gold">🥇 Gold</option><option value="tier:silver">🥈 Silver</option><option value="tier:bronze">🥉 Bronze</option></optgroup>'+
+   '<optgroup label="Type"><option value="vip">VIP (type)</option><option value="regular">Regular</option><option value="new">New</option><option value="lead">Not yet ordered</option></optgroup>'+
+   (SEGS.length?'<optgroup label="My segments">'+SEGS.map(g=>`<option value="seg:${g.id}">🎯 ${esc(g.name)}</option>`).join('')+'</optgroup>':'')+
+   '<option value="one" hidden>One customer</option>';
   if(cur&&[...s.options].some(o=>o.value===cur))s.value=cur;
 }
 function targets(){
@@ -622,13 +622,13 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
     setTab('cus');paint()};
   ['sg-tier','sg-mino','sg-mins','sg-maxs','sg-idmin','sg-idmax','sg-buy'].forEach(i=>$(i).oninput=prevSeg);
   $('sg-save').onclick=async()=>{
-    const n=$('sg-name').value.trim();if(!n){A.toast('সেগমেন্টের নাম লিখুন');return}
+    const n=$('sg-name').value.trim();if(!n){A.toast('Enter a segment name');return}
     const r=await sb.from('crm_segments').insert({name:n,rules:readRules()});
-    if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}
-    $('sg-name').value='';A.toast('সেগমেন্ট সেভ হয়েছে');load()};
+    if(r.error){A.toast('Not saved: '+r.error.message);return}
+    $('sg-name').value='';A.toast('Segment saved');load()};
   $('sg-csv').onclick=()=>segCsv(CUS.filter(c=>match(c,readRules())),'segment.csv');
   $('sg-offer').onclick=()=>{
-    const m=CUS.filter(c=>c.uid&&match(c,readRules()));if(!m.length){A.toast('কেউ মিলছে না');return}
+    const m=CUS.filter(c=>c.uid&&match(c,readRules()));if(!m.length){A.toast('No matches');return}
     OTARGET=null;fillAud();const s=$('o-aud');s.querySelector('[value=one]').hidden=false;
     /* অস্থায়ী তালিকা */
     window._TMP=m.map(c=>c.uid);setTab('off');$('o-aud').value='one';OTARGET='__tmp__';$('o-cnt').textContent=m.length+' জনকে যাবে (কাস্টম নিয়ম)।'};
@@ -636,13 +636,13 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
     if(b.dataset.sgview){const g=SEGS.find(x=>String(x.id)===b.dataset.sgview);if(!g)return;
       const r=g.rules||{};$('sg-tier').value=r.tier||'';$('sg-mino').value=r.minO??'';$('sg-mins').value=r.minS??'';$('sg-maxs').value=r.maxS??'';$('sg-idmin').value=r.idMin??'';$('sg-idmax').value=r.idMax??'';$('sg-buy').value=r.buy||'';$('sg-name').value=g.name;prevSeg();scrollTo({top:0,behavior:'smooth'})}
     if(b.dataset.sgoffer)toOffer('seg:'+b.dataset.sgoffer);
-    if(b.dataset.sgdel){if(!confirm('এই সেগমেন্ট মুছবেন?'))return;const r=await sb.from('crm_segments').delete().eq('id',b.dataset.sgdel);if(r.error){A.toast('মোছা যায়নি');return}A.toast('মুছে ফেলা হয়েছে');load()}};
+    if(b.dataset.sgdel){if(!confirm('Delete this segment?'))return;const r=await sb.from('crm_segments').delete().eq('id',b.dataset.sgdel);if(r.error){A.toast('Could not delete');return}A.toast('Deleted');load()}};
 
   /* লয়্যালটি সেটিং */
   $('loy-cfg').onclick=async e=>{if(e.target.id!=='cf-save')return;
     const g=i=>+$(i).value;
     const r=await sb.from('loyalty_settings').update({earn_per_100:g('cf-earn'),point_value:g('cf-val'),min_redeem:g('cf-min'),silver_at:g('cf-sil'),gold_at:g('cf-gol'),vip_at:g('cf-vip'),mult_silver:g('cf-ms'),mult_gold:g('cf-mg'),mult_vip:g('cf-mv'),ref_referrer:g('cf-rr'),ref_friend:g('cf-rf'),updated_at:new Date().toISOString()}).eq('id',1);
-    if(r.error){A.toast('সেভ হয়নি: '+r.error.message);return}A.toast('নিয়ম সেভ হয়েছে');load()};
+    if(r.error){A.toast('Not saved: '+r.error.message);return}A.toast('Rules saved');load()};
 
   /* ড্রয়ার অ্যাকশন */
   $('dr').onclick=async e=>{
@@ -651,17 +651,17 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
     if(t.dataset.chat){closeDr();setTab('sup');await loadSup();openThread(t.dataset.chat)}
     if(t.dataset.offer){OTARGET=t.dataset.offer;closeDr();const s=$('o-aud');s.querySelector('[value=one]').hidden=false;s.value='one';setTab('off');$('o-cnt').textContent='শুধু '+nameOf(OTARGET)+' কে যাবে।'}
     if(t.dataset.note){const r=await sb.from('crm_notes').upsert({user_id:t.dataset.note,note:$('nt').value,updated_at:new Date().toISOString()});
-      if(r.error)A.toast('নোট সেভ হয়নি');else{NOTE[t.dataset.note]=$('nt').value;A.toast('নোট সেভ হয়েছে')}}
-    if(t.dataset.padj){const n=parseInt($('pt-n').value,10);if(!n){A.toast('পয়েন্ট লিখুন (যেমন 50 বা -20)');return}
+      if(r.error)A.toast('Note not saved');else{NOTE[t.dataset.note]=$('nt').value;A.toast('Note saved')}}
+    if(t.dataset.padj){const n=parseInt($('pt-n').value,10);if(!n){A.toast('Enter points (e.g. 50 or -20)');return}
       const r=await sb.rpc('crm_adjust_points',{p_user:t.dataset.padj,p_points:n,p_note:$('pt-note').value.trim()||'Manual adjust'});
-      if(r.error){A.toast('হয়নি: '+r.error.message);return}A.toast('নতুন ব্যালেন্স: '+r.data+' পয়েন্ট');const k=CUS.find(c=>c.uid===t.dataset.padj).key;await load();openCus(k)}
-    if(t.dataset.pred){const n=parseInt($('pt-r').value,10);if(!n){A.toast('কত পয়েন্ট রিডিম হবে লিখুন');return}
-      if(!confirm(n+' পয়েন্ট থেকে কুপন বানিয়ে গ্রাহককে মেসেজ পাঠাবেন?'))return;
+      if(r.error){A.toast('Failed: '+r.error.message);return}A.toast('New balance: '+r.data+' points');const k=CUS.find(c=>c.uid===t.dataset.padj).key;await load();openCus(k)}
+    if(t.dataset.pred){const n=parseInt($('pt-r').value,10);if(!n){A.toast('Enter points to redeem');return}
+      if(!confirm('Create a coupon from '+n+' points and message the customer?'))return;
       const r=await sb.rpc('crm_redeem_for',{p_user:t.dataset.pred,p_points:n});
-      if(r.error){A.toast(/MIN_REDEEM/.test(r.error.message)?'সর্বনিম্ন '+CFG.min_redeem+' পয়েন্ট লাগবে':/NOT_ENOUGH/.test(r.error.message)?'পয়েন্ট যথেষ্ট নেই':'হয়নি: '+r.error.message);return}
-      A.toast('কুপন '+r.data.code+' (৳'+r.data.value+') পাঠানো হয়েছে');const k=CUS.find(c=>c.uid===t.dataset.pred).key;await load();openCus(k)}
-    if(t.dataset.del){if(!confirm('এই গ্রাহক মুছে ফেলবেন?'))return;const r=await sb.from('crm_contacts').delete().eq('id',t.dataset.del);
-      if(r.error){A.toast('মোছা যায়নি: '+r.error.message);return}closeDr();A.toast('মুছে ফেলা হয়েছে');load()}
+      if(r.error){A.toast(/MIN_REDEEM/.test(r.error.message)?'Minimum '+CFG.min_redeem+' points required':/NOT_ENOUGH/.test(r.error.message)?'Not enough points':'Failed: '+r.error.message);return}
+      A.toast('Coupon '+r.data.code+' (৳'+r.data.value+') sent');const k=CUS.find(c=>c.uid===t.dataset.pred).key;await load();openCus(k)}
+    if(t.dataset.del){if(!confirm('Delete this customer?'))return;const r=await sb.from('crm_contacts').delete().eq('id',t.dataset.del);
+      if(r.error){A.toast('Could not delete: '+r.error.message);return}closeDr();A.toast('Deleted');load()}
   };
 
   $('sup-list').onclick=e=>{const c=e.target.closest('[data-th]');if(c)openThread(c.dataset.th)};
@@ -669,30 +669,30 @@ Admin.boot({key:'crm',title:'CRM',perm:'orders',ready:async()=>{
   $('sup-send').onclick=async()=>{
     const v=$('sup-in').value.trim();if(!v||!TH)return;$('sup-send').disabled=true;
     const r=await sb.from('support_messages').insert({user_id:TH,sender:'staff',body:v});$('sup-send').disabled=false;
-    if(r.error){A.toast('পাঠানো যায়নি: '+r.error.message);return}$('sup-in').value='';loadSup();
+    if(r.error){A.toast('Could not send: '+r.error.message);return}$('sup-in').value='';loadSup();
   };
   $('tpl').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;const t=TPL[+b.dataset.tp];$('o-t').value=t[0];$('o-b').value=t[1]};
   $('o-aud').onchange=()=>{if($('o-aud').value!=='one'){OTARGET=null;window._TMP=null}offCount()};
   const finalTargets=()=>OTARGET==='__tmp__'&&window._TMP?window._TMP:targets().filter(c=>c.uid).map(c=>c.uid);
   $('o-send').onclick=async()=>{
     const t=$('o-t').value.trim(),b=$('o-b').value.trim(),u=finalTargets(),bp=parseInt($('o-pts').value,10)||0;
-    if(!t||!b){A.toast('শিরোনাম আর মেসেজ লিখুন');return}
-    if(!u.length){A.toast('কোনো গ্রাহক নেই');return}
-    if(!confirm(u.length+' জন গ্রাহকের কাছে অফার পাঠাবেন?'+(bp>0?'\nপ্রত্যেককে '+bp+' বোনাস পয়েন্টও যাবে।':'')))return;
+    if(!t||!b){A.toast('Enter a title and message');return}
+    if(!u.length){A.toast('No customers');return}
+    if(!confirm('Send offer to '+u.length+' customers?'+(bp>0?'\nEach will also get '+bp+' bonus points.':'')))return;
     $('o-send').disabled=true;const r=await sb.rpc('crm_send_offer',{p_users:u,p_title:t,p_body:b});
-    if(r.error){$('o-send').disabled=false;A.toast('পাঠানো যায়নি।');return}
-    if(bp>0){let ok=0;for(const id of u){const x=await sb.rpc('crm_adjust_points',{p_user:id,p_points:bp,p_note:'Offer bonus: '+t.slice(0,60)});if(!x.error)ok++}A.toast(r.data+' জনকে অফার + '+ok+' জনকে '+bp+' পয়েন্ট দেওয়া হয়েছে')}
-    else A.toast(r.data+' জনকে অফার পাঠানো হয়েছে');
+    if(r.error){$('o-send').disabled=false;A.toast('Could not send.');return}
+    if(bp>0){let ok=0;for(const id of u){const x=await sb.rpc('crm_adjust_points',{p_user:id,p_points:bp,p_note:'Offer bonus: '+t.slice(0,60)});if(!x.error)ok++}A.toast('Offer sent to '+r.data+' + '+bp+' points to '+ok)}
+    else A.toast('Offer sent to '+r.data);
     $('o-send').disabled=false;$('o-t').value='';$('o-b').value='';$('o-pts').value='';load();
   };
   $('a-save').onclick=async()=>{
     const n=$('a-n').value.trim(),p=$('a-p').value.trim();
-    if(!n){A.toast('নাম লিখুন');return}
+    if(!n){A.toast('Enter a name');return}
     $('a-save').disabled=true;
     const r=await sb.from('crm_contacts').insert({name:n,phone:p,address:$('a-a').value.trim(),note:$('a-note').value.trim()});
     $('a-save').disabled=false;
-    if(r.error){A.toast('সেভ হয়নি।');return}
-    ['a-n','a-p','a-a','a-note'].forEach(i=>$(i).value='');A.toast('গ্রাহক যোগ হয়েছে');setTab('cus');load();
+    if(r.error){A.toast('Not saved.');return}
+    ['a-n','a-p','a-a','a-note'].forEach(i=>$(i).value='');A.toast('Customer added');setTab('cus');load();
   };
   await load();loadSup();
   setInterval(()=>{if(!document.hidden&&tab==='sup')loadSup()},10000);

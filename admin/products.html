@@ -13,38 +13,38 @@
 <div id="page">
   <section class="panel">
     <div class="ph">
-      <div><h2>সব পণ্য</h2><small id="pcount"></small></div>
-      <button class="btn" id="addBtn"><svg class="i"><use href="#i-plus"/></svg>নতুন পণ্য</button>
+      <div><h2>All Products</h2><small id="pcount"></small></div>
+      <button class="btn" id="addBtn"><svg class="i"><use href="#i-plus"/></svg>New Product</button>
     </div>
-    <div class="bar"><input class="in" id="q" placeholder="পণ্য খুঁজুন..."></div>
+    <div class="bar"><input class="in" id="q" placeholder="Search products..."></div>
     <div class="tw"><table>
-      <thead><tr><th>পণ্য</th><th>দাম</th><th>স্টক</th><th>অবস্থা</th><th></th></tr></thead>
-      <tbody id="rows"><tr><td colspan="5" class="empty">লোড হচ্ছে...</td></tr></tbody>
+      <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
     </table></div>
   </section>
 
   <div class="modal" id="md">
     <div class="sheet">
-      <div class="ph"><div><h2 id="mt">নতুন পণ্য</h2></div><button class="ib" id="mx" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <div class="ph"><div><h2 id="mt">New Product</h2></div><button class="ib" id="mx" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
       <form class="f" id="pf" autocomplete="off">
-        <div><label>নাম *</label><input class="in" id="f_name" required maxlength="80"></div>
-        <div><label>বিবরণ</label><textarea class="in" id="f_desc" rows="2" maxlength="200"></textarea></div>
+        <div><label>Name *</label><input class="in" id="f_name" required maxlength="80"></div>
+        <div><label>Description</label><textarea class="in" id="f_desc" rows="2" maxlength="200"></textarea></div>
         <div class="fr">
-          <div><label>ক্যাটাগরি</label><select class="in" id="f_cat"><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select></div>
-          <div><label>ট্যাগ</label><select class="in" id="f_tag"><option value="">কিছু না</option><option value="new">New</option><option value="best">Bestseller</option><option value="sale">Sale</option></select></div>
+          <div><label>Category</label><select class="in" id="f_cat"><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select></div>
+          <div><label>Tag</label><select class="in" id="f_tag"><option value="">None</option><option value="new">New</option><option value="best">Bestseller</option><option value="sale">Sale</option></select></div>
         </div>
         <div class="fr">
-          <div><label>বিক্রয় মূল্য (৳) *</label><input class="in" id="f_price" type="number" min="1" step="1" required></div>
-          <div><label>আগের দাম (৳)</label><input class="in" id="f_old" type="number" min="0" step="1" placeholder="ছাড় দেখাতে"></div>
+          <div><label>Selling price (৳) *</label><input class="in" id="f_price" type="number" min="1" step="1" required></div>
+          <div><label>Old price (৳)</label><input class="in" id="f_old" type="number" min="0" step="1" placeholder="To show a discount"></div>
         </div>
         <div class="fr">
-          <div><label>কেনা দাম (৳)</label><input class="in" id="f_cost" type="number" min="0" step="1" placeholder="লাভের হিসাবের জন্য"></div>
-          <div><label>সাইজ (কমা দিয়ে)</label><input class="in" id="f_sizes" placeholder="S, M, L, XL"></div>
+          <div><label>Cost price (৳)</label><input class="in" id="f_cost" type="number" min="0" step="1" placeholder="For profit calculation"></div>
+          <div><label>Sizes (comma separated)</label><input class="in" id="f_sizes" placeholder="S, M, L, XL"></div>
         </div>
-        <div><label>ছবির লিংক (ঐচ্ছিক)</label><input class="in" id="f_img" type="url" placeholder="https://..."></div>
-        <div><label>স্টক (সাইজ অনুযায়ী)</label><div class="stk" id="stk"></div></div>
-        <label class="chk"><input type="checkbox" id="f_act" checked> সাইটে দেখানো হবে</label>
-        <div class="rb"><button class="btn" type="submit" id="sv">সেভ করুন</button><button class="btn g" type="button" id="cx">বাতিল</button></div>
+        <div><label>Image link (optional)</label><input class="in" id="f_img" type="url" placeholder="https://..."></div>
+        <div><label>Stock (by size)</label><div class="stk" id="stk"></div></div>
+        <label class="chk"><input type="checkbox" id="f_act" checked> Show on site</label>
+        <div class="rb"><button class="btn" type="submit" id="sv">Save</button><button class="btn g" type="button" id="cx">Cancel</button></div>
       </form>
     </div>
   </div>
@@ -68,7 +68,7 @@ async function load(){
     sb.from('products').select('*').order('id',{ascending:false}),
     sb.from('stock').select('product_id,size,color,qty,low_at')
   ]);
-  if(p.error){$('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">ডেটা লোড হয়নি: ${esc(p.error.message)}</td></tr>`;return}
+  if(p.error){$('rows').innerHTML=`<tr><td colspan="5" class="empty" style="color:var(--bad)">Failed to load data: ${esc(p.error.message)}</td></tr>`;return}
   PRODS=p.data||[]; STK=s.data||[];
   render();
 }
@@ -76,7 +76,7 @@ async function load(){
 function render(){
   const q=$('q').value.trim().toLowerCase();
   const L=PRODS.filter(p=>!q||((p.name||'')+' '+(p.category||'')).toLowerCase().includes(q));
-  $('pcount').textContent=PRODS.length+' টি পণ্য';
+  $('pcount').textContent=PRODS.length+' products';
   $('rows').innerHTML=L.length?L.map(p=>{
     const st=STK.filter(s=>s.product_id===p.id);
     const tot=st.reduce((a,s)=>a+Number(s.qty),0);
@@ -84,20 +84,20 @@ function render(){
     const th=p.image_url?`<img class="th" src="${esc(p.image_url)}" alt="">`:`<div class="th">${esc((p.name||'?')[0])}</div>`;
     return `<tr>
       <td><div class="pr">${th}<div><b>${esc(p.name)}</b><div class="sub">${esc(p.category||'')}${p.tag?' · '+esc(p.tag):''}</div></div></div></td>
-      <td><b>${A.money(p.price)}</b>${p.old_price&&+p.old_price>+p.price?` <s class="sub">${A.money(p.old_price)}</s>`:''}<div class="sub">কেনা ${A.money(p.cost_price)}</div></td>
-      <td>${tot} টি ${low?'<span class="qty">কম</span>':''}<div class="sub">${st.map(s=>esc(s.size)+': '+esc(s.qty)).join(' · ')}</div></td>
+      <td><b>${A.money(p.price)}</b>${p.old_price&&+p.old_price>+p.price?` <s class="sub">${A.money(p.old_price)}</s>`:''}<div class="sub">Cost ${A.money(p.cost_price)}</div></td>
+      <td>${tot} pcs ${low?'<span class="qty">Low</span>':''}<div class="sub">${st.map(s=>esc(s.size)+': '+esc(s.qty)).join(' · ')}</div></td>
       <td><span class="pill ${p.active?'s-delivered':'s-cancelled'}">${p.active?'Active':'Hidden'}</span></td>
       <td><div class="acts">
         <button class="btn g sm" data-e="${p.id}">${ic('edit')}Edit</button>
         <button class="btn g sm" data-t="${p.id}">${p.active?'Hide':'Show'}</button>
         <button class="btn d sm" data-d="${p.id}">${ic('trash')}Delete</button>
       </div></td></tr>`;
-  }).join(''):'<tr><td colspan="5" class="empty">কোনো পণ্য নেই।</td></tr>';
+  }).join(''):'<tr><td colspan="5" class="empty">No products.</td></tr>';
 }
 
 function openM(p){
   EDIT=p?p.id:null;
-  $('mt').textContent=p?'পণ্য সম্পাদনা':'নতুন পণ্য';
+  $('mt').textContent=p?'Edit Product':'New Product';
   $('f_name').value=p?p.name:'';
   $('f_desc').value=p?(p.description||''):'';
   const cat=p?(p.category||'unisex'):'men';
@@ -132,13 +132,13 @@ $('rows').onclick=e=>{
 
 async function toggle(p){
   const r=await sb.from('products').update({active:!p.active}).eq('id',p.id);
-  if(r.error){A.toast('হয়নি: '+r.error.message);return}
-  A.toast(p.active?'পণ্যটি সাইট থেকে লুকানো হয়েছে':'পণ্যটি সাইটে দেখানো হচ্ছে');
+  if(r.error){A.toast('Failed: '+r.error.message);return}
+  A.toast(p.active?'Product hidden from site':'Product now shown on site');
   load();
 }
 
 async function del(p){
-  if(!confirm('"'+p.name+'" মুছে ফেলবেন?')) return;
+  if(!confirm('"'+p.name+'" Delete?')) return;
   const oc=await sb.from('order_items').select('id',{count:'exact',head:true}).eq('product_id',p.id);
   if(!oc.error && (oc.count||0)>0){
     await sb.from('products').update({active:false}).eq('id',p.id);
@@ -150,7 +150,7 @@ async function del(p){
   if(r.error){
     await sb.from('products').update({active:false}).eq('id',p.id);
     A.toast('মোছা যায়নি, তাই সাইট থেকে লুকানো হয়েছে।');
-  } else A.toast('মুছে ফেলা হয়েছে');
+  } else A.toast('Deleted');
   load();
 }
 
@@ -158,7 +158,7 @@ $('pf').onsubmit=async e=>{
   e.preventDefault();
   const name=$('f_name').value.trim(), price=+$('f_price').value;
   const sizes=sizesOf();
-  if(!name||!(price>0)){A.toast('নাম ও সঠিক দাম দিন');return}
+  if(!name||!(price>0)){A.toast('Enter a name and a valid price');return}
   if(!sizes.length){A.toast('অন্তত একটা সাইজ দিন (যেমন Free)');return}
   const old=+$('f_old').value;
   const row={
@@ -173,7 +173,7 @@ $('pf').onsubmit=async e=>{
     if(id){
       const r=await sb.from('products').update(row).eq('id',id).select('id,price,old_price'); if(r.error) throw r.error;
       if(!r.data||!r.data.length) throw new Error('ডাটাবেসে কিছুই বদলায়নি (অনুমতি/RLS আটকে দিচ্ছে)। Supabase এ products টেবিলের UPDATE পলিসি দেখুন।');
-      SAVED='ডাটাবেসে এখন দাম ৳'+r.data[0].price;
+      SAVED='Price in DB now ৳'+r.data[0].price;
     } else {
       const r=await sb.from('products').insert(row).select('id').single(); if(r.error) throw r.error;
       id=r.data.id;
@@ -194,8 +194,8 @@ $('pf').onsubmit=async e=>{
         if(r.error) throw r.error;
       }
     }
-    A.toast('সেভ হয়েছে'+(SAVED?' · '+SAVED:'')); SAVED=''; closeM(); load();
-  }catch(err){ A.toast('সেভ হয়নি: '+(err.message||err)); }
+    A.toast('Saved'+(SAVED?' · '+SAVED:'')); SAVED=''; closeM(); load();
+  }catch(err){ A.toast('Save failed: '+(err.message||err)); }
   btn.disabled=false;
 };
 

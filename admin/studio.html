@@ -95,170 +95,170 @@
 <body>
 <div id="page">
   <section class="panel dg">
-    <label>১. জামার ছবি (মডেলসহ)</label>
+    <label>1. Garment photo (with model)</label>
     <input id="im" type="file" accept="image/*">
     <div id="msg"></div>
 
-    <div id="cvw"><canvas id="cv"></canvas><div class="pvs" id="pvs"><button class="dgb g" type="button" data-pv="26">ছোট</button><button class="dgb g on" type="button" data-pv="44">মাঝারি</button><button class="dgb g" type="button" data-pv="66">বড়</button></div></div>
+    <div id="cvw"><canvas id="cv"></canvas><div class="pvs" id="pvs"><button class="dgb g" type="button" data-pv="26">Small</button><button class="dgb g on" type="button" data-pv="44">Medium</button><button class="dgb g" type="button" data-pv="66">Large</button></div></div>
     <div class="row" id="act" style="display:none">
-      <button class="dgb g" id="tg" type="button">আসল ছবি দেখুন</button>
+      <button class="dgb g" id="tg" type="button">View original</button>
       <button class="dgb" id="dl" type="button">Download</button>
     </div>
     <div id="ed-wrap" class="ed-wrap">
-      <div class="gal-h"><b>✏️ এডিট মোড</b><span class="gal-cnt">ছবির উপর লেখা/পণ্য চেপে টেনে সরান</span></div>
-      <div class="ed-bar"><button type="button" id="ed-add" class="gal-btn">+ লেখা যোগ</button><button type="button" id="ed-box" class="gal-btn">+ বক্স যোগ</button><button type="button" id="ed-reset" class="gal-btn">↺ টেমপ্লেট ফিরুন</button></div>
+      <div class="gal-h"><b>✏️ Edit mode</b><span class="gal-cnt">ছবির উপর লেখা/পণ্য চেপে টেনে সরান</span></div>
+      <div class="ed-bar"><button type="button" id="ed-add" class="gal-btn">+ Add text</button><button type="button" id="ed-box" class="gal-btn">+ Add box</button><button type="button" id="ed-reset" class="gal-btn">↺ Restore template</button></div>
       <div class="ed-grid"><div id="ed-layers" class="ed-layers"></div><div id="ed-props" class="ed-props"></div></div>
     </div>
     <div id="gal-wrap">
-      <div class="gal-h"><b>✨ টেমপ্লেট গ্যালারি</b><span id="gal-n" class="gal-cnt"></span></div>
-      <div class="gal-h"><input id="gal-q" type="search" placeholder="খুঁজুন: নাম বা রং"><button type="button" id="gal-rf" class="gal-btn">🔄 থাম্বনেইল রিফ্রেশ</button></div>
+      <div class="gal-h"><b>✨ Template gallery</b><span id="gal-n" class="gal-cnt"></span></div>
+      <div class="gal-h"><input id="gal-q" type="search" placeholder="Search: name or color"><button type="button" id="gal-rf" class="gal-btn">🔄 Refresh thumbnails</button></div>
       <div class="gal-f" id="gal-f"></div>
       <div class="gal-g" id="gal"></div>
     </div>
-    <details class="gal-old"><summary>পুরনো টেমপ্লেট (সব লুক)</summary><div class="lk" id="looks"></div></details>
-    <div class="row"><button class="dgb g" id="rst" type="button">↺ সব রিসেট</button><button class="dgb g" id="und" type="button">↶ আগের অবস্থা</button></div>
-    <label>ছবির মাপ</label>
-    <select id="rt"><option value="4:5">৪:৫ (Instagram/Facebook পোস্ট)</option><option value="1:1">১:১ (চৌকো)</option><option value="orig">আসল মাপ</option><option value="9:16">৯:১৬ (Story/Reels)</option><option value="16:9">১৬:৯ (ব্যানার)</option></select>
-    <div class="row"><select id="fmt"><option value="jpg">JPG (ছোট ফাইল)</option><option value="png">PNG (সেরা মান)</option><option value="webp">WEBP (হালকা, আধুনিক)</option></select><select id="hr"><option value="1">স্ট্যান্ডার্ড ১০৮০px</option><option value="2">হাই রেজোলিউশন ২১৬০px</option></select></div>
+    <details class="gal-old"><summary>Old templates (all looks)</summary><div class="lk" id="looks"></div></details>
+    <div class="row"><button class="dgb g" id="rst" type="button">↺ Reset all</button><button class="dgb g" id="und" type="button">↶ Undo</button></div>
+    <label>Image size</label>
+    <select id="rt"><option value="4:5">4:5 (Instagram/Facebook post)</option><option value="1:1">1:1 (square)</option><option value="orig">Original size</option><option value="9:16">9:16 (Story/Reels)</option><option value="16:9">16:9 (banner)</option></select>
+    <div class="row"><select id="fmt"><option value="jpg">JPG (small file)</option><option value="png">PNG (best quality)</option><option value="webp">WEBP (light, modern)</option></select><select id="hr"><option value="1">Standard 1080px</option><option value="2">High resolution 2160px</option></select></div>
 
-    <details open><summary>🖼️ ব্যাকগ্রাউন্ড</summary><div class="in">
+    <details open><summary>🖼️ Background</summary><div class="in">
       <div class="chips" id="pre"></div>
       <div class="sw" id="sw" style="display:none"></div>
       <input id="bc" type="color" value="#e8d9c8" style="display:none">
       <input id="bi" type="file" accept="image/*" style="display:none">
     </div></details>
 
-    <details><summary>👤 মডেল: সাইজ ও জায়গা</summary><div class="in">
-      <label>সাইজ</label>
+    <details><summary>👤 Model: size & position</summary><div class="in">
+      <label>Size</label>
       <input id="sc" type="range" min="60" max="140" value="100">
-      <label>ওপর-নিচ</label>
+      <label>Up-down</label>
       <input id="oy" type="range" min="-25" max="25" value="0">
-      <label>বাম-ডান</label>
+      <label>Left-right</label>
       <input id="ox" type="range" min="-50" max="50" value="0">
       <div class="row">
-        <button class="dgb g" type="button" data-ox="-25">⬅ বামে</button>
-        <button class="dgb g" type="button" data-ox="0">মাঝে</button>
-        <button class="dgb g" type="button" data-ox="25">ডানে ➡</button>
+        <button class="dgb g" type="button" data-ox="-25">⬅ Left</button>
+        <button class="dgb g" type="button" data-ox="0">Center</button>
+        <button class="dgb g" type="button" data-ox="25">Right ➡</button>
       </div>
-      <label class="ck"><input id="flip" type="checkbox"> মডেল উল্টে দিন (আয়না)</label>
+      <label class="ck"><input id="flip" type="checkbox"> Flip model (mirror)</label>
     </div></details>
 
-    <details><summary>🎚️ ছবির ফিল্টার ও ছায়া</summary><div class="in">
-      <label>উজ্জ্বলতা</label><input id="fb" type="range" min="60" max="150" value="100">
-      <label>কনট্রাস্ট</label><input id="fc" type="range" min="60" max="150" value="100">
-      <label>রঙের গাঢ়ত্ব (স্যাচুরেশন)</label><input id="fs" type="range" min="0" max="200" value="100">
-      <label>উষ্ণতা (সোনালি আভা)</label><input id="fw" type="range" min="0" max="40" value="0">
-      <label>ভিগনেট (কোণা অন্ধকার)</label>
+    <details><summary>🎚️ Filters & shadow</summary><div class="in">
+      <label>Brightness</label><input id="fb" type="range" min="60" max="150" value="100">
+      <label>Contrast</label><input id="fc" type="range" min="60" max="150" value="100">
+      <label>Saturation</label><input id="fs" type="range" min="0" max="200" value="100">
+      <label>Warmth (golden tint)</label><input id="fw" type="range" min="0" max="40" value="0">
+      <label>Vignette (dark corners)</label>
       <input id="fv" type="range" min="0" max="100" value="0">
-      <label class="ck"><input id="fsh" type="checkbox"> আলোর ঝিলিক (শিন)</label>
-      <label>ফিল্টার প্রিসেট</label>
+      <label class="ck"><input id="fsh" type="checkbox"> Light shine</label>
+      <label>Filter preset</label>
       <select id="fpr">
-        <option value="none">কোনোটাই না</option><option value="vintage">ভিনটেজ</option><option value="mono">মনোক্রোম (সাদা-কালো)</option>
-        <option value="noir">নোয়ার (গাঢ় কনট্রাস্ট)</option><option value="cool">কুল টোন (নীলাভ)</option><option value="golden">গোল্ডেন আওয়ার</option>
-        <option value="vivid">ভিভিড (উজ্জ্বল রং)</option><option value="film">ফিল্ম</option><option value="pastel">প্যাস্টেল (নরম)</option>
-        <option value="hdr">HDR (ধারালো)</option>
+        <option value="none">None</option><option value="vintage">Vintage</option><option value="mono">Monochrome (B&W)</option>
+        <option value="noir">Noir (high contrast)</option><option value="cool">Cool tone (bluish)</option><option value="golden">Golden hour</option>
+        <option value="vivid">Vivid (bright colors)</option><option value="film">Film</option><option value="pastel">Pastel (soft)</option>
+        <option value="hdr">HDR (sharp)</option>
       </select>
-      <label class="ck"><input id="grn" type="checkbox"> দানাদার টেক্সচার (গ্রেইন)</label>
-      <label class="ck"><input id="leak" type="checkbox"> লাইট লিক (উষ্ণ আলো)</label>
-      <label class="ck"><input id="gsh" type="checkbox" checked> মডেলের নিচে ছায়া</label>
+      <label class="ck"><input id="grn" type="checkbox"> Grain texture</label>
+      <label class="ck"><input id="leak" type="checkbox"> Light leak (warm glow)</label>
+      <label class="ck"><input id="gsh" type="checkbox" checked> Shadow under model</label>
     </div></details>
 
-    <details><summary>✨ সাজসজ্জা</summary><div class="in">
+    <details><summary>✨ Decorations</summary><div class="in">
       <div class="chips" id="dec"></div>
       <div class="sw s" id="swd"></div>
       <input id="dcol" class="m" type="color" value="#e8c27a">
     </div></details>
 
-    <details><summary>💾 আমার প্রিসেট</summary><div class="in">
-      <input id="pn" type="text" placeholder="প্রিসেটের নাম, যেমন: ঈদ ২০২৬">
-      <button class="dgb" id="psv" type="button">সেভ করুন</button>
+    <details><summary>💾 My presets</summary><div class="in">
+      <input id="pn" type="text" placeholder="Preset name, e.g. Eid 2026">
+      <button class="dgb" id="psv" type="button">Save</button>
       <div class="hr"></div>
       <select id="plst" class="ps"></select>
-      <div class="row"><button class="dgb g" id="pld" type="button">লোড</button><button class="dgb g" id="pdl" type="button">মুছুন</button></div>
+      <div class="row"><button class="dgb g" id="pld" type="button">Load</button><button class="dgb g" id="pdl" type="button">Delete</button></div>
     </div></details>
 
-    <details><summary>✍️ লেখা</summary><div class="in">
-      <input id="tn" type="text" placeholder="পণ্যের নাম, যেমন: Mint Brocade Panjabi">
-      <input id="ts" type="text" placeholder="ছোট লাইন, যেমন: Eid Collection 2026">
+    <details><summary>✍️ Text</summary><div class="in">
+      <input id="tn" type="text" placeholder="Product name, e.g. Mint Brocade Panjabi">
+      <input id="ts" type="text" placeholder="Subtitle, e.g. Eid Collection 2026">
       <div class="row">
-        <input id="tp" type="text" placeholder="দাম: 3250" inputmode="numeric">
-        <input id="to" type="text" placeholder="পুরনো দাম: 3900" inputmode="numeric">
+        <input id="tp" type="text" placeholder="Price: 3250" inputmode="numeric">
+        <input id="to" type="text" placeholder="Old price: 3900" inputmode="numeric">
       </div>
-      <input id="tc" type="text" placeholder="নিচের লাইন, যেমন: অর্ডার: 01XXXXXXXXX">
-      <label>ফন্ট</label>
+      <input id="tc" type="text" placeholder="Bottom line, e.g. Order: 01XXXXXXXXX">
+      <label>Font</label>
       <select id="fn">
-        <option value="playfair">Playfair (রাজকীয়)</option>
-        <option value="cormorant">Cormorant (লাক্সারি, চিকন)</option>
-        <option value="poppins">Poppins (মডার্ন)</option>
-        <option value="hind">Hind Siliguri (বাংলা)</option>
-        <option value="notoserif">Noto Serif (বাংলা সেরিফ)</option>
+        <option value="playfair">Playfair (royal)</option>
+        <option value="cormorant">Cormorant (luxury, thin)</option>
+        <option value="poppins">Poppins (modern)</option>
+        <option value="hind">Hind Siliguri (Bangla)</option>
+        <option value="notoserif">Noto Serif (Bangla serif)</option>
       </select>
-      <label>লেখার সাইজ</label>
+      <label>Text size</label>
       <input id="tz" type="range" min="60" max="160" value="100">
     </div></details>
 
-    <details><summary>🎨 লেখার স্টাইল</summary><div class="in">
-      <label>নাম ও ছোট লাইনের রং</label>
+    <details><summary>🎨 Text style</summary><div class="in">
+      <label>Name & subtitle color</label>
       <div class="sw s" id="swn"></div>
       <input id="cn" class="m" type="color" value="#ffffff">
-      <label>দামের রং</label>
+      <label>Price color</label>
       <div class="sw s" id="swp"></div>
       <input id="cp" class="m" type="color" value="#e8b4a0">
       <div class="row">
-        <div><label>জায়গা</label>
-          <select id="tpos"><option value="bottom">নিচে</option><option value="center">মাঝখানে</option><option value="top">ওপরে</option></select></div>
-        <div><label>সাজানো</label>
-          <select id="tal"><option value="left">বামে</option><option value="center">মাঝে</option><option value="right">ডানে</option></select></div>
+        <div><label>Position</label>
+          <select id="tpos"><option value="bottom">Bottom</option><option value="center">Middle</option><option value="top">Top</option></select></div>
+        <div><label>Alignment</label>
+          <select id="tal"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
       </div>
-      <label>লেখার পেছনে</label>
+      <label>Behind text</label>
       <select id="bs">
-        <option value="grad">ছায়া (গ্রেডিয়েন্ট)</option>
-        <option value="bar">কালো পটি</option>
-        <option value="card">কালো কার্ড (গ্লাস)</option>
-        <option value="cardL">সাদা কার্ড</option>
-        <option value="frost">ফ্রস্টেড গ্লাস</option>
-        <option value="neon">নিয়ন কার্ড</option>
-        <option value="none">কিছু না</option>
+        <option value="grad">Shadow (gradient)</option>
+        <option value="bar">Black bar</option>
+        <option value="card">Black card (glass)</option>
+        <option value="cardL">White card</option>
+        <option value="frost">Frosted glass</option>
+        <option value="neon">Neon card</option>
+        <option value="none">Nothing</option>
       </select>
-      <label>পেছনের গাঢ়ত্ব</label>
+      <label>Backdrop opacity</label>
       <input id="bo" type="range" min="0" max="100" value="80">
-      <label>আউটলাইন (রেখা)</label>
+      <label>Outline</label>
       <input id="olw" type="range" min="0" max="12" value="0">
       <div class="sw s" id="swo"></div>
       <input id="olc" class="m" type="color" value="#1b1418">
-      <label>অক্ষরের ফাঁক (নামে)</label>
+      <label>Letter spacing (name)</label>
       <input id="tls" type="range" min="0" max="20" value="0">
-      <label class="ck"><input id="tsh" type="checkbox" checked> লেখায় নরম ছায়া</label>
+      <label class="ck"><input id="tsh" type="checkbox" checked> Soft text shadow</label>
     </div></details>
 
-    <details><summary>🏷️ ট্যাগ, ব্র্যান্ড ও ফ্রেম</summary><div class="in">
-      <input id="tt" type="text" placeholder="ট্যাগ, যেমন: NEW / -17%">
-      <label class="ck"><input id="tdisc" type="checkbox"> ট্যাগ ফাঁকা থাকলে ছাড়ের % নিজে বসান (পুরনো দাম লাগবে)</label>
-      <label>ট্যাগের রং</label>
+    <details><summary>🏷️ Tag, brand & frame</summary><div class="in">
+      <input id="tt" type="text" placeholder="Tag, e.g. NEW / -17%">
+      <label class="ck"><input id="tdisc" type="checkbox"> Auto discount % if tag is empty (পুরনো দাম লাগবে)</label>
+      <label>Tag color</label>
       <div class="sw s" id="swt"></div>
       <input id="tcol" class="m" type="color" value="#b8715a">
       <div class="row">
-        <div><label>ট্যাগের জায়গা</label>
-          <select id="tps"><option value="tl">ওপরে-বামে</option><option value="tr">ওপরে-ডানে</option></select></div>
-        <div><label>AABHA লোগো</label>
-          <select id="brp"><option value="tr">ওপরে-ডানে</option><option value="tl">ওপরে-বামে</option><option value="br">নিচে-ডানে</option><option value="bc">নিচে-মাঝে</option><option value="none">লুকান</option></select></div>
+        <div><label>Tag position</label>
+          <select id="tps"><option value="tl">Top-left</option><option value="tr">Top-right</option></select></div>
+        <div><label>AABHA logo</label>
+          <select id="brp"><option value="tr">Top-right</option><option value="tl">Top-left</option><option value="br">Bottom-right</option><option value="bc">Bottom-center</option><option value="none">Hide</option></select></div>
       </div>
-      <label>লোগোর সাইজ</label>
+      <label>Logo size</label>
       <input id="brs" type="range" min="60" max="200" value="100">
-      <label>লোগো ও ফ্রেমের রং</label>
+      <label>Logo & frame color</label>
       <div class="sw s" id="swb"></div>
       <input id="brc" class="m" type="color" value="#ffffff">
-      <label>ফ্রেম</label>
-      <select id="frm"><option value="none">নেই</option><option value="thin">পাতলা</option><option value="double">ডাবল</option><option value="glow">গ্লো (আলো-রেখা)</option><option value="glass">গ্লাস ফ্রেম</option></select>
+      <label>Frame</label>
+      <select id="frm"><option value="none">None</option><option value="thin">Thin</option><option value="double">Double</option><option value="glow">Glow</option><option value="glass">Glass frame</option></select>
     </div></details>
 
-    <details><summary>✂️ কাটার সেটিং</summary><div class="in">
-      <label>কাটার মান</label>
-      <select id="ql"><option value="isnet_quint8" selected>দ্রুত (ডিফল্ট)</option><option value="isnet_fp16">ভালো মান (ধীর, ~৮৫ MB)</option></select>
-      <label>কিনারা পরিষ্কার (কম-বেশি করে দেখুন)</label>
+    <details><summary>✂️ Cutout settings</summary><div class="in">
+      <label>Cutout quality</label>
+      <select id="ql"><option value="isnet_quint8" selected>Fast (default)</option><option value="isnet_fp16">Better quality (slow, ~85 MB)</option></select>
+      <label>Edge cleanup (কম-বেশি করে দেখুন)</label>
       <input id="ed" type="range" min="0" max="100" value="60">
-      <label class="ck"><input id="hf" type="checkbox" checked> জামার ভেতরের ফাঁকা অংশ ভরাট করুন</label>
-      <button class="dgb g" id="rc" type="button">আবার কাটুন</button>
+      <label class="ck"><input id="hf" type="checkbox" checked> Fill gaps inside garment</label>
+      <button class="dgb g" id="rc" type="button">Re-cut</button>
     </div></details>
 
     <div class="note">ℹ️ এটা ফ্রি টুল, ফোনের ভেতরেই চলে। প্রথমবার ৪০-৮৫ MB ডাউনলোড হয়, ১-২ মিনিট লাগতে পারে। পরেরবার দ্রুত হবে। জামার চুল বা ফিতার কিনারা ঠিক আছে কিনা বড় করে দেখে নিন।</div>
@@ -269,15 +269,15 @@
 const A=Admin, $=A.$, esc=A.esc;
 
 const BGS=[
- ['☀️ জানালার আলো','window'],['🤍 সাদা','white'],['🩶 স্টুডিও গ্রে','grey'],
- ['🌸 গোলাপি দেয়াল','pink'],['🌿 সবুজ বাগান','green'],['🌙 ডার্ক লাক্স','dark'],
- ['✨ ঈদ/উৎসব','gold'],['🎨 প্রিমিয়াম রং','color'],['🖼️ নিজের ছবি','image'],
- ['🌅 সানসেট','sunset'],['🌊 ওশান','ocean'],['🍃 মিন্ট','mint'],['💜 ল্যাভেন্ডার','lav'],
- ['🌌 মিডনাইট','navy'],['🏜️ বালি','sand'],['💎 এমারেল্ড','emerald'],['🌹 রোজ গোল্ড','rosegold'],
- ['🍑 কোরাল','coral'],['🥭 পিচ','peach'],['🩵 টিল','teal'],['🔷 ইন্ডিগো','indigo'],['🍇 প্লাম','plum'],
- ['🌲 ফরেস্ট','forest'],['🍓 বেরি','berry'],['🧊 আইস','ice'],['🍏 লাইম','lime'],['🪨 স্লেট','slate'],
- ['🥛 ক্রিম','cream'],['🍂 রাস্ট','rust'],['🥀 ম্যাভ','mauve'],['🌊 আকুয়া','aqua'],['🫐 ইংক ব্লু','inkblue'],
- ['🌸 ব্লাশ','blush2'],['☕ কোকো','cocoa'],['🍵 পিস্তা','pistachio'],['🔮 ভায়োলেট','violet'],['🖤 চারকোল','charcoal2']
+ ['☀️ Window light','window'],['🤍 White','white'],['🩶 Studio grey','grey'],
+ ['🌸 Pink wall','pink'],['🌿 Green garden','green'],['🌙 Dark luxe','dark'],
+ ['✨ Eid/Festive','gold'],['🎨 Premium color','color'],['🖼️ Own image','image'],
+ ['🌅 Sunset','sunset'],['🌊 Ocean','ocean'],['🍃 Mint','mint'],['💜 Lavender','lav'],
+ ['🌌 Midnight','navy'],['🏜️ Sand','sand'],['💎 Emerald','emerald'],['🌹 Rose gold','rosegold'],
+ ['🍑 Coral','coral'],['🥭 Peach','peach'],['🩵 Teal','teal'],['🔷 Indigo','indigo'],['🍇 Plum','plum'],
+ ['🌲 Forest','forest'],['🍓 Berry','berry'],['🧊 Ice','ice'],['🍏 Lime','lime'],['🪨 Slate','slate'],
+ ['🥛 Cream','cream'],['🍂 Rust','rust'],['🥀 Mauve','mauve'],['🌊 Aqua','aqua'],['🫐 Ink blue','inkblue'],
+ ['🌸 Blush','blush2'],['☕ Cocoa','cocoa'],['🍵 Pistachio','pistachio'],['🔮 Violet','violet'],['🖤 Charcoal','charcoal2']
 ];
 const GRAD={
  sunset:['#ffb27a','#e24d8f','#4a1f5c'],ocean:['#8fe0f0','#2f6fe0','#0c2350'],
@@ -294,127 +294,127 @@ const GRAD={
 };
 const PAL=['#0f172a','#fb7185','#a3e635','#38bdf8','#c084fc','#fde68a','#34d399','#f97316','#64748b','#fef3c7','#ffffff','#f5efe6','#e8c27a','#e8b4a0','#c9a24a','#1b1418','#6d1f2f','#1f4d3f','#b8715a','#8b6b57','#7b4df0','#3b82f6','#14b8a6','#f08a24','#e24d8f','#ef4444','#22c55e','#facc15','#0ea5e9','#94a3b8'];
 const FPR={vintage:'sepia(.35) saturate(.8) contrast(1.05) brightness(1.03)',mono:'grayscale(1) contrast(1.15)',noir:'grayscale(1) contrast(1.4) brightness(.95)',cool:'hue-rotate(-10deg) saturate(1.1) brightness(1.02)',golden:'sepia(.25) saturate(1.2) brightness(1.05)',vivid:'saturate(1.5) contrast(1.12)',film:'sepia(.15) contrast(1.2) saturate(.85) brightness(.95)',pastel:'saturate(.7) brightness(1.12) contrast(.9)',hdr:'contrast(1.35) saturate(1.25) brightness(1.02)'};
-const DECS=[['spark','✦ স্পার্কল'],['corner','⌜ কোণা'],['circle','◯ বৃত্ত'],['dots','⁙ ডট']];
+const DECS=[['spark','✦ Sparkle'],['corner','⌜ Corner'],['circle','◯ Circle'],['dots','⁙ Dots']];
 const CTRL=['rt','sc','oy','ox','flip','fb','fc','fs','fw','fv','fsh','fpr','grn','leak','gsh','fn','tz','cn','cp','tpos','tal','bs','bo','olw','olc','tls','tsh','tt','tdisc','tcol','tps','brp','brs','brc','frm','bc','dcol','fmt','hr'];
 const COLOR_IDS=['cn','cp','tcol','brc','olc','dcol','bc'];
 const LOOKS={
- classic:{n:'ক্লাসিক',bg:'window',v:{cn:'#ffffff',cp:'#e8b4a0',bs:'grad',tpos:'bottom',tal:'left',fn:'playfair',fb:100,fc:100,fs:100,fw:0,gsh:true,olw:0,tls:0,frm:'none',brp:'tr'},dec:[]},
- sale:{n:'সেল পোস্টার',bg:'color',bc:'#c46a4a',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:6,olc:'#1b1418',tls:4,fb:110,fc:115,fs:120,frm:'thin',tt:'SALE',tdisc:true,tcol:'#f5efe6',tps:'tl'},dec:['spark']},
- minimal:{n:'মিনিমাল',bg:'white',v:{cn:'#1b1418',cp:'#1b1418',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',tls:6,fb:100,fc:95,fs:85,fw:0,gsh:true,frm:'none',brp:'tl',brc:'#1b1418',olw:0},dec:[]},
- lux:{n:'লাক্সারি',bg:'dark',v:{cn:'#e9dcc9',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',tls:5,fb:95,fc:110,fs:95,fw:8,frm:'double',brc:'#c9a24a',brp:'bc',olw:0},dec:['corner']},
- eid:{n:'ঈদ স্পেশাল',bg:'gold',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'card',tpos:'bottom',tal:'center',fn:'hind',fw:12,fb:105,frm:'thin',brc:'#e8c27a',brp:'tr',tcol:'#c9a24a'},dec:['spark','circle']},
- flash:{n:'ফ্ল্যাশ সেল',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:4,olc:'#7f1d1d',tls:3,fb:110,fc:120,fs:130,frm:'glow',brc:'#fde68a',tt:'FLASH',tdisc:true,tcol:'#ef4444',tps:'tr',brp:'none'},dec:['spark','dots']},
- bigsale:{n:'বিগ সেল',bg:'color',bc:'#0f172a',v:{cn:'#fb7185',cp:'#fde68a',bs:'neon',tpos:'center',tal:'center',fn:'poppins',tls:6,fc:115,fs:120,frm:'thin',brc:'#fb7185',tt:'SALE',tdisc:true,tcol:'#fb7185',brp:'tl',olw:0},dec:['corner']},
- ramadan:{n:'রমজান',bg:'navy',v:{cn:'#fef3c7',cp:'#e8c27a',bs:'frost',tpos:'bottom',tal:'center',fn:'notoserif',fw:6,fb:98,frm:'glass',brc:'#e8c27a',brp:'tr',tcol:'#e8c27a',tls:2},dec:['circle','spark']},
- winter:{n:'শীত',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'bottom',tal:'left',fn:'cormorant',fs:80,fc:105,fb:105,frm:'thin',brc:'#1d4ed8',brp:'tl',tls:4,olw:0},dec:['dots']},
- summer:{n:'গ্রীষ্ম',bg:'lime',v:{cn:'#1b1418',cp:'#f08a24',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fs:130,fw:10,fb:108,frm:'none',brp:'tr',tcol:'#14b8a6'},dec:['spark']},
- premium:{n:'প্রিমিয়াম ব্ল্যাক',bg:'charcoal2',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',tls:8,fc:115,fs:85,fv:35,fb:95,frm:'double',brc:'#c9a24a',brp:'bc',olw:0,fpr:'noir'},dec:[]},
- pastel:{n:'প্যাস্টেল',bg:'blush2',v:{cn:'#6d4c5c',cp:'#c97b87',bs:'cardL',tpos:'center',tal:'center',fn:'hind',fpr:'pastel',frm:'thin',brc:'#c97b87',brp:'bc'},dec:['circle']},
- street:{n:'স্ট্রিট',bg:'slate',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:5,olc:'#1b1418',tls:3,fc:135,fs:140,fpr:'hdr',frm:'none',brp:'tl',tt:'NEW',tdisc:false,tcol:'#facc15'},dec:['corner']},
- wedding:{n:'ওয়েডিং',bg:'cream',v:{cn:'#8b6b57',cp:'#c9a24a',bs:'none',tpos:'center',tal:'center',fn:'cormorant',tls:10,fb:105,fs:80,fw:8,frm:'glass',brc:'#c9a24a',brp:'bc',olw:0},dec:['circle','dots']},
- minimalgold:{n:'মিনিমাল গোল্ড',bg:'sand',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'right',fn:'cormorant',tls:7,fs:75,fc:100,fb:102,frm:'none',brp:'tl',brc:'#2a1d14',olw:0},dec:[]},
- neon:{n:'নিয়ন',bg:'navy',v:{cn:'#ffffff',cp:'#14b8a6',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',olw:3,olc:'#14b8a6',tls:2,fc:120,fs:130,fb:95,frm:'none',tcol:'#7b4df0',brp:'tr'},dec:['dots','corner']},
- torn:{n:'টর্ন পেপার',bg:'ice',v:{cn:'#1e3a5f',cp:'#38bdf8',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fw:4,fb:100,fs:95,frm:'none',brp:'tr',tls:2},dec:['corner']},
- spot:{n:'স্পটলাইট',bg:'dark',v:{cn:'#f5efe6',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:90,fc:110,fb:100,fv:60,tls:6,frm:'none',brp:'bc',fpr:'noir'},dec:[]},
- hanger:{n:'হ্যাঙ্গার',bg:'grey',v:{cn:'#ffffff',cp:'#1b1418',bs:'bar',tpos:'top',tal:'center',fn:'poppins',olw:3,olc:'#1b1418',tls:5,fs:110,fb:100,frm:'none',brp:'tl',fpr:'mono'},dec:[]},
- gildFrame:{n:'গোল্ড ফ্রেম',bg:'cream',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'center',tal:'center',fn:'playfair',tls:4,fs:90,fb:100,frm:'double',brc:'#b8925a',brp:'tr',olw:0},dec:['corner']},
- boldDo:{n:'বোল্ড প্রশ্ন',bg:'forest',v:{cn:'#f5efe6',cp:'#c4e1a0',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:150,fc:120,fb:110,tls:0,frm:'none',brp:'tr',fpr:'vivid'},dec:[]},
- fresh:{n:'ফ্রেশলি আউট',bg:'cream',v:{cn:'#1b1418',cp:'#f08a24',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:160,fc:120,fb:110,olw:0,tls:0,frm:'none',brp:'tl'},dec:['spark']},
- comfort:{n:'কমফোর্ট সেরিফ',bg:'cream',v:{cn:'#2f4a3a',cp:'#2f4a3a',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:120,fw:0,tls:3,fb:110,frm:'none',brp:'bc',brc:'#2f4a3a'},dec:[]},
- bfri:{n:'ব্ল্যাক ফ্রাইডে',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'none',tpos:'center',tal:'center',fn:'poppins',tt:'60% OFF',tdisc:true,tcol:'#0f172a',fs:110,fc:125,tls:0,olw:0,frm:'none',brp:'bc',brc:'#0f172a'},dec:[]},
- newcol:{n:'নিউ কালেকশন',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'cardL',tpos:'top',tal:'center',fn:'poppins',tls:8,fs:105,fc:120,fb:100,frm:'none',brp:'bc',brc:'#0f172a'},dec:[]},
- soon:{n:'কামিং সুন',bg:'grey',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:95,fw:0,tls:8,frm:'thin',brc:'#111111',brp:'bc',fpr:'mono'},dec:[]},
- pure:{n:'পিওর হোয়াইট',bg:'grey',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'top',tal:'center',fn:'poppins',tls:10,fs:100,fb:100,frm:'none',brp:'bc',olw:0},dec:[]},
- giant:{n:'জায়ান্ট টাইপ',bg:'sand',v:{cn:'#4a4a2a',cp:'#4a4a2a',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:180,fc:130,fb:110,tls:2,frm:'none',brp:'tr',brc:'#4a4a2a'},dec:[]},
- spec:{n:'স্পেক কার্ড',bg:'cream',v:{cn:'#2c1a10',cp:'#7b5139',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:90,fb:100,frm:'none',brp:'tl',brc:'#7b5139',tcol:'#7b5139'},dec:[]},
- pinkA:{n:'পিঙ্ক অ্যাক্টিভ',bg:'blush2',v:{cn:'#0f4c5c',cp:'#0f4c5c',bs:'none',tpos:'top',tal:'center',fn:'poppins',fs:115,fw:6,tls:0,frm:'none',brp:'bc',brc:'#0f4c5c'},dec:['dots']},
- aqua:{n:'আকুয়া ড্রপ',bg:'aqua',v:{cn:'#063b3f',cp:'#0e7c86',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:105,fb:105,frm:'glass',brc:'#ffffff',brp:'tr'},dec:['circle']},
- tealGlass:{n:'টিল গ্লাস',bg:'teal',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:100,fw:4,frm:'glass',brc:'#9ff0e6',brp:'tl',tls:3},dec:['spark']},
- forestG:{n:'ফরেস্ট গোল্ড',bg:'forest',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,fw:0,tls:5,frm:'double',brc:'#e8c27a',brp:'tr'},dec:[]},
- rustSale:{n:'রাস্ট সেল',bg:'rust',v:{cn:'#ffffff',cp:'#f5b58e',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:5,olc:'#2c1a10',tls:4,fb:110,fc:120,fs:130,tt:'SALE',tdisc:true,tcol:'#f5b58e',frm:'thin',brc:'#f5b58e',brp:'none',tps:'tl'},dec:['spark']},
- mauveE:{n:'মভ এলিগ্যান্স',bg:'mauve',v:{cn:'#ffffff',cp:'#f5e0e6',bs:'none',tpos:'center',tal:'center',fn:'cormorant',fs:100,fw:4,tls:8,frm:'thin',brc:'#f5e0e6',brp:'bc'},dec:['circle']},
- plumV:{n:'প্লাম ভেলভেট',bg:'plum',v:{cn:'#f6e7ff',cp:'#e7b9e0',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:90,fw:6,frm:'none',brp:'tr',fpr:'vintage'},dec:['corner']},
- indNeon:{n:'ইন্ডিগো নিয়ন',bg:'indigo',v:{cn:'#ffffff',cp:'#8ea2ff',bs:'neon',tpos:'bottom',tal:'center',fn:'poppins',olw:0,fs:110,fc:115,fb:100,tls:3,frm:'glow',brc:'#8ea2ff',brp:'tr'},dec:['dots']},
- berryB:{n:'বেরি বোল্ড',bg:'berry',v:{cn:'#ffffff',cp:'#fde2e4',bs:'bar',tpos:'center',tal:'left',fn:'poppins',fs:125,fc:120,tls:0,frm:'none',brp:'tl',tt:'NEW IN',tdisc:false,tcol:'#fde2e4'},dec:[]},
- iceS:{n:'আইস ক্লিন',bg:'ice',v:{cn:'#1e3a5f',cp:'#5b8fb8',bs:'cardL',tpos:'top',tal:'left',fn:'poppins',fs:95,fb:100,tls:2,frm:'thin',brc:'#5b8fb8',brp:'br'},dec:[]},
- limeP:{n:'লাইম পপ',bg:'lime',v:{cn:'#1b1418',cp:'#4c7a12',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:150,fc:118,fb:105,tls:0,frm:'none',brp:'tr',olw:0},dec:['spark']},
- slateN:{n:'স্লেট নোয়ার',bg:'slate',v:{cn:'#ffffff',cp:'#c9d3df',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:90,fw:4,tls:6,frm:'thin',brc:'#c9d3df',brp:'tl',fpr:'noir'},dec:[]},
- peachS:{n:'পিচ সফট',bg:'peach',v:{cn:'#5c2a1d',cp:'#de6e56',bs:'cardL',tpos:'bottom',tal:'center',fn:'hind',fs:100,fw:4,frm:'thin',brc:'#de6e56',brp:'bc'},dec:['circle']},
- coralSale:{n:'কোরাল সেল',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'top',tal:'center',fn:'poppins',olw:0,fs:120,fc:125,tls:4,tt:'50% OFF',tdisc:true,tcol:'#fde68a',frm:'none',brp:'bc'},dec:['spark']},
- sunsetG:{n:'সানসেট গ্লো',bg:'sunset',v:{cn:'#ffffff',cp:'#ffe5d0',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:105,fb:100,frm:'glass',brc:'#ffe5d0',brp:'tr',tls:2,fpr:'golden'},dec:[]},
- oceanC:{n:'ওশান ক্লিন',bg:'ocean',v:{cn:'#ffffff',cp:'#8fe0f0',bs:'card',tpos:'bottom',tal:'center',fn:'poppins',fs:100,tls:4,frm:'thin',brc:'#8fe0f0',brp:'tl'},dec:['dots']},
- lavS:{n:'ল্যাভেন্ডার সফট',bg:'lav',v:{cn:'#3b2d6b',cp:'#7b4df0',bs:'cardL',tpos:'center',tal:'center',fn:'hind',fs:100,fw:6,frm:'none',brp:'bc',brc:'#7b4df0'},dec:['circle']},
- emeraldL:{n:'এমারেল্ড লাক্স',bg:'emerald',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',fs:88,tls:8,frm:'double',brc:'#c9a24a',brp:'bc',fv:30},dec:[]},
- roseG:{n:'রোজ গোল্ড',bg:'rosegold',v:{cn:'#4a2a20',cp:'#9c6450',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:120,fw:0,tls:4,frm:'thin',brc:'#9c6450',brp:'bc'},dec:['spark']},
- cocoaW:{n:'কোকো ওয়ার্ম',bg:'cocoa',v:{cn:'#f5efe6',cp:'#d7b99a',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:95,fw:4,frm:'none',brp:'tr',fpr:'vintage'},dec:[]},
- pist:{n:'পিস্তা ফ্রেশ',bg:'pistachio',v:{cn:'#2f4a1f',cp:'#7fa35a',bs:'cardL',tpos:'top',tal:'center',fn:'poppins',fs:105,fb:100,tls:3,frm:'none',brp:'bc',brc:'#2f4a1f'},dec:['dots']},
- violetG:{n:'ভায়োলেট গ্লো',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'neon',tpos:'center',tal:'center',fn:'poppins',fs:110,tls:3,frm:'glow',brc:'#d6c2ff',brp:'tr'},dec:['spark','circle']},
- inkL:{n:'ইংক ব্লু লাক্স',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'card',tpos:'bottom',tal:'left',fn:'playfair',fs:95,tls:3,frm:'thin',brc:'#c9d6e3',brp:'tr'},dec:[]},
- charB:{n:'চারকোল বোল্ড',bg:'charcoal2',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:0,fs:150,fc:120,fb:110,tls:0,frm:'none',brp:'tl',fpr:'hdr'},dec:[]},
- navyG:{n:'নেভি গোল্ড',bg:'navy',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'none',tpos:'center',tal:'center',fn:'playfair',fs:100,tls:4,frm:'double',brc:'#e8c27a',brp:'tr'},dec:['corner']},
- grit:{n:'গ্রিট ফিল্ম',bg:'charcoal2',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'none',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:130,fb:100,tls:6,grn:true,fpr:'noir',frm:'none',brp:'bc',fv:40,fsh:true},dec:[]},
- leakW:{n:'লাইট লিক',bg:'sand',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,tls:4,leak:true,fpr:'golden',frm:'none',brp:'tl'},dec:['corner']},
- vividS:{n:'ভিভিড স্ট্রিট',bg:'pink',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:6,olc:'#1b1418',fs:140,fc:130,tls:0,fpr:'vivid',frm:'none',brp:'tr',tt:'NEW',tdisc:false,tcol:'#facc15'},dec:['spark']},
- filmG:{n:'ফিল্ম গ্রেইন',bg:'grey',v:{cn:'#1b1418',cp:'#1b1418',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:95,fw:4,grn:true,fpr:'film',frm:'thin',brc:'#1b1418',brp:'tr'},dec:[]},
- hdrP:{n:'এইচডিআর পাঞ্চ',bg:'window',v:{cn:'#2c1a10',cp:'#b5532c',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:125,fpr:'hdr',frm:'none',brp:'tl',tls:2},dec:[]},
- coolT:{n:'কুল টোন',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'top',tal:'left',fn:'poppins',fs:100,fpr:'cool',frm:'glow',brc:'#38bdf8',brp:'tr',tls:2},dec:['dots']},
- vigD:{n:'ভিগনেট ড্রামা',bg:'dark',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,fv:70,fsh:true,frm:'thin',brc:'#e8c27a',brp:'bc',tls:4},dec:[]},
- spotG:{n:'স্পটলাইট গোল্ড',bg:'gold',v:{cn:'#f5efe6',cp:'#fde68a',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:110,tls:6,fv:50,frm:'none',brp:'bc'},dec:['circle']},
- monoM:{n:'মোনো মিনিমাল',bg:'white',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:80,fw:0,tls:10,fpr:'mono',frm:'none',brp:'tr',brc:'#111111'},dec:[]},
- orangeS:{n:'অরেঞ্জ ডিসকাউন্ট',bg:'peach',v:{cn:'#1b1418',cp:'#f08a24',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:0,fs:130,fc:125,tls:0,tt:'30% OFF',tdisc:true,tcol:'#f08a24',frm:'none',brp:'bc',brc:'#1b1418'},dec:['spark']},
- boutique:{n:'বুটিক কার্ড',bg:'cream',v:{cn:'#2c1a10',cp:'#2c1a10',bs:'cardL',tpos:'center',tal:'center',fn:'cormorant',fs:90,tls:6,frm:'thin',brc:'#b8925a',brp:'tl'},dec:[]},
- eidM:{n:'ঈদ মুন',bg:'navy',v:{cn:'#fef3c7',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'notoserif',fs:100,fw:8,frm:'glass',brc:'#fde68a',brp:'tr',tls:2},dec:['circle','spark']},
- arrival:{n:'নতুন আগমন',bg:'mint',v:{cn:'#063b3f',cp:'#0e7c86',bs:'card',tpos:'top',tal:'left',fn:'poppins',fs:110,tls:2,frm:'thin',brc:'#0e7c86',brp:'bc'},dec:['corner']},
- t01:{n:'ডার্ক স্পটলাইট',bg:'dark',v:{cn:'#f5efe6',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:110,fc:110,fv:55,tls:6,frm:'none',brp:'bc',fpr:'noir'},dec:[]},
- t02:{n:'অফিস হোয়াইট',bg:'white',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:100,tls:2,frm:'none',brp:'tr'},dec:['dots']},
- t03:{n:'গ্রে হ্যাঙ্গার',bg:'grey',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'bottom',tal:'center',fn:'poppins',fs:100,tls:6,frm:'thin',brc:'#ffffff',brp:'tl'},dec:[]},
- t04:{n:'ভিনটেজ ব্রাউন',bg:'cocoa',v:{cn:'#f5efe6',cp:'#d7b99a',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:95,fpr:'vintage',frm:'thin',brc:'#d7b99a',brp:'tr'},dec:['corner']},
- t05:{n:'মিন্ট ড্রপ',bg:'mint',v:{cn:'#063b3f',cp:'#2fbf8a',bs:'cardL',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'none',brp:'tr'},dec:['circle']},
- t06:{n:'স্কাই ক্লিন',bg:'ice',v:{cn:'#0f2a44',cp:'#2f6fe0',bs:'frost',tpos:'top',tal:'center',fn:'poppins',fs:100,frm:'none',brp:'bc'},dec:['dots']},
- t07:{n:'ওয়ার্ম বেইজ',bg:'sand',v:{cn:'#3a2a1a',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,tls:4,frm:'none',brp:'tl'},dec:[]},
- t08:{n:'পার্পল নাইট',bg:'indigo',v:{cn:'#ffffff',cp:'#c7b4f0',bs:'neon',tpos:'bottom',tal:'left',fn:'poppins',fs:110,frm:'glow',brc:'#8ea2ff',brp:'tr'},dec:['spark']},
- t09:{n:'ফরেস্ট ক্লাসিক',bg:'forest',v:{cn:'#f5efe6',cp:'#c4e1a0',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,frm:'double',brc:'#c4e1a0',brp:'tr'},dec:[]},
- t10:{n:'স্টিল গ্রে নিউ',bg:'slate',v:{cn:'#ffffff',cp:'#c9d3df',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:110,tt:'NEW',tdisc:false,tcol:'#c9d3df',tps:'tl',frm:'none',brp:'tr'},dec:[]},
- t11:{n:'ক্রিম লাক্স',bg:'cream',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'center',tal:'center',fn:'playfair',fs:95,tls:4,frm:'double',brc:'#b8925a',brp:'bc'},dec:['corner']},
- t12:{n:'আইসড ব্লু',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'card',tpos:'bottom',tal:'left',fn:'poppins',fs:100,frm:'thin',brc:'#c9d6e3',brp:'tr'},dec:[]},
- t13:{n:'গ্রিন পপ',bg:'lime',v:{cn:'#1b1418',cp:'#4c7a12',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:140,fb:105,frm:'none',brp:'tr',olw:0},dec:['spark']},
- t14:{n:'বার্গান্ডি লাক্স',bg:'berry',v:{cn:'#fde2e4',cp:'#f7b8c0',bs:'card',tpos:'bottom',tal:'center',fn:'cormorant',fs:95,tls:5,frm:'double',brc:'#f7b8c0',brp:'tr'},dec:[]},
- t15:{n:'সানসেট বোল্ড',bg:'sunset',v:{cn:'#ffffff',cp:'#ffe5d0',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:130,fc:120,tt:'NEW',tdisc:false,tcol:'#ffe5d0',frm:'none',brp:'bc'},dec:[]},
- t16:{n:'ওশান গ্লাস',bg:'ocean',v:{cn:'#ffffff',cp:'#8fe0f0',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:100,frm:'glass',brc:'#8fe0f0',brp:'tl'},dec:['dots']},
- t17:{n:'লাভেন্ডার ড্রিম',bg:'lav',v:{cn:'#3b2d6b',cp:'#7b4df0',bs:'frost',tpos:'top',tal:'center',fn:'hind',fs:100,fw:4,frm:'thin',brc:'#7b4df0',brp:'bc'},dec:['circle']},
- t18:{n:'এমারেল্ড গ্লো',bg:'emerald',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'neon',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'glow',brc:'#9ff0e6',brp:'tr'},dec:[]},
- t19:{n:'রোজ মিনিমাল',bg:'rosegold',v:{cn:'#4a2a20',cp:'#9c6450',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:90,tls:6,frm:'none',brp:'tl'},dec:[]},
- t20:{n:'পিচ স্ট্রিট',bg:'peach',v:{cn:'#1b1418',cp:'#de6e56',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:140,fc:125,olw:0,frm:'none',brp:'tr',tt:'NEW DROP',tdisc:false,tcol:'#de6e56'},dec:['spark']},
- t21:{n:'কোরাল ফ্ল্যাশ',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:125,tls:3,tt:'SALE',tdisc:true,tcol:'#fde68a',frm:'none',brp:'bc'},dec:['dots']},
- t22:{n:'প্লাম স্টাইল',bg:'plum',v:{cn:'#f6e7ff',cp:'#e7b9e0',bs:'card',tpos:'top',tal:'left',fn:'notoserif',fs:90,fw:4,frm:'none',brp:'tr'},dec:['corner']},
- t23:{n:'টিল ক্লিন',bg:'teal',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'cardL',tpos:'bottom',tal:'center',fn:'poppins',fs:100,frm:'none',brp:'tl'},dec:[]},
- t24:{n:'ব্লাশ মিনিমাল',bg:'blush2',v:{cn:'#5c2a2a',cp:'#c97b87',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:110,tls:8,frm:'thin',brc:'#c97b87',brp:'bc'},dec:[]},
- t25:{n:'প্যাস্টেল ফ্রেশ',bg:'pistachio',v:{cn:'#2f4a1f',cp:'#7fa35a',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:100,fb:105,frm:'none',brp:'tr'},dec:['circle']},
- t26:{n:'ভায়োলেট বোল্ড',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:150,fc:120,tls:0,frm:'none',brp:'tr'},dec:[]},
- t27:{n:'ইংক মিনিমাল',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'none',tpos:'center',tal:'center',fn:'cormorant',fs:95,tls:10,frm:'thin',brc:'#c9d6e3',brp:'bc'},dec:[]},
- t28:{n:'চারকোল স্পটলাইট',bg:'charcoal2',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fv:60,fsh:true,frm:'none',brp:'bc'},dec:[]},
- t29:{n:'নেভি স্পোর্টি',bg:'navy',v:{cn:'#ffffff',cp:'#38bdf8',bs:'bar',tpos:'top',tal:'left',fn:'poppins',fs:130,fc:120,frm:'none',brp:'tr',tt:'NEW',tdisc:false,tcol:'#38bdf8'},dec:['dots']},
- t30:{n:'গোল্ড ব্যানার',bg:'gold',v:{cn:'#f5efe6',cp:'#fde68a',bs:'bar',tpos:'bottom',tal:'center',fn:'playfair',fs:100,tls:4,frm:'double',brc:'#fde68a',brp:'tr'},dec:['spark']},
- t31:{n:'রাস্ট স্ট্রিট',bg:'rust',v:{cn:'#ffffff',cp:'#f5b58e',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:140,fc:125,olw:4,olc:'#2c1a10',frm:'none',brp:'tl',tt:'HOT',tdisc:false,tcol:'#f5b58e'},dec:['corner']},
- t32:{n:'মাভ সফট',bg:'mauve',v:{cn:'#ffffff',cp:'#f5e0e6',bs:'card',tpos:'bottom',tal:'center',fn:'hind',fs:100,frm:'glass',brc:'#f5e0e6',brp:'tr'},dec:[]},
- t33:{n:'অ্যাকুয়া স্ন্যাপ',bg:'aqua',v:{cn:'#063b3f',cp:'#0e7c86',bs:'bar',tpos:'top',tal:'left',fn:'poppins',fs:120,fc:120,tls:0,frm:'none',brp:'bc'},dec:[]},
- t34:{n:'কুল ব্লু ফ্রেম',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'cardL',tpos:'center',tal:'center',fn:'poppins',fs:100,frm:'glow',brc:'#38bdf8',brp:'bc'},dec:['spark']},
- t35:{n:'গ্রেইন ম্যাট',bg:'grey',v:{cn:'#1b1418',cp:'#1b1418',bs:'cardL',tpos:'top',tal:'left',fn:'cormorant',fs:110,grn:true,frm:'none',brp:'tr',tls:3},dec:[]},
- t36:{n:'লিমন ক্লিন',bg:'lime',v:{cn:'#1b1418',cp:'#1b1418',bs:'none',tpos:'center',tal:'center',fn:'poppins',fs:115,tls:8,frm:'none',brp:'bc'},dec:[]},
- t37:{n:'ক্রিম সেল',bg:'cream',v:{cn:'#7b1d1d',cp:'#c46a4a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:125,tt:'30% OFF',tdisc:true,tcol:'#c46a4a',frm:'thin',brc:'#c46a4a',brp:'bc'},dec:['spark']},
- t38:{n:'ডার্ক কেনি',bg:'dark',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'top',tal:'left',fn:'playfair',fs:110,fv:40,frm:'none',brp:'tr'},dec:['corner']},
- t39:{n:'সাইড ভিগনেট',bg:'charcoal2',v:{cn:'#ffffff',cp:'#94a3b8',bs:'none',tpos:'bottom',tal:'center',fn:'poppins',fs:130,fv:65,fc:115,tls:4,frm:'none',brp:'tl'},dec:[]},
- t40:{n:'কাস্টম রেড',bg:'cocoa',v:{cn:'#ffffff',cp:'#ef4444',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:125,fc:120,frm:'none',brp:'tr',tt:'FRESH',tdisc:false,tcol:'#ef4444'},dec:[]},
- t41:{n:'সাদা ব্যানার',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'bar',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:120,tls:0,frm:'none',brp:'bc',brc:'#0f172a'},dec:['dots']},
- t42:{n:'ওয়াটার গ্লাস',bg:'aqua',v:{cn:'#ffffff',cp:'#d6fbff',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'glass',brc:'#ffffff',brp:'tr'},dec:['circle']},
- t43:{n:'বেইজ লাক্স কার্ড',bg:'sand',v:{cn:'#2a1d14',cp:'#2a1d14',bs:'cardL',tpos:'center',tal:'center',fn:'cormorant',fs:90,tls:6,frm:'thin',brc:'#b8925a',brp:'tl'},dec:[]},
- t44:{n:'নিয়ন পার্পল',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'neon',tpos:'top',tal:'center',fn:'poppins',fs:120,frm:'glow',brc:'#d6c2ff',brp:'bc'},dec:['dots']},
- t45:{n:'উইন্টার ফ্রস্ট',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,fb:105,frm:'thin',brc:'#1d4ed8',brp:'tl',tls:4},dec:['dots']},
- t46:{n:'সামার স্প্ল্যাশ',bg:'mint',v:{cn:'#063b3f',cp:'#f97316',bs:'cardL',tpos:'top',tal:'left',fn:'poppins',fs:130,fc:120,frm:'none',brp:'tr',tt:'SUMMER',tdisc:false,tcol:'#f97316'},dec:['spark']},
- t47:{n:'মেটালিক ডার্ক',bg:'navy',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'grad',tpos:'bottom',tal:'center',fn:'poppins',fs:110,tls:6,fpr:'noir',frm:'thin',brc:'#94a3b8',brp:'bc'},dec:[]},
- t48:{n:'গুচি ব্যান্ড',bg:'forest',v:{cn:'#ffffff',cp:'#c4e1a0',bs:'bar',tpos:'top',tal:'center',fn:'poppins',fs:115,tls:8,frm:'none',brp:'bc'},dec:[]},
- t49:{n:'মাল্টি ড্রপ',bg:'pink',v:{cn:'#0f4c5c',cp:'#0f4c5c',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fs:105,frm:'none',brp:'tr',fpr:'pastel'},dec:['dots']},
- t50:{n:'ফাইনাল সেল',bg:'color',bc:'#0f172a',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:140,fc:125,olw:5,olc:'#fb7185',tls:2,frm:'glow',brc:'#fb7185',brp:'bc',tt:'LAST CHANCE',tdisc:false,tcol:'#fb7185'},dec:['spark']}
+ classic:{n:'Classic',bg:'window',v:{cn:'#ffffff',cp:'#e8b4a0',bs:'grad',tpos:'bottom',tal:'left',fn:'playfair',fb:100,fc:100,fs:100,fw:0,gsh:true,olw:0,tls:0,frm:'none',brp:'tr'},dec:[]},
+ sale:{n:'Sale poster',bg:'color',bc:'#c46a4a',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:6,olc:'#1b1418',tls:4,fb:110,fc:115,fs:120,frm:'thin',tt:'SALE',tdisc:true,tcol:'#f5efe6',tps:'tl'},dec:['spark']},
+ minimal:{n:'Minimal',bg:'white',v:{cn:'#1b1418',cp:'#1b1418',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',tls:6,fb:100,fc:95,fs:85,fw:0,gsh:true,frm:'none',brp:'tl',brc:'#1b1418',olw:0},dec:[]},
+ lux:{n:'Luxury',bg:'dark',v:{cn:'#e9dcc9',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',tls:5,fb:95,fc:110,fs:95,fw:8,frm:'double',brc:'#c9a24a',brp:'bc',olw:0},dec:['corner']},
+ eid:{n:'Eid special',bg:'gold',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'card',tpos:'bottom',tal:'center',fn:'hind',fw:12,fb:105,frm:'thin',brc:'#e8c27a',brp:'tr',tcol:'#c9a24a'},dec:['spark','circle']},
+ flash:{n:'Flash sale',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:4,olc:'#7f1d1d',tls:3,fb:110,fc:120,fs:130,frm:'glow',brc:'#fde68a',tt:'FLASH',tdisc:true,tcol:'#ef4444',tps:'tr',brp:'none'},dec:['spark','dots']},
+ bigsale:{n:'Big sale',bg:'color',bc:'#0f172a',v:{cn:'#fb7185',cp:'#fde68a',bs:'neon',tpos:'center',tal:'center',fn:'poppins',tls:6,fc:115,fs:120,frm:'thin',brc:'#fb7185',tt:'SALE',tdisc:true,tcol:'#fb7185',brp:'tl',olw:0},dec:['corner']},
+ ramadan:{n:'Ramadan',bg:'navy',v:{cn:'#fef3c7',cp:'#e8c27a',bs:'frost',tpos:'bottom',tal:'center',fn:'notoserif',fw:6,fb:98,frm:'glass',brc:'#e8c27a',brp:'tr',tcol:'#e8c27a',tls:2},dec:['circle','spark']},
+ winter:{n:'Winter',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'bottom',tal:'left',fn:'cormorant',fs:80,fc:105,fb:105,frm:'thin',brc:'#1d4ed8',brp:'tl',tls:4,olw:0},dec:['dots']},
+ summer:{n:'Summer',bg:'lime',v:{cn:'#1b1418',cp:'#f08a24',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fs:130,fw:10,fb:108,frm:'none',brp:'tr',tcol:'#14b8a6'},dec:['spark']},
+ premium:{n:'Premium black',bg:'charcoal2',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',tls:8,fc:115,fs:85,fv:35,fb:95,frm:'double',brc:'#c9a24a',brp:'bc',olw:0,fpr:'noir'},dec:[]},
+ pastel:{n:'Pastel',bg:'blush2',v:{cn:'#6d4c5c',cp:'#c97b87',bs:'cardL',tpos:'center',tal:'center',fn:'hind',fpr:'pastel',frm:'thin',brc:'#c97b87',brp:'bc'},dec:['circle']},
+ street:{n:'Street',bg:'slate',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:5,olc:'#1b1418',tls:3,fc:135,fs:140,fpr:'hdr',frm:'none',brp:'tl',tt:'NEW',tdisc:false,tcol:'#facc15'},dec:['corner']},
+ wedding:{n:'Wedding',bg:'cream',v:{cn:'#8b6b57',cp:'#c9a24a',bs:'none',tpos:'center',tal:'center',fn:'cormorant',tls:10,fb:105,fs:80,fw:8,frm:'glass',brc:'#c9a24a',brp:'bc',olw:0},dec:['circle','dots']},
+ minimalgold:{n:'Minimal gold',bg:'sand',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'right',fn:'cormorant',tls:7,fs:75,fc:100,fb:102,frm:'none',brp:'tl',brc:'#2a1d14',olw:0},dec:[]},
+ neon:{n:'Neon',bg:'navy',v:{cn:'#ffffff',cp:'#14b8a6',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',olw:3,olc:'#14b8a6',tls:2,fc:120,fs:130,fb:95,frm:'none',tcol:'#7b4df0',brp:'tr'},dec:['dots','corner']},
+ torn:{n:'Torn paper',bg:'ice',v:{cn:'#1e3a5f',cp:'#38bdf8',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fw:4,fb:100,fs:95,frm:'none',brp:'tr',tls:2},dec:['corner']},
+ spot:{n:'Spotlight',bg:'dark',v:{cn:'#f5efe6',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:90,fc:110,fb:100,fv:60,tls:6,frm:'none',brp:'bc',fpr:'noir'},dec:[]},
+ hanger:{n:'Hanger',bg:'grey',v:{cn:'#ffffff',cp:'#1b1418',bs:'bar',tpos:'top',tal:'center',fn:'poppins',olw:3,olc:'#1b1418',tls:5,fs:110,fb:100,frm:'none',brp:'tl',fpr:'mono'},dec:[]},
+ gildFrame:{n:'Gold frame',bg:'cream',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'center',tal:'center',fn:'playfair',tls:4,fs:90,fb:100,frm:'double',brc:'#b8925a',brp:'tr',olw:0},dec:['corner']},
+ boldDo:{n:'Bold question',bg:'forest',v:{cn:'#f5efe6',cp:'#c4e1a0',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:150,fc:120,fb:110,tls:0,frm:'none',brp:'tr',fpr:'vivid'},dec:[]},
+ fresh:{n:'Freshly out',bg:'cream',v:{cn:'#1b1418',cp:'#f08a24',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:160,fc:120,fb:110,olw:0,tls:0,frm:'none',brp:'tl'},dec:['spark']},
+ comfort:{n:'Comfort serif',bg:'cream',v:{cn:'#2f4a3a',cp:'#2f4a3a',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:120,fw:0,tls:3,fb:110,frm:'none',brp:'bc',brc:'#2f4a3a'},dec:[]},
+ bfri:{n:'Black Friday',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'none',tpos:'center',tal:'center',fn:'poppins',tt:'60% OFF',tdisc:true,tcol:'#0f172a',fs:110,fc:125,tls:0,olw:0,frm:'none',brp:'bc',brc:'#0f172a'},dec:[]},
+ newcol:{n:'New collection',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'cardL',tpos:'top',tal:'center',fn:'poppins',tls:8,fs:105,fc:120,fb:100,frm:'none',brp:'bc',brc:'#0f172a'},dec:[]},
+ soon:{n:'Coming soon',bg:'grey',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:95,fw:0,tls:8,frm:'thin',brc:'#111111',brp:'bc',fpr:'mono'},dec:[]},
+ pure:{n:'Pure white',bg:'grey',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'top',tal:'center',fn:'poppins',tls:10,fs:100,fb:100,frm:'none',brp:'bc',olw:0},dec:[]},
+ giant:{n:'Giant type',bg:'sand',v:{cn:'#4a4a2a',cp:'#4a4a2a',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:180,fc:130,fb:110,tls:2,frm:'none',brp:'tr',brc:'#4a4a2a'},dec:[]},
+ spec:{n:'Spec card',bg:'cream',v:{cn:'#2c1a10',cp:'#7b5139',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:90,fb:100,frm:'none',brp:'tl',brc:'#7b5139',tcol:'#7b5139'},dec:[]},
+ pinkA:{n:'Pink active',bg:'blush2',v:{cn:'#0f4c5c',cp:'#0f4c5c',bs:'none',tpos:'top',tal:'center',fn:'poppins',fs:115,fw:6,tls:0,frm:'none',brp:'bc',brc:'#0f4c5c'},dec:['dots']},
+ aqua:{n:'Aqua drop',bg:'aqua',v:{cn:'#063b3f',cp:'#0e7c86',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:105,fb:105,frm:'glass',brc:'#ffffff',brp:'tr'},dec:['circle']},
+ tealGlass:{n:'Teal glass',bg:'teal',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:100,fw:4,frm:'glass',brc:'#9ff0e6',brp:'tl',tls:3},dec:['spark']},
+ forestG:{n:'Forest gold',bg:'forest',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,fw:0,tls:5,frm:'double',brc:'#e8c27a',brp:'tr'},dec:[]},
+ rustSale:{n:'Rust sale',bg:'rust',v:{cn:'#ffffff',cp:'#f5b58e',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:5,olc:'#2c1a10',tls:4,fb:110,fc:120,fs:130,tt:'SALE',tdisc:true,tcol:'#f5b58e',frm:'thin',brc:'#f5b58e',brp:'none',tps:'tl'},dec:['spark']},
+ mauveE:{n:'Mauve elegance',bg:'mauve',v:{cn:'#ffffff',cp:'#f5e0e6',bs:'none',tpos:'center',tal:'center',fn:'cormorant',fs:100,fw:4,tls:8,frm:'thin',brc:'#f5e0e6',brp:'bc'},dec:['circle']},
+ plumV:{n:'Plum velvet',bg:'plum',v:{cn:'#f6e7ff',cp:'#e7b9e0',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:90,fw:6,frm:'none',brp:'tr',fpr:'vintage'},dec:['corner']},
+ indNeon:{n:'Indigo neon',bg:'indigo',v:{cn:'#ffffff',cp:'#8ea2ff',bs:'neon',tpos:'bottom',tal:'center',fn:'poppins',olw:0,fs:110,fc:115,fb:100,tls:3,frm:'glow',brc:'#8ea2ff',brp:'tr'},dec:['dots']},
+ berryB:{n:'Berry bold',bg:'berry',v:{cn:'#ffffff',cp:'#fde2e4',bs:'bar',tpos:'center',tal:'left',fn:'poppins',fs:125,fc:120,tls:0,frm:'none',brp:'tl',tt:'NEW IN',tdisc:false,tcol:'#fde2e4'},dec:[]},
+ iceS:{n:'Ice clean',bg:'ice',v:{cn:'#1e3a5f',cp:'#5b8fb8',bs:'cardL',tpos:'top',tal:'left',fn:'poppins',fs:95,fb:100,tls:2,frm:'thin',brc:'#5b8fb8',brp:'br'},dec:[]},
+ limeP:{n:'Lime pop',bg:'lime',v:{cn:'#1b1418',cp:'#4c7a12',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:150,fc:118,fb:105,tls:0,frm:'none',brp:'tr',olw:0},dec:['spark']},
+ slateN:{n:'Slate noir',bg:'slate',v:{cn:'#ffffff',cp:'#c9d3df',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:90,fw:4,tls:6,frm:'thin',brc:'#c9d3df',brp:'tl',fpr:'noir'},dec:[]},
+ peachS:{n:'Peach soft',bg:'peach',v:{cn:'#5c2a1d',cp:'#de6e56',bs:'cardL',tpos:'bottom',tal:'center',fn:'hind',fs:100,fw:4,frm:'thin',brc:'#de6e56',brp:'bc'},dec:['circle']},
+ coralSale:{n:'Coral sale',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'top',tal:'center',fn:'poppins',olw:0,fs:120,fc:125,tls:4,tt:'50% OFF',tdisc:true,tcol:'#fde68a',frm:'none',brp:'bc'},dec:['spark']},
+ sunsetG:{n:'Sunset glow',bg:'sunset',v:{cn:'#ffffff',cp:'#ffe5d0',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:105,fb:100,frm:'glass',brc:'#ffe5d0',brp:'tr',tls:2,fpr:'golden'},dec:[]},
+ oceanC:{n:'Ocean clean',bg:'ocean',v:{cn:'#ffffff',cp:'#8fe0f0',bs:'card',tpos:'bottom',tal:'center',fn:'poppins',fs:100,tls:4,frm:'thin',brc:'#8fe0f0',brp:'tl'},dec:['dots']},
+ lavS:{n:'Lavender soft',bg:'lav',v:{cn:'#3b2d6b',cp:'#7b4df0',bs:'cardL',tpos:'center',tal:'center',fn:'hind',fs:100,fw:6,frm:'none',brp:'bc',brc:'#7b4df0'},dec:['circle']},
+ emeraldL:{n:'Emerald luxe',bg:'emerald',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'bottom',tal:'center',fn:'cormorant',fs:88,tls:8,frm:'double',brc:'#c9a24a',brp:'bc',fv:30},dec:[]},
+ roseG:{n:'Rose gold',bg:'rosegold',v:{cn:'#4a2a20',cp:'#9c6450',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:120,fw:0,tls:4,frm:'thin',brc:'#9c6450',brp:'bc'},dec:['spark']},
+ cocoaW:{n:'Cocoa warm',bg:'cocoa',v:{cn:'#f5efe6',cp:'#d7b99a',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:95,fw:4,frm:'none',brp:'tr',fpr:'vintage'},dec:[]},
+ pist:{n:'Pistachio fresh',bg:'pistachio',v:{cn:'#2f4a1f',cp:'#7fa35a',bs:'cardL',tpos:'top',tal:'center',fn:'poppins',fs:105,fb:100,tls:3,frm:'none',brp:'bc',brc:'#2f4a1f'},dec:['dots']},
+ violetG:{n:'Violet glow',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'neon',tpos:'center',tal:'center',fn:'poppins',fs:110,tls:3,frm:'glow',brc:'#d6c2ff',brp:'tr'},dec:['spark','circle']},
+ inkL:{n:'Ink blue luxe',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'card',tpos:'bottom',tal:'left',fn:'playfair',fs:95,tls:3,frm:'thin',brc:'#c9d6e3',brp:'tr'},dec:[]},
+ charB:{n:'Charcoal bold',bg:'charcoal2',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:0,fs:150,fc:120,fb:110,tls:0,frm:'none',brp:'tl',fpr:'hdr'},dec:[]},
+ navyG:{n:'Navy gold',bg:'navy',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'none',tpos:'center',tal:'center',fn:'playfair',fs:100,tls:4,frm:'double',brc:'#e8c27a',brp:'tr'},dec:['corner']},
+ grit:{n:'Gritty film',bg:'charcoal2',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'none',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:130,fb:100,tls:6,grn:true,fpr:'noir',frm:'none',brp:'bc',fv:40,fsh:true},dec:[]},
+ leakW:{n:'Light leak',bg:'sand',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,tls:4,leak:true,fpr:'golden',frm:'none',brp:'tl'},dec:['corner']},
+ vividS:{n:'Vivid street',bg:'pink',v:{cn:'#ffffff',cp:'#facc15',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',olw:6,olc:'#1b1418',fs:140,fc:130,tls:0,fpr:'vivid',frm:'none',brp:'tr',tt:'NEW',tdisc:false,tcol:'#facc15'},dec:['spark']},
+ filmG:{n:'Film grain',bg:'grey',v:{cn:'#1b1418',cp:'#1b1418',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:95,fw:4,grn:true,fpr:'film',frm:'thin',brc:'#1b1418',brp:'tr'},dec:[]},
+ hdrP:{n:'HDR punch',bg:'window',v:{cn:'#2c1a10',cp:'#b5532c',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:125,fpr:'hdr',frm:'none',brp:'tl',tls:2},dec:[]},
+ coolT:{n:'Cool tone',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'top',tal:'left',fn:'poppins',fs:100,fpr:'cool',frm:'glow',brc:'#38bdf8',brp:'tr',tls:2},dec:['dots']},
+ vigD:{n:'Vignette drama',bg:'dark',v:{cn:'#f5efe6',cp:'#e8c27a',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,fv:70,fsh:true,frm:'thin',brc:'#e8c27a',brp:'bc',tls:4},dec:[]},
+ spotG:{n:'Spotlight gold',bg:'gold',v:{cn:'#f5efe6',cp:'#fde68a',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:110,tls:6,fv:50,frm:'none',brp:'bc'},dec:['circle']},
+ monoM:{n:'Mono minimal',bg:'white',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'bottom',tal:'left',fn:'poppins',fs:80,fw:0,tls:10,fpr:'mono',frm:'none',brp:'tr',brc:'#111111'},dec:[]},
+ orangeS:{n:'Orange discount',bg:'peach',v:{cn:'#1b1418',cp:'#f08a24',bs:'bar',tpos:'center',tal:'center',fn:'poppins',olw:0,fs:130,fc:125,tls:0,tt:'30% OFF',tdisc:true,tcol:'#f08a24',frm:'none',brp:'bc',brc:'#1b1418'},dec:['spark']},
+ boutique:{n:'Boutique card',bg:'cream',v:{cn:'#2c1a10',cp:'#2c1a10',bs:'cardL',tpos:'center',tal:'center',fn:'cormorant',fs:90,tls:6,frm:'thin',brc:'#b8925a',brp:'tl'},dec:[]},
+ eidM:{n:'Eid moon',bg:'navy',v:{cn:'#fef3c7',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'notoserif',fs:100,fw:8,frm:'glass',brc:'#fde68a',brp:'tr',tls:2},dec:['circle','spark']},
+ arrival:{n:'New arrival',bg:'mint',v:{cn:'#063b3f',cp:'#0e7c86',bs:'card',tpos:'top',tal:'left',fn:'poppins',fs:110,tls:2,frm:'thin',brc:'#0e7c86',brp:'bc'},dec:['corner']},
+ t01:{n:'Dark spotlight',bg:'dark',v:{cn:'#f5efe6',cp:'#fde68a',bs:'frost',tpos:'bottom',tal:'center',fn:'cormorant',fs:110,fc:110,fv:55,tls:6,frm:'none',brp:'bc',fpr:'noir'},dec:[]},
+ t02:{n:'Office white',bg:'white',v:{cn:'#111111',cp:'#111111',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:100,tls:2,frm:'none',brp:'tr'},dec:['dots']},
+ t03:{n:'Grey hanger',bg:'grey',v:{cn:'#ffffff',cp:'#ffffff',bs:'bar',tpos:'bottom',tal:'center',fn:'poppins',fs:100,tls:6,frm:'thin',brc:'#ffffff',brp:'tl'},dec:[]},
+ t04:{n:'Vintage brown',bg:'cocoa',v:{cn:'#f5efe6',cp:'#d7b99a',bs:'card',tpos:'bottom',tal:'left',fn:'notoserif',fs:95,fpr:'vintage',frm:'thin',brc:'#d7b99a',brp:'tr'},dec:['corner']},
+ t05:{n:'Mint drop',bg:'mint',v:{cn:'#063b3f',cp:'#2fbf8a',bs:'cardL',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'none',brp:'tr'},dec:['circle']},
+ t06:{n:'Sky clean',bg:'ice',v:{cn:'#0f2a44',cp:'#2f6fe0',bs:'frost',tpos:'top',tal:'center',fn:'poppins',fs:100,frm:'none',brp:'bc'},dec:['dots']},
+ t07:{n:'Warm beige',bg:'sand',v:{cn:'#3a2a1a',cp:'#b8925a',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,tls:4,frm:'none',brp:'tl'},dec:[]},
+ t08:{n:'Purple night',bg:'indigo',v:{cn:'#ffffff',cp:'#c7b4f0',bs:'neon',tpos:'bottom',tal:'left',fn:'poppins',fs:110,frm:'glow',brc:'#8ea2ff',brp:'tr'},dec:['spark']},
+ t09:{n:'Forest classic',bg:'forest',v:{cn:'#f5efe6',cp:'#c4e1a0',bs:'grad',tpos:'bottom',tal:'center',fn:'playfair',fs:95,frm:'double',brc:'#c4e1a0',brp:'tr'},dec:[]},
+ t10:{n:'Steel grey new',bg:'slate',v:{cn:'#ffffff',cp:'#c9d3df',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:110,tt:'NEW',tdisc:false,tcol:'#c9d3df',tps:'tl',frm:'none',brp:'tr'},dec:[]},
+ t11:{n:'Cream luxe',bg:'cream',v:{cn:'#2a1d14',cp:'#b8925a',bs:'none',tpos:'center',tal:'center',fn:'playfair',fs:95,tls:4,frm:'double',brc:'#b8925a',brp:'bc'},dec:['corner']},
+ t12:{n:'Iced blue',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'card',tpos:'bottom',tal:'left',fn:'poppins',fs:100,frm:'thin',brc:'#c9d6e3',brp:'tr'},dec:[]},
+ t13:{n:'Green pop',bg:'lime',v:{cn:'#1b1418',cp:'#4c7a12',bs:'none',tpos:'top',tal:'left',fn:'poppins',fs:140,fb:105,frm:'none',brp:'tr',olw:0},dec:['spark']},
+ t14:{n:'Burgundy luxe',bg:'berry',v:{cn:'#fde2e4',cp:'#f7b8c0',bs:'card',tpos:'bottom',tal:'center',fn:'cormorant',fs:95,tls:5,frm:'double',brc:'#f7b8c0',brp:'tr'},dec:[]},
+ t15:{n:'Sunset bold',bg:'sunset',v:{cn:'#ffffff',cp:'#ffe5d0',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:130,fc:120,tt:'NEW',tdisc:false,tcol:'#ffe5d0',frm:'none',brp:'bc'},dec:[]},
+ t16:{n:'Ocean glass',bg:'ocean',v:{cn:'#ffffff',cp:'#8fe0f0',bs:'frost',tpos:'bottom',tal:'left',fn:'poppins',fs:100,frm:'glass',brc:'#8fe0f0',brp:'tl'},dec:['dots']},
+ t17:{n:'Lavender dream',bg:'lav',v:{cn:'#3b2d6b',cp:'#7b4df0',bs:'frost',tpos:'top',tal:'center',fn:'hind',fs:100,fw:4,frm:'thin',brc:'#7b4df0',brp:'bc'},dec:['circle']},
+ t18:{n:'Emerald glow',bg:'emerald',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'neon',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'glow',brc:'#9ff0e6',brp:'tr'},dec:[]},
+ t19:{n:'Rose minimal',bg:'rosegold',v:{cn:'#4a2a20',cp:'#9c6450',bs:'none',tpos:'bottom',tal:'left',fn:'cormorant',fs:90,tls:6,frm:'none',brp:'tl'},dec:[]},
+ t20:{n:'Peach street',bg:'peach',v:{cn:'#1b1418',cp:'#de6e56',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:140,fc:125,olw:0,frm:'none',brp:'tr',tt:'NEW DROP',tdisc:false,tcol:'#de6e56'},dec:['spark']},
+ t21:{n:'Coral flash',bg:'coral',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:125,tls:3,tt:'SALE',tdisc:true,tcol:'#fde68a',frm:'none',brp:'bc'},dec:['dots']},
+ t22:{n:'Plum style',bg:'plum',v:{cn:'#f6e7ff',cp:'#e7b9e0',bs:'card',tpos:'top',tal:'left',fn:'notoserif',fs:90,fw:4,frm:'none',brp:'tr'},dec:['corner']},
+ t23:{n:'Teal clean',bg:'teal',v:{cn:'#ffffff',cp:'#9ff0e6',bs:'cardL',tpos:'bottom',tal:'center',fn:'poppins',fs:100,frm:'none',brp:'tl'},dec:[]},
+ t24:{n:'Blush minimal',bg:'blush2',v:{cn:'#5c2a2a',cp:'#c97b87',bs:'none',tpos:'top',tal:'center',fn:'cormorant',fs:110,tls:8,frm:'thin',brc:'#c97b87',brp:'bc'},dec:[]},
+ t25:{n:'Pastel fresh',bg:'pistachio',v:{cn:'#2f4a1f',cp:'#7fa35a',bs:'cardL',tpos:'bottom',tal:'left',fn:'hind',fs:100,fb:105,frm:'none',brp:'tr'},dec:['circle']},
+ t26:{n:'Violet bold',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:150,fc:120,tls:0,frm:'none',brp:'tr'},dec:[]},
+ t27:{n:'Ink minimal',bg:'inkblue',v:{cn:'#ffffff',cp:'#c9d6e3',bs:'none',tpos:'center',tal:'center',fn:'cormorant',fs:95,tls:10,frm:'thin',brc:'#c9d6e3',brp:'bc'},dec:[]},
+ t28:{n:'Charcoal spotlight',bg:'charcoal2',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fv:60,fsh:true,frm:'none',brp:'bc'},dec:[]},
+ t29:{n:'Navy sporty',bg:'navy',v:{cn:'#ffffff',cp:'#38bdf8',bs:'bar',tpos:'top',tal:'left',fn:'poppins',fs:130,fc:120,frm:'none',brp:'tr',tt:'NEW',tdisc:false,tcol:'#38bdf8'},dec:['dots']},
+ t30:{n:'Gold banner',bg:'gold',v:{cn:'#f5efe6',cp:'#fde68a',bs:'bar',tpos:'bottom',tal:'center',fn:'playfair',fs:100,tls:4,frm:'double',brc:'#fde68a',brp:'tr'},dec:['spark']},
+ t31:{n:'Rust street',bg:'rust',v:{cn:'#ffffff',cp:'#f5b58e',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:140,fc:125,olw:4,olc:'#2c1a10',frm:'none',brp:'tl',tt:'HOT',tdisc:false,tcol:'#f5b58e'},dec:['corner']},
+ t32:{n:'Mauve soft',bg:'mauve',v:{cn:'#ffffff',cp:'#f5e0e6',bs:'card',tpos:'bottom',tal:'center',fn:'hind',fs:100,frm:'glass',brc:'#f5e0e6',brp:'tr'},dec:[]},
+ t33:{n:'Aqua snap',bg:'aqua',v:{cn:'#063b3f',cp:'#0e7c86',bs:'bar',tpos:'top',tal:'left',fn:'poppins',fs:120,fc:120,tls:0,frm:'none',brp:'bc'},dec:[]},
+ t34:{n:'Cool blue frame',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'cardL',tpos:'center',tal:'center',fn:'poppins',fs:100,frm:'glow',brc:'#38bdf8',brp:'bc'},dec:['spark']},
+ t35:{n:'Grain matte',bg:'grey',v:{cn:'#1b1418',cp:'#1b1418',bs:'cardL',tpos:'top',tal:'left',fn:'cormorant',fs:110,grn:true,frm:'none',brp:'tr',tls:3},dec:[]},
+ t36:{n:'Lemon clean',bg:'lime',v:{cn:'#1b1418',cp:'#1b1418',bs:'none',tpos:'center',tal:'center',fn:'poppins',fs:115,tls:8,frm:'none',brp:'bc'},dec:[]},
+ t37:{n:'Cream sale',bg:'cream',v:{cn:'#7b1d1d',cp:'#c46a4a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:125,tt:'30% OFF',tdisc:true,tcol:'#c46a4a',frm:'thin',brc:'#c46a4a',brp:'bc'},dec:['spark']},
+ t38:{n:'Dark Keni',bg:'dark',v:{cn:'#f5efe6',cp:'#c9a24a',bs:'grad',tpos:'top',tal:'left',fn:'playfair',fs:110,fv:40,frm:'none',brp:'tr'},dec:['corner']},
+ t39:{n:'Side vignette',bg:'charcoal2',v:{cn:'#ffffff',cp:'#94a3b8',bs:'none',tpos:'bottom',tal:'center',fn:'poppins',fs:130,fv:65,fc:115,tls:4,frm:'none',brp:'tl'},dec:[]},
+ t40:{n:'Custom red',bg:'cocoa',v:{cn:'#ffffff',cp:'#ef4444',bs:'bar',tpos:'bottom',tal:'left',fn:'poppins',fs:125,fc:120,frm:'none',brp:'tr',tt:'FRESH',tdisc:false,tcol:'#ef4444'},dec:[]},
+ t41:{n:'White banner',bg:'white',v:{cn:'#0f172a',cp:'#0f172a',bs:'bar',tpos:'bottom',tal:'center',fn:'poppins',fs:120,fc:120,tls:0,frm:'none',brp:'bc',brc:'#0f172a'},dec:['dots']},
+ t42:{n:'Water glass',bg:'aqua',v:{cn:'#ffffff',cp:'#d6fbff',bs:'frost',tpos:'bottom',tal:'center',fn:'poppins',fs:105,frm:'glass',brc:'#ffffff',brp:'tr'},dec:['circle']},
+ t43:{n:'Beige luxe card',bg:'sand',v:{cn:'#2a1d14',cp:'#2a1d14',bs:'cardL',tpos:'center',tal:'center',fn:'cormorant',fs:90,tls:6,frm:'thin',brc:'#b8925a',brp:'tl'},dec:[]},
+ t44:{n:'Neon purple',bg:'violet',v:{cn:'#ffffff',cp:'#d6c2ff',bs:'neon',tpos:'top',tal:'center',fn:'poppins',fs:120,frm:'glow',brc:'#d6c2ff',brp:'bc'},dec:['dots']},
+ t45:{n:'Winter frost',bg:'ice',v:{cn:'#0f2a44',cp:'#1d4ed8',bs:'frost',tpos:'bottom',tal:'left',fn:'cormorant',fs:95,fb:105,frm:'thin',brc:'#1d4ed8',brp:'tl',tls:4},dec:['dots']},
+ t46:{n:'Summer splash',bg:'mint',v:{cn:'#063b3f',cp:'#f97316',bs:'cardL',tpos:'top',tal:'left',fn:'poppins',fs:130,fc:120,frm:'none',brp:'tr',tt:'SUMMER',tdisc:false,tcol:'#f97316'},dec:['spark']},
+ t47:{n:'Metallic dark',bg:'navy',v:{cn:'#e5e7eb',cp:'#94a3b8',bs:'grad',tpos:'bottom',tal:'center',fn:'poppins',fs:110,tls:6,fpr:'noir',frm:'thin',brc:'#94a3b8',brp:'bc'},dec:[]},
+ t48:{n:'Luxury band',bg:'forest',v:{cn:'#ffffff',cp:'#c4e1a0',bs:'bar',tpos:'top',tal:'center',fn:'poppins',fs:115,tls:8,frm:'none',brp:'bc'},dec:[]},
+ t49:{n:'Multi drop',bg:'pink',v:{cn:'#0f4c5c',cp:'#0f4c5c',bs:'cardL',tpos:'bottom',tal:'left',fn:'poppins',fs:105,frm:'none',brp:'tr',fpr:'pastel'},dec:['dots']},
+ t50:{n:'Final sale',bg:'color',bc:'#0f172a',v:{cn:'#ffffff',cp:'#fde68a',bs:'bar',tpos:'center',tal:'center',fn:'poppins',fs:140,fc:125,olw:5,olc:'#fb7185',tls:2,frm:'glow',brc:'#fb7185',brp:'bc',tt:'LAST CHANCE',tdisc:false,tcol:'#fb7185'},dec:['spark']}
 };
 /* ---------- লেআউট টেমপ্লেট (ছবির মতো বিন্যাস, লেখা নিজের জায়গায়) ---------- */
 let LAYOUT=null;
@@ -497,16 +497,16 @@ function layBg(g,W,H){
   layShapes(g,W,H,0);layTexts(g,W,H,0);
 }
 const PALS=[
- {n:'টিল',bg:['#a6eef0','#22b5bc'],ink:'#0b2f36',acc:'#0b2f36',ink2:'#ffffff',pill:'#0b2f36',pc:'#ffffff',paper:'#ffffff',dk:'#063b3f',band:'#0b2f36',card:'#ffffff'},
- {n:'ডার্ক গোল্ড',bg:['#3a2c1e','#0d0b11'],ink:'#f5efe6',acc:'#c9a24a',ink2:'#c9a24a',pill:'#c9a24a',pc:'#0d0b11',paper:'#f5efe6',dk:'#0d0b11',band:'#c9a24a',card:'#f5efe6'},
- {n:'ক্রিম বাদামি',bg:['#f6ecdf','#e3cfb0'],ink:'#2c1a10',acc:'#7b5139',ink2:'#7b5139',pill:'#2c1a10',pc:'#f5efe6',paper:'#7b5139',dk:'#2c1a10',band:'#7b5139',card:'#ffffff'},
- {n:'ব্লু',bg:['#9cc4e4','#4f7fa8'],ink:'#0f2a44',acc:'#0f2a44',ink2:'#ffffff',pill:'#ffffff',pc:'#0f2a44',paper:'#ffffff',dk:'#0f2a44',band:'#0f2a44',card:'#ffffff'},
- {n:'সবুজ',bg:['#d4e4c4','#6d8f5a'],ink:'#1b2e1b',acc:'#1b2e1b',ink2:'#f5efe6',pill:'#f5efe6',pc:'#1b2e1b',paper:'#f5efe6',dk:'#1b2e1b',band:'#1b2e1b',card:'#f5efe6'},
- {n:'সাদা',bg:['#ffffff','#e6e6ea'],ink:'#111111',acc:'#111111',ink2:'#111111',pill:'#111111',pc:'#ffffff',paper:'#111111',dk:'#111111',band:'#111111',card:'#f2f2f4'},
- {n:'কোরাল',bg:['#ffc2ab','#ff6f61'],ink:'#ffffff',acc:'#8c2f39',ink2:'#ffffff',pill:'#8c2f39',pc:'#ffffff',paper:'#fde68a',dk:'#8c2f39',band:'#8c2f39',card:'#ffffff'},
- {n:'গোলাপি',bg:['#fbe3e7','#efb3be'],ink:'#5c2a2a',acc:'#c97b87',ink2:'#ffffff',pill:'#c97b87',pc:'#ffffff',paper:'#ffffff',dk:'#5c2a2a',band:'#c97b87',card:'#ffffff'},
- {n:'নেভি',bg:['#22355e','#05080f'],radial:true,ink:'#ffffff',acc:'#38bdf8',ink2:'#38bdf8',pill:'#38bdf8',pc:'#05080f',paper:'#38bdf8',dk:'#05080f',band:'#38bdf8',card:'#ffffff'},
- {n:'গ্রে',bg:['#e7e8eb','#9aa0aa'],ink:'#1e2833',acc:'#1e2833',ink2:'#1e2833',pill:'#1e2833',pc:'#ffffff',paper:'#1e2833',dk:'#1e2833',band:'#1e2833',card:'#ffffff'}
+ {n:'Teal',bg:['#a6eef0','#22b5bc'],ink:'#0b2f36',acc:'#0b2f36',ink2:'#ffffff',pill:'#0b2f36',pc:'#ffffff',paper:'#ffffff',dk:'#063b3f',band:'#0b2f36',card:'#ffffff'},
+ {n:'Dark gold',bg:['#3a2c1e','#0d0b11'],ink:'#f5efe6',acc:'#c9a24a',ink2:'#c9a24a',pill:'#c9a24a',pc:'#0d0b11',paper:'#f5efe6',dk:'#0d0b11',band:'#c9a24a',card:'#f5efe6'},
+ {n:'Cream brown',bg:['#f6ecdf','#e3cfb0'],ink:'#2c1a10',acc:'#7b5139',ink2:'#7b5139',pill:'#2c1a10',pc:'#f5efe6',paper:'#7b5139',dk:'#2c1a10',band:'#7b5139',card:'#ffffff'},
+ {n:'Blue',bg:['#9cc4e4','#4f7fa8'],ink:'#0f2a44',acc:'#0f2a44',ink2:'#ffffff',pill:'#ffffff',pc:'#0f2a44',paper:'#ffffff',dk:'#0f2a44',band:'#0f2a44',card:'#ffffff'},
+ {n:'Green',bg:['#d4e4c4','#6d8f5a'],ink:'#1b2e1b',acc:'#1b2e1b',ink2:'#f5efe6',pill:'#f5efe6',pc:'#1b2e1b',paper:'#f5efe6',dk:'#1b2e1b',band:'#1b2e1b',card:'#f5efe6'},
+ {n:'White',bg:['#ffffff','#e6e6ea'],ink:'#111111',acc:'#111111',ink2:'#111111',pill:'#111111',pc:'#ffffff',paper:'#111111',dk:'#111111',band:'#111111',card:'#f2f2f4'},
+ {n:'Coral',bg:['#ffc2ab','#ff6f61'],ink:'#ffffff',acc:'#8c2f39',ink2:'#ffffff',pill:'#8c2f39',pc:'#ffffff',paper:'#fde68a',dk:'#8c2f39',band:'#8c2f39',card:'#ffffff'},
+ {n:'Pink',bg:['#fbe3e7','#efb3be'],ink:'#5c2a2a',acc:'#c97b87',ink2:'#ffffff',pill:'#c97b87',pc:'#ffffff',paper:'#ffffff',dk:'#5c2a2a',band:'#c97b87',card:'#ffffff'},
+ {n:'Navy',bg:['#22355e','#05080f'],radial:true,ink:'#ffffff',acc:'#38bdf8',ink2:'#38bdf8',pill:'#38bdf8',pc:'#05080f',paper:'#38bdf8',dk:'#05080f',band:'#38bdf8',card:'#ffffff'},
+ {n:'Grey',bg:['#e7e8eb','#9aa0aa'],ink:'#1e2833',acc:'#1e2833',ink2:'#1e2833',pill:'#1e2833',pc:'#ffffff',paper:'#1e2833',dk:'#1e2833',band:'#1e2833',card:'#ffffff'}
 ];
 const A_edit=p=>({prod:{x:.5,y:.6,h:.5},shapes:[],items:[
  {src:'tn',fb:'Comfort Looks Good',x:.5,y:.12,s:.092,f:'cormorant',w:600,c:p.ink,a:'center',mw:.8,lh:1},
@@ -573,12 +573,12 @@ const A_sale=p=>({prod:{x:.5,y:.6,h:.5},shapes:[{k:'circle',x:.5,y:.56,r:.34,c:p
  {src:'ts',fb:'Limited time only',x:.5,y:.93,s:.026,f:'poppins',w:600,c:p.ink,a:'center',caps:true,ls:.02}
 ]});
 const ARCH=[
- ['edit','এডিটোরিয়াল',[1,3,5,9,4],A_edit],['big','বিগ ওয়ার্ড',[6,7,8,2],A_big],
- ['torn','টর্ন রিভিল',[4,1,7,10],A_torn],['spot','স্পটলাইট',[2,9,10,6],A_spot],
- ['split','স্প্লিট ব্যান্ড',[6,5,3,8],A_split],['frame','গোল্ড ফ্রেম',[2,3,8,5],A_frame],
- ['coll','সেল কোলাজ',[7,6,9,4],A_coll],['vert','ভার্টিকাল ব্যানার',[5,1,8,10,2],A_vert],
- ['hang','হ্যাঙ্গার মিনিমাল',[6,3,10,4],A_hang],['spec','স্পেক কার্ড',[6,3,1,9],A_spec],
- ['out','আউটলাইন ফ্লোর',[2,6,9,10],A_out],['sale','ডিসকাউন্ট সার্কেল',[7,1,8,2],A_sale]
+ ['edit','Editorial',[1,3,5,9,4],A_edit],['big','Big word',[6,7,8,2],A_big],
+ ['torn','Torn reveal',[4,1,7,10],A_torn],['spot','Spotlight',[2,9,10,6],A_spot],
+ ['split','Split band',[6,5,3,8],A_split],['frame','Gold frame',[2,3,8,5],A_frame],
+ ['coll','Sale collage',[7,6,9,4],A_coll],['vert','Vertical banner',[5,1,8,10,2],A_vert],
+ ['hang','Hanger minimal',[6,3,10,4],A_hang],['spec','Spec card',[6,3,1,9],A_spec],
+ ['out','Outline floor',[2,6,9,10],A_out],['sale','Discount circle',[7,1,8,2],A_sale]
 ];
 const G1=p=>({prod:{x:.5,y:.64,h:.5},shapes:[{k:'glass',x:.5,y:.36,w:.8,h:.46,r:60,z:0}],items:[
  {src:'tn',fb:'Glass Edition',x:.5,y:.2,s:.07,f:'poppins',w:800,c:p.ink,a:'center',caps:true,mw:.7,lh:1.05},
@@ -632,11 +632,11 @@ const G10=p=>({prod:{x:.5,y:.6,h:.56},shapes:[{k:'glass',x:.5,y:.26,w:1.3,h:.13,
  {src:'ts',fb:'Crystal glass series',x:.5,y:.9,s:.026,f:'poppins',w:500,c:p.ink,a:'center',caps:true,ls:.03},
  {src:'tc',fb:'SHOP NOW',x:.5,y:.96,s:.024,f:'poppins',w:600,c:p.pc,a:'center',caps:true,pill:p.pill}
 ]});
-const ARCHG=[['g1','কাঁচের কার্ড',[1,2,3,4,5,6,7,8,9,10],G1],['g2','কাঁচের শিট',[1,2,3,4,5,6,7,8,9,10],G2],
- ['g3','কাঁচের পিল',[1,2,3,4,5,6,7,8,9,10],G3],['g4','অরোরা অর্ব',[1,2,3,4,5,6,7,8,9,10],G4],
- ['g5','কাঁচের সাইড',[1,2,3,4,5,6,7,8,9,10],G5],['g6','কাঁচের ব্যাজ',[1,2,3,4,5,6,7,8,9,10],G6],
- ['g7','নিয়ন রিং',[1,2,3,4,5,6,7,8,9,10],G7],['g8','মেশ গ্রেডিয়েন্ট',[1,2,3,4,5,6,7,8,9,10],G8],
- ['g9','ক্রিস্টাল প্লেট',[1,2,3,4,5,6,7,8,9,10],G9],['g10','কাঁচের রিবন',[1,2,3,4,5,6,7,8,9,10],G10]];
+const ARCHG=[['g1','Glass card',[1,2,3,4,5,6,7,8,9,10],G1],['g2','Glass sheet',[1,2,3,4,5,6,7,8,9,10],G2],
+ ['g3','Glass pill',[1,2,3,4,5,6,7,8,9,10],G3],['g4','Aurora orb',[1,2,3,4,5,6,7,8,9,10],G4],
+ ['g5','Glass side',[1,2,3,4,5,6,7,8,9,10],G5],['g6','Glass badge',[1,2,3,4,5,6,7,8,9,10],G6],
+ ['g7','Neon ring',[1,2,3,4,5,6,7,8,9,10],G7],['g8','Mesh gradient',[1,2,3,4,5,6,7,8,9,10],G8],
+ ['g9','Crystal plate',[1,2,3,4,5,6,7,8,9,10],G9],['g10','Glass ribbon',[1,2,3,4,5,6,7,8,9,10],G10]];
 const CAT={edit:'classy',frame:'classy',spot:'classy',hang:'classy',split:'classy',big:'bold',torn:'bold',out:'bold',spec:'bold',coll:'sale',sale:'sale',vert:'sale'};
 
 const LAYLOOKS={};
@@ -645,7 +645,7 @@ let THUMB=false;
 const THUMB_W=270;
 let RESTORE_T=null;
 const HIT=[];
-const SHAPE_NAME={rect:'বক্স',rr:'রাউন্ড বক্স',circle:'বৃত্ত',frame:'ফ্রেম',beam:'আলো',torn:'টর্ন',glass:'কাঁচ',orb:'আলোর বল',ring:'নিয়ন রিং'};
+const SHAPE_NAME={rect:'Box',rr:'Round box',circle:'Circle',frame:'Frame',beam:'Light',torn:'Torn',glass:'Glass',orb:'Light orb',ring:'Neon ring'};
 let SELX=null,ED=null,ED_ROWS=[];
 const cvEl=()=>$('cv');
 function ensureCustom(){if(LAYOUT&&!LAYOUT.custom){LAYOUT=JSON.parse(JSON.stringify(LAYOUT));LAYOUT.custom=true}}
@@ -656,13 +656,13 @@ function hexOf(c){return/^#[0-9a-f]{6}/i.test(c||'')?c.slice(0,7):'#000000'}
 function edRefresh(){
   const L=$('ed-layers'),P=$('ed-props');if(!L||!P)return;
   if(!LAYOUT){L.innerHTML='<p class="gal-cnt">আগে উপরের গ্যালারি থেকে একটি টেমপ্লেট বাছাই করুন</p>';P.innerHTML='';ED_ROWS=[];return}
-  ED_ROWS=[{t:'prod',label:'📦 পণ্যের ছবি',hide:!!LAYOUT.noProd}];
-  LAYOUT.items.forEach((it,i)=>ED_ROWS.push({t:'item',i,label:'🔤 '+(it.src?($(it.src).value||it.fb||it.src):(it.txt||'লেখা')),hide:!!it.hide}));
+  ED_ROWS=[{t:'prod',label:'📦 Product image',hide:!!LAYOUT.noProd}];
+  LAYOUT.items.forEach((it,i)=>ED_ROWS.push({t:'item',i,label:'🔤 '+(it.src?($(it.src).value||it.fb||it.src):(it.txt||'Text')),hide:!!it.hide}));
   LAYOUT.shapes.forEach((s,i)=>ED_ROWS.push({t:'shape',i,label:'▭ '+(SHAPE_NAME[s.k]||s.k),hide:!!s.hide}));
   edList();edProps();
 }
 function edList(){
-  $('ed-layers').innerHTML=ED_ROWS.map((r,k)=>`<div class="ed-row${sameSel(r,SELX)?' on':''}" data-k="${k}"><span class="ed-lbl">${esc(r.label)}</span><button type="button" class="ed-ic" data-act="eye" title="দেখান/লুকান">${r.hide?'🚫':'👁'}</button><button type="button" class="ed-ic" data-act="del" title="মুছুন">🗑</button></div>`).join('');
+  $('ed-layers').innerHTML=ED_ROWS.map((r,k)=>`<div class="ed-row${sameSel(r,SELX)?' on':''}" data-k="${k}"><span class="ed-lbl">${esc(r.label)}</span><button type="button" class="ed-ic" data-act="eye" title="Show/Hide">${r.hide?'🚫':'👁'}</button><button type="button" class="ed-ic" data-act="del" title="Delete">🗑</button></div>`).join('');
 }
 function edProps(){
   const P=$('ed-props');if(!LAYOUT){P.innerHTML='';return}
@@ -671,20 +671,20 @@ function edProps(){
   let h='';
   if(SELX.t==='item'){
     const v=el.src?$(el.src).value:(el.txt||'');
-    h+=`<label>লেখা${el.src?' (উপরের "'+el.src+'" ঘর থেকে আসছে)':''}</label><input type="text" data-f="txt" value="${esc(v)}">`;
-    h+=`<label>লেখার আকার</label><input type="range" min="2" max="60" data-f="size" value="${Math.round(el.s*200)}">`;
-    h+=`<label>রং</label><input type="color" data-f="col" value="${hexOf(el.c)}">`;
-    h+=`<label>ঘোরানো (ডিগ্রি)</label><input type="range" min="-45" max="45" data-f="rot" value="${Math.round(el.rot||0)}">`;
-    h+=`<label>সারিবদ্ধ</label><select data-f="align"><option value="left"${el.a==='left'?' selected':''}>বামে</option><option value="center"${el.a==='center'?' selected':''}>মাঝে</option><option value="right"${el.a==='right'?' selected':''}>ডানে</option></select>`;
+    h+=`<label>Text${el.src?' (উপরের "'+el.src+'" ঘর থেকে আসছে)':''}</label><input type="text" data-f="txt" value="${esc(v)}">`;
+    h+=`<label>Text size</label><input type="range" min="2" max="60" data-f="size" value="${Math.round(el.s*200)}">`;
+    h+=`<label>Color</label><input type="color" data-f="col" value="${hexOf(el.c)}">`;
+    h+=`<label>Rotation (degrees)</label><input type="range" min="-45" max="45" data-f="rot" value="${Math.round(el.rot||0)}">`;
+    h+=`<label>Align</label><select data-f="align"><option value="left"${el.a==='left'?' selected':''}>Left</option><option value="center"${el.a==='center'?' selected':''}>Center</option><option value="right"${el.a==='right'?' selected':''}>Right</option></select>`;
   }else if(SELX.t==='shape'){
-    if(el.w!=null)h+=`<label>প্রস্থ</label><input type="range" min="2" max="100" data-f="sw" value="${Math.round(el.w*100)}">`;
-    if(el.h!=null)h+=`<label>উচ্চতা</label><input type="range" min="2" max="100" data-f="sh" value="${Math.round(el.h*100)}">`;
-    if(el.c)h+=`<label>রং</label><input type="color" data-f="col" value="${hexOf(el.c)}">`;
+    if(el.w!=null)h+=`<label>Width</label><input type="range" min="2" max="100" data-f="sw" value="${Math.round(el.w*100)}">`;
+    if(el.h!=null)h+=`<label>Height</label><input type="range" min="2" max="100" data-f="sh" value="${Math.round(el.h*100)}">`;
+    if(el.c)h+=`<label>Color</label><input type="color" data-f="col" value="${hexOf(el.c)}">`;
   }else{
-    h+=`<label>পণ্যের আকার</label><input type="range" min="10" max="100" data-f="ph" value="${Math.round(el.h*100)}">`;
+    h+=`<label>Product size</label><input type="range" min="10" max="100" data-f="ph" value="${Math.round(el.h*100)}">`;
   }
   const hidden=SELX.t==='prod'?!!LAYOUT.noProd:!!el.hide;
-  h+=`<div class="ed-act"><button type="button" class="gal-btn" data-f="hide">${hidden?'👁 দেখান':'🚫 লুকান'}</button> <button type="button" class="gal-btn" data-f="del">🗑 মুছুন</button></div>`;
+  h+=`<div class="ed-act"><button type="button" class="gal-btn" data-f="hide">${hidden?'👁 Show':'🚫 Hide'}</button> <button type="button" class="gal-btn" data-f="del">🗑 Delete</button></div>`;
   P.innerHTML=h;
 }
 function edInput(e){
@@ -757,7 +757,7 @@ const FAVK='aa_studio_favs';
 function favGet(){try{const a=JSON.parse(localStorage.getItem(FAVK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function favSet(a){try{localStorage.setItem(FAVK,JSON.stringify(a));return true}catch(e){return false}}
 let GCAT='all',GQ='',GOBS=null;
-const CATNAME={all:'সব',fav:'⭐ প্রিয়',glass:'🫧 গ্লাস',classy:'🎩 ক্লাসিক',sale:'🏷️ সেল',bold:'⚡ বোল্ড'};
+const CATNAME={all:'All',fav:'⭐ Favorites',glass:'🫧 Glass',classy:'🎩 Classy',sale:'🏷️ Sale',bold:'⚡ Bold'};
 function galPaint(cv,id){
   if(!ORIG||!LAYS[id])return;
   const prev=LAYOUT;THUMB=true;LAYOUT=LAYS[id];
@@ -775,8 +775,8 @@ function galBuild(){
     if(GCAT!=='all'&&GCAT!=='fav'&&d.cat!==GCAT)return false;
     if(q&&!(d.name+' '+d.palN).toLowerCase().includes(q))return false;return true});
   box.innerHTML=ids.map(id=>{const d=LAYS[id],f=favs.includes(id);
-    return `<div class="gal-c${f?' fav':''}" data-id="${id}"><canvas width="216" height="270"></canvas><span class="gal-n">${esc(d.name)} · ${esc(d.palN)}</span><button type="button" class="gal-s" data-star="${id}" title="প্রিয়">${f?'★':'☆'}</button></div>`}).join('');
-  $('gal-n').textContent=ids.length+' টি ডিজাইন'+(ORIG?'':' (আগে ছবি দিন)');
+    return `<div class="gal-c${f?' fav':''}" data-id="${id}"><canvas width="216" height="270"></canvas><span class="gal-n">${esc(d.name)} · ${esc(d.palN)}</span><button type="button" class="gal-s" data-star="${id}" title="Favorite">${f?'★':'☆'}</button></div>`}).join('');
+  $('gal-n').textContent=ids.length+' designs'+(ORIG?'':' (আগে ছবি দিন)');
   if(GOBS)GOBS.disconnect();
   GOBS=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||!ORIG)return;GOBS.unobserve(e.target);
     const cv=e.target.querySelector('canvas');if(!cv.dataset.done)galPaint(cv,e.target.dataset.id)}),{root:box,rootMargin:'200px'});
@@ -792,35 +792,35 @@ function galInit(){
   box.onclick=e=>{
     const st=e.target.closest('[data-star]');
     if(st){e.stopPropagation();const id=st.dataset.star;let a=favGet();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];
-      if(!favSet(a))A.toast('প্রিয় সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ)');galBuild();
-      A.toast(a.includes(id)?'⭐ প্রিয়তে যোগ হয়েছে':'প্রিয় থেকে সরানো হয়েছে');return}
+      if(!favSet(a))A.toast('Could not save favorite (browser storage blocked)');galBuild();
+      A.toast(a.includes(id)?'⭐ Added to favorites':'Removed from favorites');return}
     const c=e.target.closest('.gal-c');if(!c)return;
     setState({bg:'white',dec:[],lay:c.dataset.id});
     box.querySelectorAll('.gal-c.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
-    A.toast('টেমপ্লেট বসানো হয়েছে');
+    A.toast('Template applied');
   };
   galBuild();
 }
 
 const mkPal=(n,bg,ink,acc)=>({n,bg,ink,acc,ink2:acc,pill:acc,pc:lumHex(acc)>.5?'#111111':'#ffffff',paper:lumHex(bg[0])>.6?'#ffffff':acc,dk:bg[bg.length-1],band:acc,card:'#ffffff'});
 const PALS2=PALS.concat([
- mkPal('মিডনাইট পার্পল',['#2d1b4e','#0b0716'],'#f5f3ff','#c084fc'),
- mkPal('সানসেট অরেঞ্জ',['#ffb457','#ff5e62'],'#ffffff','#2b0a10'),
- mkPal('আইস ব্লু',['#e0f7ff','#7fd3f7'],'#06324a','#0a6fa3'),
- mkPal('ফরেস্ট মিন্ট',['#0f3d2e','#06140f'],'#d1fae5','#34d399'),
- mkPal('মোচা',['#e9d8c4','#b8926a'],'#2b1d12','#5b3a22'),
- mkPal('রুবি',['#7f1d3a','#2a0a14'],'#ffe4ec','#fb7185'),
- mkPal('লেমন',['#fef9c3','#fde047'],'#1c1917','#1c1917'),
- mkPal('ইন্ডিগো নাইট',['#1e1b4b','#080620'],'#e0e7ff','#818cf8'),
- mkPal('স্মোক গ্রে',['#3f3f46','#09090b'],'#fafafa','#a1a1aa'),
- mkPal('পিস্তা ক্রিম',['#f1f8e9','#d9e8c4'],'#2f4a1f','#6b8f3a'),
- mkPal('ক্যান্ডি পিঙ্ক',['#ffd6e7','#ff8fb8'],'#4a0d2a','#ffffff'),
- mkPal('গ্ল্যাসি ব্লু',['#60a5fa','#1e3a8a'],'#ffffff','#bfdbfe'),
- mkPal('ডেজার্ট স্যান্ড',['#fde7c8','#e0a96d'],'#3b2410','#8a4b1f'),
- mkPal('ওয়াইন',['#4a0d1f','#1a0609'],'#fbe9ee','#f43f5e'),
- mkPal('টারকোয়েজ গ্লো',['#0e7490','#042f3a'],'#ecfeff','#67e8f9')
+ mkPal('Midnight purple',['#2d1b4e','#0b0716'],'#f5f3ff','#c084fc'),
+ mkPal('Sunset orange',['#ffb457','#ff5e62'],'#ffffff','#2b0a10'),
+ mkPal('Ice blue',['#e0f7ff','#7fd3f7'],'#06324a','#0a6fa3'),
+ mkPal('Forest mint',['#0f3d2e','#06140f'],'#d1fae5','#34d399'),
+ mkPal('Mocha',['#e9d8c4','#b8926a'],'#2b1d12','#5b3a22'),
+ mkPal('Ruby',['#7f1d3a','#2a0a14'],'#ffe4ec','#fb7185'),
+ mkPal('Lemon',['#fef9c3','#fde047'],'#1c1917','#1c1917'),
+ mkPal('Indigo night',['#1e1b4b','#080620'],'#e0e7ff','#818cf8'),
+ mkPal('Smoke grey',['#3f3f46','#09090b'],'#fafafa','#a1a1aa'),
+ mkPal('Pistachio cream',['#f1f8e9','#d9e8c4'],'#2f4a1f','#6b8f3a'),
+ mkPal('Candy pink',['#ffd6e7','#ff8fb8'],'#4a0d2a','#ffffff'),
+ mkPal('Glassy blue',['#60a5fa','#1e3a8a'],'#ffffff','#bfdbfe'),
+ mkPal('Desert sand',['#fde7c8','#e0a96d'],'#3b2410','#8a4b1f'),
+ mkPal('Wine',['#4a0d1f','#1a0609'],'#fbe9ee','#f43f5e'),
+ mkPal('Turquoise glow',['#0e7490','#042f3a'],'#ecfeff','#67e8f9')
 ]);
-const ADV_NAMES=['হিরো সেন্টার','হিরো লো','বাম কলাম','ডান কলাম','কাঁচের কার্ড','কাঁচের শিট','কাঁচের সাইড','কাঁচের রিবন','অরোরা গ্লাস','নিয়ন রিং','আউটলাইন ফ্লোর','বিগ ওয়ার্ড ব্যাক','টর্ন রিভিল','স্পটলাইট বিম','গোল্ড ফ্রেম','ভার্টিকাল স্ট্রিপ','সেল ব্যাজ','স্প্লিট ব্যান্ড নিচে','হেডার ব্যান্ড','কর্নার রিবন'];
+const ADV_NAMES=['Hero center','Hero low','Left column','Right column','Glass card','Glass sheet','Glass side','Glass ribbon','Aurora glass','Neon ring','Outline floor','Big word back','Torn reveal','Spotlight beam','Gold frame','Vertical strip','Sale badge','Split band bottom','Header band','Corner ribbon'];
 const ADV_CAT=['classy','classy','classy','classy','glass','glass','glass','glass','glass','glass','bold','bold','bold','bold','classy','classy','sale','sale','classy','sale'];
 const ADV_COMP=[
  (p)=>({prod:{x:.5,y:.58,h:.52},shapes:[],items:[['H',.5,.08,.07],['S',.5,.2,.026],['C',.5,.9,.024]]}),
@@ -857,7 +857,7 @@ function advLayout(ci,pi,ti){
     return Object.assign(it,e);
   });
   const id=`adv_${ci}_${pi}_${ti}`;
-  return {id,pal:{bg:p.bg,radial:!!p.radial},lt:lumHex(p.bg[0])>.6,prod:C.prod,shapes,items,name:ADV_NAMES[ci]+(ti?' · সেরিফ':' · সানস'),palN:p.n,cat:ADV_CAT[ci]};
+  return {id,pal:{bg:p.bg,radial:!!p.radial},lt:lumHex(p.bg[0])>.6,prod:C.prod,shapes,items,name:ADV_NAMES[ci]+(ti?' · Serif':' · Sans'),palN:p.n,cat:ADV_CAT[ci]};
 }
 ADV_COMP.forEach((_,ci)=>PALS2.forEach((_p,pi)=>ADV_TYPE.forEach((_t,ti)=>{const d=advLayout(ci,pi,ti);LAYS[d.id]=d})));
 
@@ -886,7 +886,7 @@ function markBg(){[...$('pre').children].forEach(x=>x.classList.toggle('on',x.da
 function markDec(){[...$('dec').children].forEach(x=>x.classList.toggle('on',DEC.has(x.dataset.d)))}
 function presetsGet(){try{return JSON.parse(localStorage.getItem('aa_studio_presets')||'{}')}catch(e){return{}}}
 function presetsSet(o){try{localStorage.setItem('aa_studio_presets',JSON.stringify(o));return true}catch(e){return false}}
-function presetList(sel){const p=presetsGet();$('plst').innerHTML=Object.keys(p).length?Object.keys(p).map(k=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(k)}</option>`).join(''):'<option value="">কোনো প্রিসেট নেই</option>'}
+function presetList(sel){const p=presetsGet();$('plst').innerHTML=Object.keys(p).length?Object.keys(p).map(k=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(k)}</option>`).join(''):'<option value="">No presets</option>'}
 let NOISE=null;
 function drawFx(g,W,H){
   const v=Number($('fv').value)/100;
@@ -914,7 +914,7 @@ const SW=[
 ];
 let RAW=null, ORIG=null, CUT=null, BGIMG=null, BG='window', busy=false, showOrig=false;
 
-const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('ছবি পড়া যায়নি'));i.src=u});
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not read image'));i.src=u});
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 function setMsg(h,cls){$('msg').className=cls||'';$('msg').innerHTML=h}
 const dotsH='<span class="dots"><i></i><i></i><i></i></span> ';
@@ -950,16 +950,16 @@ async function loadLib(){
 async function cut(){
   if(busy||!ORIG)return;
   busy=true;CUT=null;
-  setMsg(dotsH+'কাটার টুল লোড হচ্ছে... (প্রথমবার ১-২ মিনিট লাগতে পারে)');
+  setMsg(dotsH+'Loading cutout tool... (প্রথমবার ১-২ মিনিট লাগতে পারে)');
   try{
     const rb=await loadLib();
-    const progress=(k,c,t)=>{if(t>0)setMsg(dotsH+(String(k).startsWith('fetch')?'টুল ডাউনলোড হচ্ছে ':'ছবি কাটা হচ্ছে ')+Math.round(c/t*100)+'%')};
+    const progress=(k,c,t)=>{if(t>0)setMsg(dotsH+(String(k).startsWith('fetch')?'Downloading tool ':'Cutting image ')+Math.round(c/t*100)+'%')};
     let blob;
     try{blob=await rb(ORIG.blob,{model:$('ql').value,output:{format:'image/png'},progress})}
     catch(e){blob=await rb(ORIG.blob,{output:{format:'image/png'},progress})}
     RAW=await loadImg(URL.createObjectURL(blob));refine(true);
-    setMsg('✅ মডেল আলাদা হয়েছে। জামার কিনারা ঠিক না লাগলে "কিনারা পরিষ্কার" স্লাইডার নাড়ুন।');
-  }catch(e){setMsg('সমস্যা হয়েছে: '+esc(e.message||e),'er')}
+    setMsg('✅ মডেল আলাদা হয়েছে। জামার কিনারা ঠিক না লাগলে "Edge cleanup" স্লাইডার নাড়ুন।');
+  }catch(e){setMsg('Error: '+esc(e.message||e),'er')}
   busy=false;
 }
 
@@ -1206,7 +1206,7 @@ function render(){
   drawFrame(g,W,H);
 
   $('act').style.display=CUT?'flex':'none';
-  $('tg').textContent=showOrig?'নতুন ছবি দেখুন':'আসল ছবি দেখুন';
+  $('tg').textContent=showOrig?'View new image':'View original';
 }
 
 /* ফন্ট (বাংলা সহ) লোড হয়ে গেলে আবার আঁকা */
